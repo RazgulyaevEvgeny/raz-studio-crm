@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#e6edff">
 <script>try{if(localStorage.getItem('raz.theme')==='dark'){document.documentElement.classList.add('dark');document.querySelector('meta[name=theme-color]').content='#0a0f25'}}catch(_){}</script>
 <meta name="robots" content="noindex,nofollow">
-<meta name="app-build" content="20261129120000">
+<meta name="app-build" content="20261129200000">
 <link rel="icon" href="favicon.ico?v=3" sizes="48x48">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=3">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=3">
@@ -7806,7 +7806,7 @@ async function wgtPublish(){
    сам он базу заказов не читает, поэтому лимит Firestore не тратится.
    Ключ создаётся здесь (sig/ceh). Приставка получает его по QR: на экране без ключа показан QR,
    телефон с открытым учётом открывает ссылку #ceh-pair=<код> и кладёт ключ в pub/<код>/k. */
-let cehKey='',cehLast='',cehSent=0,cehT=0;
+let cehKey='',cehLast='',cehSent=0,cehT=0,cehLive=0;
 const CEH_URL='https://razgulyaevevgeny.github.io/raz-studio-crm/ceh.html';
 function cehSummary(){
   const today=todayStr(),cut=(x,n)=>{x=String(x||'').replace(/\s+/g,' ').trim();return x.length>n?x.slice(0,n-1)+'…':x};
@@ -7858,6 +7858,8 @@ function cehSummary(){
 }
 function cehSync(fast){clearTimeout(cehT);cehT=setTimeout(async()=>{try{
   if(!cehKey||!loaded||!tasksLoaded)return;const r=rt();if(!r)return;
+  /* отметка «учёт открыт»: пока она свежая, бот на ПК не пишет сводку экрана сам (иначе пишет её раз в минуту) */
+  if(!document.hidden&&Date.now()-cehLive>6e4){cehLive=Date.now();r.ref('sig/ceh/live').set(Date.now()).catch(()=>{})}
   const d=cehSummary(),j=JSON.stringify(d);if(j===cehLast&&Date.now()-cehSent<10*6e4)return;
   await r.ref('pub/'+cehKey+'/d').set({...d,at:Date.now()});cehLast=j;cehSent=Date.now();
 }catch(_){}},fast?300:1500)}
@@ -7892,7 +7894,7 @@ async function openCeh(renew){
     let qRef=null;
     r.ref('sig/ceh/key').on('value',x=>{const k=String(x.val()||'');cehKey=k.length>=24?k:'';cehLast='';cehSync(true);
       if(qRef){qRef.off();qRef=null}if(cehKey){qRef=r.ref('pub/'+cehKey+'/now/q');qRef.on('child_added',cehCmd,()=>{})}},()=>{});
-    setInterval(()=>cehSync(),2*6e4);document.addEventListener('visibilitychange',()=>{if(!document.hidden)cehSync(true)})};
+    setInterval(()=>cehSync(),6e4);document.addEventListener('visibilitychange',()=>{if(!document.hidden)cehSync(true)})};
   setTimeout(go,2500);
 })();
 /* отметки с экрана цеха (пульт или мышь): задача сделана, сколько штук готово.
