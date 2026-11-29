@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#e6edff">
 <script>try{if(localStorage.getItem('raz.theme')==='dark'){document.documentElement.classList.add('dark');document.querySelector('meta[name=theme-color]').content='#0a0f25'}}catch(_){}</script>
 <meta name="robots" content="noindex,nofollow">
-<meta name="app-build" content="20261126072000">
+<meta name="app-build" content="20261129120000">
 <link rel="icon" href="favicon.ico?v=3" sizes="48x48">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=3">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=3">
@@ -6987,6 +6987,7 @@ document.addEventListener('keydown',e=>{if(e.key!=='Escape'||$('cned').hidden)re
 })();
 /* ---------- принтеры в мастерской (bambu-watch) ---------- */
 const PRINT_API='https://bambu-watch.design-onegin.workers.dev/api/status';
+const BW_OLD=/^(abaya\s*115\s*[аa]?|termo|plotter)$/i;
 function printWhen(ts){
   if(!ts)return '';const d=new Date(ts),now=new Date(),min=Math.round((now-d)/6e4);
   if(min<1)return 'только что';if(min<60)return min+' мин назад';
@@ -7078,7 +7079,9 @@ function acPrinter(){
 }
 async function loadPrinters(){
   acListen();
-  try{const r=await fetch(PRINT_API,{cache:'no-store'});printS=await r.json();printFail=false}catch(e){printFail=true}
+  try{const r=await fetch(PRINT_API,{cache:'no-store'});printS=await r.json();printFail=false;
+    /* старые имена из облака Bambu (до 11.11.2026), таких принтеров в студии больше нет: не показываем */
+    if(printS&&Array.isArray(printS.printers))printS.printers=printS.printers.filter(p=>!BW_OLD.test(String(p&&p.name||'').trim()))}catch(e){printFail=true}
   renderPrinters();
 }
 function renderPrinters(){
@@ -8617,7 +8620,8 @@ function eqDetailHtml(e,x){
     :`<div class="eq-box"><div class="eq-line"><span class="t"><small>Работ пока нет. Нажмите «+ Работа» и впишите, что и как часто делать: например, «Смазать оси» каждые 30 дней.</small></span></div></div>`;
   const svc=(e.svcs||[]).map(s=>`<span class="eq-tag bl">${esc((SV[s]||{label:s}).label)}</span>`).join(' ');
   const os=eqOrders(e).sort((a,b)=>String(receivedOf(b)).localeCompare(String(receivedOf(a)))),n=os.length;
-  const log=(e.log||[]).slice(-5).reverse();
+  /* одна и та же работа, отмеченная много раз подряд (сбой с повтором 26–29.11.2026), показываем одной строкой */
+  const log=(e.log||[]).filter((l,i,a)=>!a.slice(0,i).some(p=>p.w===l.w&&Math.abs(l.at-p.at)<36e5*24)).slice(-5).reverse();
   return `<button class="eq-back" type="button" data-eqback>‹ Всё оборудование</button>
   <div class="eq-hd">${eqIco(e,'lg')}<div style="flex:1;min-width:0"><h2>${esc(e.name)}</h2><div class="eq-mut" style="margin-top:3px">${esc(t.label)}${e.bought?' · куплен '+esc(eqLong(e.bought)):''}</div></div>${canWrite?`<button class="btn soft sm" type="button" data-eqedit="${id}">Изменить</button>`:''}</div>
   <div class="eq-nums">${eqRing(x.pct,92,9,22)}
@@ -8656,23 +8660,28 @@ function eqSyncAll(){clearTimeout(eqSyncT);eqSyncT=setTimeout(()=>{if(!equipLoad
   for(const t of tasks)if(t.equip&&!t.done&&t.date&&t.showFrom!==t.date)db.doc('tasks/'+t.id).update({showFrom:t.date}).catch(()=>{})},2500)}
 setInterval(eqSyncAll,60000);
 /* работа сделана: из оборудования или из «Задач» (fromTask — id задачи, которую уже отметили) */
-async function eqWorkDone(eid,wid,fromTask,day){
+async function eqWorkDone(eid,wid,fromTask,day,quiet){
   const e=equip.find(x=>x.id===eid);if(!e||!db||!canWrite)return;const w=(e.works||[]).find(x=>x.id===wid);if(!w)return;
   const key=eid+':'+wid;if(eqBusy.has(key))return;eqBusy.add(key);render();
-  const today=day&&day<=todayStr()?day:todayStr(),now=Date.now(),by=ROLE().name||'';
+  let today=day&&day<=todayStr()?day:todayStr();const now=Date.now(),by=ROLE().name||'';
+  /* задачу закрыли раньше срока: считаем сделанной работу на её дату, иначе следующий срок совпадёт с этой же
+     закрытой задачей, и учёт будет отмечать её снова и снова каждую минуту (так было с «Следующий раз — 10 декабря») */
+  const ft=fromTask&&tasks.find(t=>t.id===fromTask);
+  if(ft&&ft.date&&eqDue({...w,last:today})<=ft.date){today=todayStr();if(eqDue({...w,last:today})<=ft.date)today=ft.date}
   const works=e.works.map(x=>x.id===wid?{...x,last:today}:x);
   try{
     await db.doc('equipment/'+eid).update({works,log:[...(e.log||[]),{w:wid,title:w.title,at:now,by}].slice(-40),updatedAt:now});
     for(const t of tasks)if(t.equip&&t.equip.id===eid&&t.equip.w===wid&&!t.done&&t.id!==fromTask)await db.doc('tasks/'+t.id).update({status:'done',done:true,doneAt:now,updatedAt:now});
+    if(fromTask)await db.doc('tasks/'+fromTask).update({eqApplied:true}).catch(()=>{});
     const ne={...e,works};await eqSyncTasks(ne,false);
-    toast(fromTask?'Следующий раз — '+eqLong(eqDue({...w,last:today})):'Отмечено. Следующий раз — '+eqLong(eqDue({...w,last:today})));
+    if(!quiet)toast(fromTask?'Следующий раз — '+eqLong(eqDue({...w,last:today})):'Отмечено. Следующий раз — '+eqLong(eqDue({...w,last:today})));
   }catch(er){toast(handleWriteError(er))}
   finally{eqBusy.delete(key);render()}
 }
 window.equipTaskDone=t=>{if(t&&t.equip&&t.equip.id)eqWorkDone(t.equip.id,t.equip.w,t.id)};
 /* задачу обслуживания закрыли где-то ещё (в «Задачах», в Telegram у Ани) — тоже считаем работу сделанной */
 function eqCatchDone(){for(const e of equip)for(const w of (e.works||[])){const t=tasks.find(x=>x.id===eqTid(e,w,eqDue(w)));
-  if(t&&t.done&&!eqBusy.has(e.id+':'+w.id))eqWorkDone(e.id,w.id,t.id,t.doneAt?ds(new Date(t.doneAt)):'')}}
+  if(t&&t.done&&!t.eqApplied&&!eqBusy.has(e.id+':'+w.id))eqWorkDone(e.id,w.id,t.id,t.doneAt?ds(new Date(t.doneAt)):'',true)}}
 
 /* ---------- редактор ---------- */
 function openEq(id,opts={}){
