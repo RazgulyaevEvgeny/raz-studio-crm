@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#e6edff">
 <script>try{if(localStorage.getItem('raz.theme')==='dark'){document.documentElement.classList.add('dark');document.querySelector('meta[name=theme-color]').content='#0a0f25'}}catch(_){}</script>
 <meta name="robots" content="noindex,nofollow">
-<meta name="app-build" content="20261129200000">
+<meta name="app-build" content="20261204124000">
 <link rel="icon" href="favicon.ico?v=3" sizes="48x48">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=3">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=3">
@@ -8870,7 +8870,7 @@ function renderMusic(){
   const light=!document.documentElement.classList.contains('dark');
   const both=matchMedia('(min-width:1000px)').matches;
   ['tv','ceh'].forEach(k=>{const f=$('mu-fr-'+k),c=$('mu-col-'+k);if(!f)return;c.classList.toggle('off',k!==muTab);
-    const src='tv-remote.html?embed=1'+(k==='ceh'?'&ceh=1':'')+(light?'&light=1':'');
+    const src='tv-remote.html?embed=1'+(k==='ceh'?'&ceh=1':'')+(light?'&light=1':'')+'&v='+((document.querySelector('meta[name=app-build]')||{}).content||'');
     if((both||k===muTab)&&f.dataset.src!==src){f.dataset.src=src;f.src=src}});
   document.querySelectorAll('#mu-seg [data-mu]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mu===muTab)));
 }
