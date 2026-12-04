@@ -90,6 +90,7 @@ public class MainActivity extends Activity {
   private View prog;
   private long slideAt, slideMs;
   private ObjectAnimator bgAnim;
+  private XmasView xmasV;   // новогодний снег и огоньки (страница включает через RazApp.snow)
   private Bitmap scratch;
   private long backAt;
 
@@ -406,7 +407,7 @@ public class MainActivity extends Activity {
 
   /** Проверка: 12 секунд показываем саму страницу (как её рисует движок), без снимков приложения — для сравнения текста. */
   private void liveView() {
-    final View[] layers = { bgV, chromeV, cardsV, pagerV, prog };
+    final View[] layers = { bgV, xmasV, chromeV, cardsV, pagerV, prog };
     h.removeCallbacks(prerender); h.removeCallbacks(askNext); h.removeCallbacks(fire);   // на время проверки снимки и смену экранов останавливаем
     banner("Готовлю показ страницы без снимков…", -1, 2500);
     h.postDelayed(() -> {   // 2 сек — дать закончиться снимку, который уже идёт
@@ -427,11 +428,27 @@ public class MainActivity extends Activity {
     @JavascriptInterface public void built(String json) { h.post(() -> onBuilt(json)); }
     @JavascriptInterface public void shot(String kind, String json) { h.post(() -> { final long t0 = android.os.SystemClock.uptimeMillis();
       capture(kind, bm -> { try { onShot(kind, json, bm, t0); } catch (Throwable t) { /* слой пропустим */ } js("window.razAck&&razAck()"); }); }); }
+    @JavascriptInterface public void snow(String json) { h.post(() -> setSnow(json)); }
     @JavascriptInterface public void painted(int t) { h.post(() -> MainActivity.this.painted(t)); }
     // шапка поменялась (трек, время, погода): переснимем её при следующей смене экрана — пока идёт видео, снимки не делаем
     @JavascriptInterface public void chromeChanged() { h.post(() -> chromeDirty = true); }
     @JavascriptInterface public void log(String t) { h.post(() -> { if (t.startsWith("страница") || t.startsWith("ширина")) pageInfo += t + "\n"; if (music != null) music.note(t); }); }
     @JavascriptInterface public void music(String json) { h.post(() -> { try { if (music != null) { music.settings(new JSONObject(json)); music.announce(); } } catch (Exception ignored) {} }); }
+  }
+
+  /** Новогодний слой: пустая строка — выключить. Пока он включён, фон не плывёт и не увеличен, иначе гирлянда внизу уйдёт за край, а огоньки разъедутся с ёлкой. */
+  private void setSnow(String json) {
+    JSONObject o = null; try { if (json != null && !json.isEmpty()) o = new JSONObject(json); } catch (Exception ignored) {}
+    if (o == null) {
+      if (xmasV == null) return;
+      root.removeView(xmasV); xmasV = null;
+      bgV.setScaleX(1.12f); bgV.setScaleY(1.12f); if (!bgAnim.isStarted()) bgAnim.start();
+      return;
+    }
+    if (xmasV == null) { xmasV = new XmasView(this); root.addView(xmasV, root.indexOfChild(bgV) + 1, new FrameLayout.LayoutParams(-1, -1)); }
+    xmasV.set(o);
+    bgAnim.cancel(); bgV.setTranslationX(0); bgV.setTranslationY(0); bgV.setScaleX(1f); bgV.setScaleY(1f);
+    if (music != null) music.note("новогодний фон: снег и огоньки включены");
   }
 
   private void onBuilt(String json) {
