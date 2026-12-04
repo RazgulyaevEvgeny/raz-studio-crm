@@ -134,7 +134,7 @@
    и сообщает обратно, что играет (pub/<ключ>/now). */
 const $ = id => document.getElementById(id);
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const STATIONS = [['user:onyourwave', 'Моя волна'], ['genre:lounge', 'Лаундж'], ['genre:smoothjazz', 'Смус-джаз'], ['genre:conjazz', 'Совр. джаз'], ['genre:ambientgenre', 'Эмбиент'], ['genre:newage', 'Нью-эйдж'], ['genre:pop', 'Поп'], ['genre:rnb', 'R&B'], ['genre:rusrap', 'Рэп']];
+const STATIONS = [['user:onyourwave', 'Моя волна'], ['pl:newyear', '🎄 Новогодний плейлист'], ['genre:lounge', 'Лаундж'], ['genre:smoothjazz', 'Смус-джаз'], ['genre:conjazz', 'Совр. джаз'], ['genre:ambientgenre', 'Эмбиент'], ['genre:newage', 'Нью-эйдж'], ['genre:pop', 'Поп'], ['genre:rnb', 'R&B'], ['genre:rusrap', 'Рэп']];
 const MOODS = [['calm', 'Спокойное'], ['fun', 'Весёлое'], ['active', 'Бодрое'], ['sad', 'Грустное'], ['all', 'Любое']];
 const IC = {
   play: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15L20 12z"/></svg>',
