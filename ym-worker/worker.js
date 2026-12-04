@@ -13,7 +13,7 @@
  *   GET  /search?k=KEY&q=ТЕКСТ                             → { tracks:[…] } — поиск треков для пульта в телефоне
  *   POST /feedback?k=KEY                                   ← { st, type, trackId, albumId, batchId, played }
  *
- *   st=pl:newyear — не станция, а плейлист: ищем «новогодние хиты», берём официальный плейлист Яндекса
+ *   st=pl:newyear — не станция, а плейлист: ищем зарубежную рождественскую классику, берём официальный плейлист Яндекса
  *   (или самый популярный) и отдаём его треки вперемешку, по 10 за раз.
  *
  * API у Яндекс Музыки неофициальное. Если Яндекс что-то поменяет — правится здесь, экран трогать не нужно.
@@ -60,8 +60,8 @@ export default {
       }
 
       if (url.pathname === '/wave' && (q.get('st') || '').startsWith('pl:')) {
-        const tracks = await playlistTracks(ym, q.get('st').slice(3));
-        return json({ batchId: '', tracks }, 200, cors);
+        const tag = q.get('st').slice(3), tracks = await playlistTracks(ym, tag);
+        return json({ batchId: '', tracks, from: (plCache[tag] || {}).from || '' }, 200, cors);
       }
 
       if (url.pathname === '/wave') {
@@ -119,16 +119,18 @@ export default {
 };
 
 /* Плейлисты-подборки: какой текст искать. Найденный плейлист запоминаем на 6 часов. */
-const PLAYLISTS = { newyear: ['новогодние хиты', 'новый год', 'новогодние песни'] };
+// newyear — зарубежная классика Рождества (Jingle Bells, Sinatra, Mariah Carey…): русские треки отсеиваем (по кириллице)
+const PLAYLISTS = { newyear: { q: ['christmas classics', 'christmas hits', 'christmas songs', 'jingle bells'], noRu: true } };
+const CYR = /[а-яё]/i;
 const plCache = {};
 async function playlistTracks(ym, tag) {
-  const queries = PLAYLISTS[tag]; if (!queries) return [];
+  const cfg = PLAYLISTS[tag]; if (!cfg) return []; const queries = cfg.q;
   let c = plCache[tag];
   if (!c || Date.now() - c.at > 6 * 3600e3) {
     let best = null;
     for (const text of queries) {
       const j = await (await ym(`/search?text=${encodeURIComponent(text)}&type=playlist&page=0&nocorrect=false`)).json();
-      const list = (((j.result || {}).playlists || {}).results || []).filter(p => p && (p.trackCount || 0) >= 20);
+      const list = (((j.result || {}).playlists || {}).results || []).filter(p => p && (p.trackCount || 0) >= 20 && !(cfg.noRu && CYR.test(p.title || '')));
       const login = p => String((p.owner && p.owner.login) || '');
       // сначала плейлисты самого Яндекса (yamusic-…, music-blog), потом самый популярный
       const off = list.filter(p => /^(yamusic|music-blog|yandexmusic)/i.test(login(p)));
@@ -146,7 +148,9 @@ async function playlistTracks(ym, tag) {
       const tj = await (await ym('/tracks', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: 'track-ids=' + encodeURIComponent(ids) })).json();
       tracks = (tj.result || []).filter(t => t && t.available !== false);
     }
-    c = plCache[tag] = { at: Date.now(), tracks: tracks.map(mapTrack) };
+    let list = tracks.map(mapTrack);
+    if (cfg.noRu) list = list.filter(t => !CYR.test(t.title + ' ' + t.artist));
+    c = plCache[tag] = { at: Date.now(), tracks: list, from: (best.owner && best.owner.login) + '/' + best.kind + ' ' + (best.title || '') };
   }
   const all = c.tracks.slice();
   for (let i = all.length - 1; i > 0; i--) { const k = Math.floor(Math.random() * (i + 1)); [all[i], all[k]] = [all[k], all[i]]; }
