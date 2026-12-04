@@ -18,11 +18,14 @@
       sky: ['#0a2a3a', '#071b28', '#030b12'], stars: 110, moon: { x: 560, y: 92, r: 30 }, snow: 170, snowCol: '235,248,255', glow: 'rgba(255,200,110,',
       forest: true, hills: [['#0b2a38', 1040, 40]], tree: { x: 1460, y: 1090, h: 620 }, snowCap: '#d8f1ff', glass: .74
     },
+    5: null, // ниже: «Снежная ночь» + гирлянда снизу (выбор Евгения 04.12)
     4: { // Светлое снежное утро
       sky: ['#cfe3f7', '#e8f2fb', '#f7fbff'], stars: 0, snow: 200, snowCol: '140,170,210', light: true, glow: 'rgba(255,170,60,',
       hills: [['#ffffff', 1000, 50], ['#eef5fc', 1045, 34]], tree: { x: 1060, y: 1072, h: 104 }, extraTrees: [[760, 1060, 50], [820, 1066, 36], [1300, 1062, 54], [1370, 1068, 40]], snowCap: '#ffffff', sun: true
     }
   };
+
+  V[5] = Object.assign({}, V[1], { garland: 'bottom' });
 
   function fir(c, x, y, h, col, cap, sh) {
     const tiers = 4, w = h * 0.62;
@@ -79,10 +82,10 @@
     return L;
   }
 
-  function garland() {
+  function garland(gy0, gsag) {
     const pts = [], cols = ['#ff4d4d', '#ffd24d', '#4dd2ff', '#7dff6b', '#ff8af0'];
     // провод с провисами вдоль верхнего края
-    for (let s = 0; s < 5; s++) { const x0 = s * W / 5, x1 = (s + 1) * W / 5; for (let i = 1; i < 8; i++) { const f = i / 8, x = x0 + (x1 - x0) * f, y = 14 + Math.sin(f * Math.PI) * 46; pts.push({ x, y, c: cols[(s * 7 + i) % cols.length], p: rnd(0, 6.28), s: rnd(1, 2) }); } }
+    for (let s = 0; s < 5; s++) { const x0 = s * W / 5, x1 = (s + 1) * W / 5; for (let i = 1; i < 8; i++) { const f = i / 8, x = x0 + (x1 - x0) * f, y = gy0 + Math.sin(f * Math.PI) * gsag; pts.push({ x, y, c: cols[(s * 7 + i) % cols.length], p: rnd(0, 6.28), s: rnd(1, 2) }); } }
     return pts;
   }
 
@@ -98,7 +101,7 @@
     const fx = stage.querySelector('.bgfx'); if (fx) fx.style.display = 'none';
     const c = cv.getContext('2d');
     const flakes = []; for (let i = 0; i < v.snow; i++) { const z = Math.random(); flakes.push({ x: rnd(0, W), y: rnd(0, H), z, r: (v.big ? 1.6 : 1) * (0.8 + z * 3.2), sp: 18 + z * 55, ph: rnd(0, 6.28), sw: rnd(10, 40) }); }
-    const lights = lightsFor(v.tree), gar = v.garland ? garland() : null;
+    const lights = lightsFor(v.tree), GY0 = v.garland === 'bottom' ? 1040 : 14, GS = v.garland === 'bottom' ? 22 : 46, gar = v.garland ? garland(GY0, GS) : null;
     let last = 0, prev = 0;
     function frame(ts) {
       requestAnimationFrame(frame);
@@ -109,8 +112,8 @@
       for (const l of lights) { const a = .45 + .55 * Math.max(0, Math.sin(T * l.s + l.p)); c.globalAlpha = a * .5; c.fillStyle = l.c; c.beginPath(); c.arc(l.x, l.y, l.r * 2, 0, 7); c.fill(); c.globalAlpha = a; c.beginPath(); c.arc(l.x, l.y, l.r, 0, 7); c.fill(); }
       const t = v.tree, sa = .75 + .25 * Math.sin(T * 1.7); c.globalAlpha = sa * .45; c.fillStyle = '#ffe08a'; c.beginPath(); c.arc(t.x, t.y - t.h * 1.0, t.h / 6, 0, 7); c.fill(); c.globalAlpha = sa; c.beginPath(); c.arc(t.x, t.y - t.h * 1.0, t.h / 18, 0, 7); c.fill();
       if (gar) {
-        c.globalAlpha = 1; c.strokeStyle = 'rgba(40,25,15,.9)'; c.lineWidth = 3; c.beginPath();
-        for (let s = 0; s < 5; s++) { const x0 = s * W / 5, x1 = (s + 1) * W / 5; c.moveTo(x0, 14); c.quadraticCurveTo((x0 + x1) / 2, 106, x1, 14); } c.stroke();
+        c.globalAlpha = 1; c.strokeStyle = v.garland === 'bottom' ? 'rgba(10,18,36,.95)' : 'rgba(40,25,15,.9)'; c.lineWidth = 3; c.beginPath();
+        for (let s = 0; s < 5; s++) { const x0 = s * W / 5, x1 = (s + 1) * W / 5; c.moveTo(x0, GY0); c.quadraticCurveTo((x0 + x1) / 2, GY0 + GS * 2, x1, GY0); } c.stroke();
         for (const l of gar) { const a = .35 + .65 * Math.max(0, Math.sin(T * l.s + l.p)); c.globalAlpha = a * .35; c.fillStyle = l.c; c.beginPath(); c.arc(l.x, l.y + 8, 22, 0, 7); c.fill(); c.globalAlpha = .6 + a * .4; c.beginPath(); c.ellipse(l.x, l.y + 10, 6, 9, 0, 0, 7); c.fill(); }
       }
       // снег
