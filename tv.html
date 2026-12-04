@@ -83,6 +83,10 @@ if (window.RazApp) document.querySelector('meta[name=viewport]').setAttribute('c
   #upd .ub{margin-top:36px;height:14px;border-radius:99px;background:rgba(255,255,255,.12);overflow:hidden}
   #upd .ub i{display:block;height:100%;width:0;background:#0a84ff;border-radius:99px}
   #upd small{display:block;margin-top:28px;font-size:24px;font-weight:500;color:rgba(235,235,245,.45)}
+  /* новогодний фон (xmas-bg.js): вместо цветных пятен; в приложении виден только на снимке фона */
+  .xmas{position:absolute;left:0;top:0;width:1920px;height:1080px;z-index:0;pointer-events:none}
+  #stage.xmas-on .bgfx{display:none!important}
+  #stage.native:not(.m-bg) .xmas{display:none!important}
   /* режим приложения «Студия»: страница рисуется за кадром слоями (фон, шапка, карточки), а показывает и анимирует их сама приставка */
   html.native,html.native.dark,html.native body{background:transparent!important}
   #stage.native,#stage.native *{animation:none!important;transition:none!important}
@@ -122,6 +126,7 @@ window.__errs=[];window.onerror=function(m,s,l){window.__errs.push(String(m).sli
 </script>
 <script src="firebase-config.js?v=202611132203"></script>
 <script src="tv-core.js?v=202611211900"></script>
+<script src="xmas-bg.js?v=202612041"></script>
 </head>
 <body>
 <div id="stage">
@@ -348,6 +353,7 @@ function applySettings(){
   st.classList.toggle('lite', DATA.lite); TV.LITE = DATA.lite;
   st.classList.toggle('dark', DATA.theme === 'dark'); TV.THEME = DATA.theme; document.documentElement.classList.toggle('dark', DATA.theme === 'dark');
   document.getElementById('foot').textContent = DATA.foot || '';
+  if (window.XMAS) { const xm = XMAS.on(); st.classList.toggle('xmas-on', xm); if (xm) XMAS.start(st, !!window.RazApp); else XMAS.stop(); }
   const base = TV.bgApply ? TV.bgApply(st, DATA.bg, DATA.theme) : ''; if (typeof nbase !== 'undefined') nbase = base || ''; if (base) document.body.style.background = base; document.body.style.background = DATA.theme === 'dark' ? '#000' : '#fff';
   // плашки сверху: размер, порядок, город погоды — из редактора
   const hd = DATA.hdr || {}; let mx = 0;
