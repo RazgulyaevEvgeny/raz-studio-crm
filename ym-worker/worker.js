@@ -13,8 +13,8 @@
  *   GET  /search?k=KEY&q=ТЕКСТ                             → { tracks:[…] } — поиск треков для пульта в телефоне
  *   POST /feedback?k=KEY                                   ← { st, type, trackId, albumId, batchId, played }
  *
- *   st=pl:newyear — не станция, а плейлист: ищем «новогодние хиты», берём официальный плейлист Яндекса
- *   (или самый популярный) и отдаём его треки вперемешку, по 10 за раз.
+ *   st=pl:newyear — не станция, а плейлист: собираем зарубежную рождественскую классику
+ *   (Sinatra, Mariah Carey, Wham!…) поиском по каждой песне и отдаём вперемешку, по 10 за раз.
  *
  * API у Яндекс Музыки неофициальное. Если Яндекс что-то поменяет — правится здесь, экран трогать не нужно.
  */
@@ -60,8 +60,8 @@ export default {
       }
 
       if (url.pathname === '/wave' && (q.get('st') || '').startsWith('pl:')) {
-        const tracks = await playlistTracks(ym, q.get('st').slice(3));
-        return json({ batchId: '', tracks }, 200, cors);
+        const tag = q.get('st').slice(3), tracks = await playlistTracks(ym, tag);
+        return json({ batchId: '', tracks, from: (plCache[tag] || {}).from || '' }, 200, cors);
       }
 
       if (url.pathname === '/wave') {
@@ -119,34 +119,34 @@ export default {
 };
 
 /* Плейлисты-подборки: какой текст искать. Найденный плейлист запоминаем на 6 часов. */
-const PLAYLISTS = { newyear: ['новогодние хиты', 'новый год', 'новогодние песни'] };
+// newyear — зарубежная классика Рождества. Чужие плейлисты оказались забиты каверами,
+// поэтому собираем свой: ищем каждую песню по «исполнитель название» и берём первый найденный оригинал.
+const PLAYLISTS = { newyear: [
+  'Frank Sinatra Jingle Bells', 'Mariah Carey All I Want for Christmas Is You', 'Wham! Last Christmas', 'Bing Crosby White Christmas',
+  'Michael Bublé It\'s Beginning to Look a Lot Like Christmas', 'Brenda Lee Rockin\' Around the Christmas Tree', 'Bobby Helms Jingle Bell Rock',
+  'Dean Martin Let It Snow', 'Nat King Cole The Christmas Song', 'Andy Williams It\'s the Most Wonderful Time of the Year',
+  'Burl Ives A Holly Jolly Christmas', 'José Feliciano Feliz Navidad', 'Chuck Berry Run Rudolph Run', 'Elvis Presley Blue Christmas',
+  'Frank Sinatra Have Yourself a Merry Little Christmas', 'Ella Fitzgerald Sleigh Ride', 'Eartha Kitt Santa Baby', 'The Ronettes Sleigh Ride',
+  'Darlene Love Christmas (Baby Please Come Home)', 'Paul McCartney Wonderful Christmastime', 'Band Aid Do They Know It\'s Christmas',
+  'Slade Merry Xmas Everybody', 'Shakin\' Stevens Merry Christmas Everyone', 'Chris Rea Driving Home for Christmas', 'Boney M. Mary\'s Boy Child',
+  'Louis Armstrong Zat You, Santa Claus', 'Dean Martin Baby It\'s Cold Outside', 'Perry Como It\'s Beginning to Look a Lot Like Christmas',
+  'The Jackson 5 Santa Claus Is Coming to Town', 'Kelly Clarkson Underneath the Tree', 'Ariana Grande Santa Tell Me', 'Michael Bublé Holly Jolly Christmas',
+  'John Lennon Happy Xmas (War Is Over)', 'Gene Autry Rudolph the Red-Nosed Reindeer', 'Judy Garland Have Yourself a Merry Little Christmas',
+  'Frank Sinatra Let It Snow', 'ABBA Happy New Year', 'Bing Crosby Jingle Bells', 'Ella Fitzgerald Frosty the Snowman', 'Michael Bublé Santa Claus Is Coming to Town',
+] };
 const plCache = {};
 async function playlistTracks(ym, tag) {
-  const queries = PLAYLISTS[tag]; if (!queries) return [];
+  const songs = PLAYLISTS[tag]; if (!songs) return [];
   let c = plCache[tag];
-  if (!c || Date.now() - c.at > 6 * 3600e3) {
-    let best = null;
-    for (const text of queries) {
-      const j = await (await ym(`/search?text=${encodeURIComponent(text)}&type=playlist&page=0&nocorrect=false`)).json();
-      const list = (((j.result || {}).playlists || {}).results || []).filter(p => p && (p.trackCount || 0) >= 20);
-      const login = p => String((p.owner && p.owner.login) || '');
-      // сначала плейлисты самого Яндекса (yamusic-…, music-blog), потом самый популярный
-      const off = list.filter(p => /^(yamusic|music-blog|yandexmusic)/i.test(login(p)));
-      const pick = (off.length ? off : list).sort((a, b) => (b.likesCount || 0) - (a.likesCount || 0))[0];
-      if (pick && (!best || (off.length && !/^(yamusic|music-blog|yandexmusic)/i.test(login(best))))) best = pick;
-      if (best && /^(yamusic|music-blog|yandexmusic)/i.test(login(best))) break;
+  if (!c || Date.now() - c.at > 12 * 3600e3 || c.tracks.length < 5) {
+    const found = [], seen = new Set();
+    for (let i = 0; i < songs.length; i += 8) {   // по 8 запросов за раз, чтобы Яндекс не обиделся
+      const part = await Promise.all(songs.slice(i, i + 8).map(text =>
+        ym(`/search?text=${encodeURIComponent(text)}&type=track&page=0&nocorrect=false`).then(r => r.json())
+          .then(j => ((((j.result || {}).tracks || {}).results || []).find(t => t && t.available !== false)) || null).catch(() => null)));
+      part.forEach(t => { if (t && !seen.has(String(t.id))) { seen.add(String(t.id)); found.push(mapTrack(t)); } });
     }
-    if (!best) return [];
-    const uid = best.uid || (best.owner && best.owner.uid);
-    const pj = await (await ym(`/users/${uid}/playlists/${best.kind}?rich-tracks=true`)).json();
-    let items = ((pj.result || {}).tracks || []);
-    let tracks = items.map(x => x.track).filter(t => t && t.available !== false);
-    if (!tracks.length && items.length) {   // Яндекс отдал только номера треков — дозапрашиваем сами треки
-      const ids = items.map(x => x.id).filter(Boolean).slice(0, 300).join(',');
-      const tj = await (await ym('/tracks', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: 'track-ids=' + encodeURIComponent(ids) })).json();
-      tracks = (tj.result || []).filter(t => t && t.available !== false);
-    }
-    c = plCache[tag] = { at: Date.now(), tracks: tracks.map(mapTrack) };
+    c = plCache[tag] = { at: Date.now(), tracks: found, from: found.length + ' songs' };
   }
   const all = c.tracks.slice();
   for (let i = all.length - 1; i > 0; i--) { const k = Math.floor(Math.random() * (i + 1)); [all[i], all[k]] = [all[k], all[i]]; }
