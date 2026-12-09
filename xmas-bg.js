@@ -1,4 +1,4 @@
-/* Новогодний фон клиентского экрана: «Снежная ночь» + гирлянда снизу (выбор Евгения 04.12.2026).
+/* Новогодний фон клиентского экрана: «Снежная ночь» — только падающий снег (09.12.2026 Евгений убрал гирлянду и ёлку).
    Небо, холмы и ёлки рисуются один раз; каждый кадр — только снежинки и мигающие огоньки.
    Холст в половинном разрешении (960×540) и 30 кадров в секунду — чтобы не грузить приставку.
    В приложении «Студия» страница отдаёт неподвижную картинку, а снег и огоньки рисует сама приставка (RazApp.snow). */
@@ -33,6 +33,8 @@
   }
   // все огоньки: на ёлке (круглые) и на гирлянде (лампочки-овалы). g — радиус свечения, rx/ry — сама лампочка
   function lights() {
+    return [];   // гирлянду и огоньки на ёлке убрали — остаётся только снег
+    // eslint-disable-next-line no-unreachable
     const L = [], tc = ['#ffd36b', '#ff6b6b', '#7fd3ff', '#ffb04a', '#b8ff8a', '#ff8ad8'], gc = ['#ff4d4d', '#ffd24d', '#4dd2ff', '#7dff6b', '#ff8af0'], t = TREE, r0 = Math.max(2.4, t.h / 70);
     for (let r = 0; r < 5; r++) {
       const fy = .2 + r * .16, y = t.y - t.h * .1 - t.h * .9 * (1 - fy), half = t.h * .31 * fy * 1.05, n = 3 + r * 2;
@@ -54,12 +56,7 @@
     const g = c.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#0d1b3a'); g.addColorStop(.55, '#081127'); g.addColorStop(1, '#04070f');
     c.fillStyle = g; c.fillRect(0, 0, W, H);
     for (let i = 0; i < 70; i++) { c.fillStyle = 'rgba(255,255,255,' + rnd(.15, .7) + ')'; c.beginPath(); c.arc(rnd(0, W), rnd(0, H * .75), rnd(.6, 1.8), 0, 7); c.fill(); }
-    const t = TREE, gl = c.createRadialGradient(t.x, t.y - t.h * .5, 10, t.x, t.y - t.h * .5, 2.6 * t.h);
-    gl.addColorStop(0, 'rgba(255,190,90,.32)'); gl.addColorStop(1, 'rgba(255,190,90,0)'); c.fillStyle = gl; c.fillRect(0, 0, W, H);
-    hill(c, '#0f1f3d', 1000, 50); hill(c, '#1a3360', 1045, 34);
-    SMALL.forEach(e => fir(c, e[0], e[1], e[2], '#16304a'));
-    fir(c, t.x, t.y, t.h, '#14583a', '#0c3b27');
-    wire(c);
+    hill(c, '#0f1f3d', 1000, 50); hill(c, '#1a3360', 1045, 34);   // без ёлок и гирлянды
     if (withLights) { L.forEach(l => drawLight(c, l, 1)); c.globalAlpha = 1; }
     return cv;
   }
