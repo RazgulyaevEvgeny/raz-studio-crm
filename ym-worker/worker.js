@@ -13,7 +13,8 @@
  *   GET  /search?k=KEY&q=ТЕКСТ                             → { tracks:[…] } — поиск треков для пульта в телефоне
  *   POST /feedback?k=KEY                                   ← { st, type, trackId, albumId, batchId, played }
  *
- *   st=pl:likes — «Моя коллекция»: песни, отмеченные ❤ «Мне нравится» в Яндекс Музыке, вперемешку по 10.
+ *   st=pl:likes — «Моя коллекция»: песни, отмеченные ❤ «Мне нравится» в Яндекс Музыке, ПО ПОРЯДКУ, как в приложении
+ *   (сверху новые). Без last — с первой песни; с last=ID — следующие 10 после этой песни; в конце списка — снова сначала.
  *   st=pl:newyear — не станция, а плейлист: собираем зарубежную рождественскую классику
  *   (Sinatra, Mariah Carey, Wham!…) поиском по каждой песне и отдаём вперемешку, по 10 за раз.
  *
@@ -61,7 +62,7 @@ export default {
       }
 
       if (url.pathname === '/wave' && q.get('st') === 'pl:likes') {
-        const tracks = await likedTracks(ym);
+        const tracks = await likedTracks(ym, q.get('last'));
         return json({ batchId: '', tracks, from: likesCache ? likesCache.ids.length + ' liked' : '' }, 200, cors);
       }
 
@@ -159,30 +160,37 @@ async function playlistTracks(ym, tag) {
   return all.slice(0, 10);
 }
 
-/* «Моя коллекция» = песни с ❤ «Мне нравится» владельца токена. Список запоминаем на 20 минут
-   (новые лайки подхватятся сами), каждый раз отдаём 10 случайных, недавно сыгранные стараемся не повторять. */
+/* «Моя коллекция» = песни с ❤ «Мне нравится» владельца токена, по порядку как в Яндекс Музыке (сверху новые).
+   Список запоминаем на 20 минут (новые лайки подхватятся сами). Экран присылает last — последнюю песню,
+   которая у него уже есть, и получает 10 следующих за ней. Дошли до конца — начинаем сначала. */
 let likesCache = null;
-const likesPlayed = [];
-async function likedTracks(ym) {
+async function likedTracks(ym, last) {
   if (!likesCache || Date.now() - likesCache.at > 20 * 60e3 || !likesCache.ids.length) {
     const acc = await (await ym('/account/status')).json();
     const uid = ((acc.result || {}).account || {}).uid;
     if (!uid) throw new Error('нет входа в Яндекс Музыку');
     const j = await (await ym(`/users/${uid}/likes/tracks`)).json();
-    const ids = (((j.result || {}).library || {}).tracks || []).map(t => t.albumId ? `${t.id}:${t.albumId}` : String(t.id));
-    likesCache = { at: Date.now(), ids };
+    const list = (((j.result || {}).library || {}).tracks || []).map((t, i) => ({ t, i, ts: Date.parse(t.timestamp || '') || 0 }));
+    list.sort((a, b) => (b.ts - a.ts) || (a.i - b.i));   // сверху — последние лайки, как в приложении
+    likesCache = { at: Date.now(), ids: list.map(({ t }) => t.albumId ? `${t.id}:${t.albumId}` : String(t.id)) };
   }
   const ids = likesCache.ids; if (!ids.length) return [];
-  const recent = new Set(likesPlayed.slice(-Math.floor(ids.length * 0.7)));
-  let pool = ids.filter(id => !recent.has(id)); if (pool.length < 10) pool = ids.slice();
-  for (let i = pool.length - 1; i > 0; i--) { const k = Math.floor(Math.random() * (i + 1)); [pool[i], pool[k]] = [pool[k], pool[i]]; }
-  const pick = pool.slice(0, 14);   // с запасом: часть песен может быть недоступна
-  const r = await (await ym('/tracks', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-    body: 'track-ids=' + encodeURIComponent(pick.join(',')) + '&with-positions=false' })).json();
-  const out = (r.result || []).filter(t => t && t.available !== false).slice(0, 10);
-  out.forEach(t => likesPlayed.push(String(t.id) + (t.albums && t.albums[0] ? ':' + t.albums[0].id : '')));
-  if (likesPlayed.length > 3000) likesPlayed.splice(0, likesPlayed.length - 3000);
-  return out.map(mapTrack);
+  const pos = last ? ids.findIndex(x => x.split(':')[0] === String(last).split(':')[0]) : -1;
+  const out = [];
+  for (let start = pos + 1, round = 0; out.length < 10 && round < 4; round++) {
+    const pick = [];
+    for (let k = 0; k < 14 && pick.length < ids.length; k++) pick.push(ids[(start + k) % ids.length]);
+    start = (start + pick.length) % ids.length;
+    const r = await (await ym('/tracks', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      body: 'track-ids=' + encodeURIComponent(pick.join(',')) + '&with-positions=false' })).json();
+    const byId = {}; (r.result || []).forEach(t => { if (t) byId[String(t.id)] = t; });
+    for (const id of pick) {   // Яндекс может вернуть песни не по порядку — раскладываем по своему списку
+      const t = byId[id.split(':')[0]];
+      if (t && t.available !== false && out.length < 10) out.push(mapTrack(t));
+    }
+    if (pick.length >= ids.length) break;
+  }
+  return out;
 }
 
 function mapTrack(t) {
