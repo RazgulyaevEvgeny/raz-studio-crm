@@ -13,6 +13,7 @@
  *   GET  /search?k=KEY&q=ТЕКСТ                             → { tracks:[…] } — поиск треков для пульта в телефоне
  *   POST /feedback?k=KEY                                   ← { st, type, trackId, albumId, batchId, played }
  *
+ *   st=pl:likes — «Моя коллекция»: песни, отмеченные ❤ «Мне нравится» в Яндекс Музыке, вперемешку по 10.
  *   st=pl:newyear — не станция, а плейлист: собираем зарубежную рождественскую классику
  *   (Sinatra, Mariah Carey, Wham!…) поиском по каждой песне и отдаём вперемешку, по 10 за раз.
  *
@@ -57,6 +58,11 @@ export default {
           id: s.id.type + ':' + s.id.tag, name: s.name, type: s.id.type,
         }));
         return json({ stations }, 200, cors);
+      }
+
+      if (url.pathname === '/wave' && q.get('st') === 'pl:likes') {
+        const tracks = await likedTracks(ym);
+        return json({ batchId: '', tracks, from: likesCache ? likesCache.ids.length + ' liked' : '' }, 200, cors);
       }
 
       if (url.pathname === '/wave' && (q.get('st') || '').startsWith('pl:')) {
@@ -151,6 +157,32 @@ async function playlistTracks(ym, tag) {
   const all = c.tracks.slice();
   for (let i = all.length - 1; i > 0; i--) { const k = Math.floor(Math.random() * (i + 1)); [all[i], all[k]] = [all[k], all[i]]; }
   return all.slice(0, 10);
+}
+
+/* «Моя коллекция» = песни с ❤ «Мне нравится» владельца токена. Список запоминаем на 20 минут
+   (новые лайки подхватятся сами), каждый раз отдаём 10 случайных, недавно сыгранные стараемся не повторять. */
+let likesCache = null;
+const likesPlayed = [];
+async function likedTracks(ym) {
+  if (!likesCache || Date.now() - likesCache.at > 20 * 60e3 || !likesCache.ids.length) {
+    const acc = await (await ym('/account/status')).json();
+    const uid = ((acc.result || {}).account || {}).uid;
+    if (!uid) throw new Error('нет входа в Яндекс Музыку');
+    const j = await (await ym(`/users/${uid}/likes/tracks`)).json();
+    const ids = (((j.result || {}).library || {}).tracks || []).map(t => t.albumId ? `${t.id}:${t.albumId}` : String(t.id));
+    likesCache = { at: Date.now(), ids };
+  }
+  const ids = likesCache.ids; if (!ids.length) return [];
+  const recent = new Set(likesPlayed.slice(-Math.floor(ids.length * 0.7)));
+  let pool = ids.filter(id => !recent.has(id)); if (pool.length < 10) pool = ids.slice();
+  for (let i = pool.length - 1; i > 0; i--) { const k = Math.floor(Math.random() * (i + 1)); [pool[i], pool[k]] = [pool[k], pool[i]]; }
+  const pick = pool.slice(0, 14);   // с запасом: часть песен может быть недоступна
+  const r = await (await ym('/tracks', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+    body: 'track-ids=' + encodeURIComponent(pick.join(',')) + '&with-positions=false' })).json();
+  const out = (r.result || []).filter(t => t && t.available !== false).slice(0, 10);
+  out.forEach(t => likesPlayed.push(String(t.id) + (t.albums && t.albums[0] ? ':' + t.albums[0].id : '')));
+  if (likesPlayed.length > 3000) likesPlayed.splice(0, likesPlayed.length - 3000);
+  return out.map(mapTrack);
 }
 
 function mapTrack(t) {
