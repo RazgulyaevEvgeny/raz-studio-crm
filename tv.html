@@ -232,7 +232,8 @@ function showStation(){ document.getElementById('station').textContent = MUSIC.s
 const api = (p,o) => fetch(`${YM.worker}${p}${p.indexOf('?')>=0?'&':'?'}k=${encodeURIComponent(YM.key)}`, o).then(r=>r.json());
 const fb = (type, extra) => api('/feedback',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.assign({type:type,batchId:batch,st:MUSIC.st},extra||{}))}).catch(()=>{});
 async function refill(){
-  const q = '/wave?st=' + encodeURIComponent(MUSIC.st) + '&mood=' + MUSIC.mood + '&div=' + MUSIC.div + '&lang=' + MUSIC.lang + (lastId ? '&last=' + lastId : '');
+  const tail = queue.length ? queue[queue.length - 1].id : lastId;   // «после какой песни продолжать» — после последней уже полученной
+  const q = '/wave?st=' + encodeURIComponent(MUSIC.st) + '&mood=' + MUSIC.mood + '&div=' + MUSIC.div + '&lang=' + MUSIC.lang + (tail ? '&last=' + tail : '');
   const j = await api(q); batch = j.batchId || batch; queue.push.apply(queue, j.tracks || []);
 }
 /* треки скачиваются в память целиком заранее: следующий — пока играет текущий.
