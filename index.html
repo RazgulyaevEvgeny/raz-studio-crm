@@ -7673,6 +7673,22 @@ setInterval(()=>{const a=document.activeElement;if(loaded&&!(a&&(a.matches('inpu
   /* кольцо плана: подпись */
   .hm-plan .hm-pl::before{content:'План месяца';color:var(--muted);font:600 11px var(--f);margin-bottom:2px}
 }
+/* задача 10: телефон компактнее, анимации вдвое быстрее */
+@media(max-width:640px){
+  .ph h1,#p-home .ph h1{font-size:26px!important}
+  .ph p{font-size:12.5px}
+  .page{gap:12px!important}
+  #pack .pcol{gap:12px!important}
+  .w-h h2{font-size:19px}
+}
+.page:not([hidden]){animation-duration:.2s!important}
+.ed-panel{animation-duration:.25s!important}
+.sh,.toast,.ed-back,.sh-ov{animation-duration:.22s!important}
+body>.shell{transition-duration:.25s!important}
+.btn,.go,.chip,.tab,.pill,.fab,.mrow,.stat,.sh-x,.seg button,.bnav button,.kq,.tday-t{transition-duration:.18s,.1s,.1s,.1s!important}
+/* задача 10: плашка «Нет связи» жёлтая, а не красная (это не ошибка) */
+.net-bar{background:#ffcc00!important;color:#1c1c1e!important}
+@media(max-width:640px){.net-bar{left:12px;right:12px;transform:none;text-align:center;border-radius:14px;font-size:13px;padding:9px 12px}}
 /* задача 9: переключатель «Кто получает» */
 .own-seg{align-self:flex-start;background:var(--fill,var(--paper))}
 .own-seg button{min-height:34px;padding:0 18px}
@@ -8197,9 +8213,9 @@ function openMore(){
 
 /* ---------- нет интернета или запись не прошла — говорим об этом прямо ---------- */
 function netBar(msg){const b=$('net-bar');if(!b)return;b.textContent=msg||'';b.hidden=!msg}
-addEventListener('offline',()=>netBar('Нет интернета. Изменения сохранятся, когда связь вернётся.'));
+addEventListener('offline',()=>netBar('Нет связи. Изменения сохранятся, когда связь вернётся.'));
 addEventListener('online',()=>{netBar('');toast('Связь вернулась')});
-if(!navigator.onLine)netBar('Нет интернета. Изменения сохранятся, когда связь вернётся.');
+if(!navigator.onLine)netBar('Нет связи. Изменения сохранятся, когда связь вернётся.');
 addEventListener('unhandledrejection',e=>{
   const r=e.reason||{},code=String(r.code||'');
   if(/permission|denied|invalid_argument|not_granted|unavailable|quota|resource-exhausted|deadline/.test(code)){toast('Не сохранилось: '+handleWriteError(r));}
