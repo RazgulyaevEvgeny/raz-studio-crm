@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#e6edff">
 <script>try{if(localStorage.getItem('raz.theme')==='dark'){document.documentElement.classList.add('dark');document.querySelector('meta[name=theme-color]').content='#0a0f25'}}catch(_){}</script>
 <meta name="robots" content="noindex,nofollow">
-<meta name="app-build" content="20261211152000">
+<meta name="app-build" content="20261213180000">
 <link rel="icon" href="favicon.ico?v=3" sizes="48x48">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=3">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=3">
@@ -482,6 +482,7 @@ button{cursor:pointer;border:0;background:none;transition:background-color .15s,
 .st-w::before{content:"";position:absolute;left:11px;top:50%;width:8px;height:8px;margin-top:-4px;border-radius:50%;background:var(--sc);pointer-events:none}
 .st:disabled{cursor:default;background-image:none;padding-right:14px}
 .c-status{display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-width:0}
+:root{--warn-o:#ff9500}.stuck{display:inline-block;background:color-mix(in srgb,#ff9500 16%,transparent);color:#c76a00;font:600 11.5px/1.3 var(--f);border-radius:7px;padding:2px 7px;max-width:100%}.dark .stuck{color:#ffb340}.stuck-t{color:#c76a00}.dark .stuck-t{color:#ffb340}
 .st-cm{max-width:180px;min-height:24px;padding:0 9px;border-radius:999px;font:600 12px var(--f);color:var(--blue);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:left}
 .st-cm:hover{box-shadow:inset 0 0 0 1.5px var(--blue)}
 .st-cm.on{background:var(--paper);color:var(--ink)}
@@ -819,6 +820,9 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
 .blegend i.now{width:14px;height:10px;border-radius:3px;background:color-mix(in srgb,var(--blue) 16%,var(--paper));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--blue) 35%,transparent)}
 .task.boss.now{background:color-mix(in srgb,var(--blue) 12%,var(--paper))}
 .btask{background:var(--paper);border-radius:14px;box-shadow:inset 3px 0 0 var(--sc);display:flex;flex-direction:column;min-width:0}
+.eqg .bt-row{display:flex;align-items:center}.eqg-i{width:30px;height:30px;margin-left:12px;border-radius:9px;display:grid;place-items:center;flex:none;color:#fff;background:var(--sc)}.eqg-i svg{width:16px;height:16px}.eqg .bt-h{flex:1;padding-left:10px}.eqg .bt-t small .late{color:var(--danger);font-weight:600}
+.eqg-b{display:flex;flex-direction:column;gap:6px;padding:0 10px 10px}.eqg-b .btask{background:var(--tile)}.eqg.open .eqg-b .btask:not(.open) .bt-x .chev{transform:none}
+.bday .ev.eq{font-weight:600}
 .btask.now{background:color-mix(in srgb,var(--blue) 12%,var(--paper))}
 .btask.done .bt-t b{text-decoration:line-through;color:var(--muted)}
 .bt-h{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:8px;width:100%;text-align:left;padding:8px 6px 8px 14px;min-height:50px;font:inherit;color:inherit;cursor:pointer}
@@ -2233,7 +2237,9 @@ details.dsec[open]>summary::after{transform:rotate(-135deg);margin-top:4px}
     <div class="ph"><div><h1>Аналитика</h1><p id="an-sub">Сколько заработали, что заказывают чаще и когда.</p></div><button class="btn outline" type="button" id="xim-btn" hidden>Загрузить из Excel</button></div>
     <div class="an-bar"><div class="an-seg" id="an-per" role="group" aria-label="Период"></div><div class="an-step" id="an-step"><button type="button" data-anstep="-1" aria-label="Предыдущий месяц">‹</button><b id="an-step-l"></b><button type="button" data-anstep="1" aria-label="Следующий месяц">›</button></div><select id="an-month" class="chip an-mon" aria-label="Выбрать месяц" hidden></select></div>
     <div class="w an-hero"><div class="an-ht" id="an-ht"></div><div class="cols" id="an-dyn"></div><p class="an-note" id="an-dyn-n"></p><span hidden><span id="an-dyn-h"></span><span id="an-dyn-c"></span></span></div>
+    <div class="an-sum" id="an-sum"></div>
     <div class="an-hl-w"><h2 class="an-sh">Основное</h2><div class="an-hl" id="an-hl"></div></div>
+    <button type="button" class="btn white an-more-b" data-anmore>Подробнее: услуги, клиенты, расходы</button>
     <div class="an-grid">
       <div class="w an-box"><div class="w-h"><h2>Деньги</h2></div><div class="an-kpis" id="an-kpis"></div></div>
       <div class="w an-box"><div class="w-h"><h2>Что продаём</h2></div><div class="an-tabs" data-antabs="sell"><button type="button" data-antab="sell:0" aria-selected="true">Услуги</button><button type="button" data-antab="sell:1" aria-selected="false">Позиции</button><button type="button" data-antab="sell:2" aria-selected="false">Kaspi</button><button type="button" data-antab="sell:3" aria-selected="false">Топперы</button></div>
@@ -2318,11 +2324,12 @@ details.dsec[open]>summary::after{transform:rotate(-135deg);margin-top:4px}
       <div><h1>Календарь</h1><p>Заказы и задачи видны в каждый день своего срока. Яркая плашка: день сдачи.</p></div>
     </div>
     <div id="load-box"></div>
+    <div class="cal-feed" id="cal-feed"></div>
     <div class="cal-page">
       <div class="big">
         <div class="big-h">
           <h2 id="big-title"></h2>
-          <div class="mnav"><button type="button" id="cal-today" class="btn white sm" style="width:auto;border-radius:999px">Сегодня</button><button type="button" id="cal-prev" aria-label="Предыдущий месяц">‹</button><button type="button" id="cal-next" aria-label="Следующий месяц">›</button></div>
+          <div class="mnav"><button type="button" class="btn white sm cw-feedb" data-cwfeed style="width:auto;border-radius:999px">Лента</button><button type="button" id="cal-today" class="btn white sm" style="width:auto;border-radius:999px">Сегодня</button><button type="button" id="cal-prev" aria-label="Предыдущий месяц">‹</button><button type="button" id="cal-next" aria-label="Следующий месяц">›</button></div>
         </div>
         <div class="bg" id="big-grid"></div>
         <div class="legend"><span style="--sc:var(--blue)"><i></i>сдать заказ</span><span style="--sc:var(--boss)"><i></i>задача</span><span style="--sc:var(--task)"><i></i>дело дня</span><span style="--sc:var(--st-ready)"><i></i>оплата Kaspi</span><span style="--sc:var(--danger)"><i></i>просрочено</span></div>
@@ -2424,7 +2431,7 @@ details.dsec[open]>summary::after{transform:rotate(-135deg);margin-top:4px}
       <div class="fld" id="custom-wrap" hidden><label for="f-custom">Название услуги *</label><input id="f-custom" autocomplete="off" placeholder="Например: лазерная гравировка"></div>
       <div class="grid2">
         <div class="fld"><label for="f-status">Статус</label><select id="f-status"></select></div>
-        <div class="fld"><label for="f-owner">Ответственный</label><input id="f-owner" data-sugg="owners-dl" autocomplete="off" placeholder="Кто ведёт заказ"></div>
+        <div class="fld"><span class="lb" id="own-lb">Кто получает</span><div class="seg own-seg" id="own-seg" role="group" aria-labelledby="own-lb"></div><input id="f-owner" type="hidden"></div>
       </div>
       <div class="fld"><label for="f-stnote">Комментарий к статусу для клиента</label><input id="f-stnote" list="stnote-dl" maxlength="120" autocomplete="off" placeholder="Например: на печати">
         <div class="sugg" id="stnote-sugg"><button type="button" data-stnote="На печати">На печати</button><button type="button" data-stnote="На вышивке">На вышивке</button><button type="button" data-stnote="На упаковке">На упаковке</button><button type="button" data-stnote="Ждём материал">Ждём материал</button><button type="button" data-stnote="Согласуем макет">Согласуем макет</button></div>
@@ -2458,6 +2465,7 @@ details.dsec[open]>summary::after{transform:rotate(-135deg);margin-top:4px}
         <div class="fld"><label for="f-paid">Оплачено</label><div class="suffix"><input id="f-paid" type="number" min="0" step="1" inputmode="numeric"><span>₸</span></div></div>
       </div>
       <div class="sum"><span>Остаток к оплате <button class="linkbtn" type="button" id="pay-full">· оплачено полностью</button></span><b id="f-rest">0 ₸</b></div>
+      <div class="pay-log" id="pay-log" hidden></div>
       <div class="pub-row" id="pub-row" hidden><span>Страница заказа для клиента: состав, сроки, оплата и статус</span><span class="pub-a"><a class="wa" id="pub-open" target="_blank" rel="noopener">Открыть ↗</a><button class="linkbtn" type="button" id="pub-copy">Скопировать ссылку</button></span></div>
       <div class="pub-row" id="lb-row" hidden><span>Этикетка на упаковку, 54×40 мм</span><span class="pub-a"><button class="linkbtn" type="button" id="lb-open">Сделать этикетку</button></span></div>
       <div class="fld"><label for="f-notes">Заметки</label><textarea id="f-notes" placeholder="Макет согласован в WhatsApp, клиент заберёт сам и т.п."></textarea></div>
@@ -2470,6 +2478,10 @@ details.dsec[open]>summary::after{transform:rotate(-135deg);margin-top:4px}
       <div class="meta" id="f-meta"></div>
       <details class="hist" id="f-hist" hidden><summary>История изменений</summary><div id="f-hist-list"></div></details>
     </div>
+    <script>/* задача 4: окно заказа на компьютере в две колонки (на телефоне колонки «прозрачные») */
+    (function(){const m=document.getElementById('pane-main');const L=document.createElement('div'),R=document.createElement('div');L.className='edc edc-l';R.className='edc edc-r';R.id='edc-r';
+      const S=document.createElement('div');S.id='ed-sum';S.className='ed-sum';
+      let right=false;[...m.children].forEach(el=>{if(el.classList.contains('oi-box'))right=true;const back=el.matches('.ofiles,.meta,.hist')||!!el.querySelector('#f-notes');(right&&!back?R:L).appendChild(el)});m.append(S,L,R)})();</script>
     <div class="ed-body" id="pane-cost" hidden>
       <div class="pnl"><div><small>Сумма заказа</small><b id="c-price">0 ₸</b></div><div><small>Потратили</small><b id="c-cost">0 ₸</b></div><div><small>Прибыль</small><b id="c-profit">0 ₸</b></div></div>
       <div class="meta" id="c-margin"></div>
@@ -2914,6 +2926,18 @@ function relDue(o){
 const debtOf=o=>o.status==='cancel'?0:Math.max(0,(+o.price||0)-(+o.paid||0));
 const isOpen=o=>!CLOSED.has(o.status)&&o.status!=='ready';
 const isOverdue=o=>o.deadline&&isOpen(o)&&dayDiff(o.deadline)<0;
+/* застрявший заказ: оплачен, а 2+ дня стоит в «Новом»/«Согласовании»; или до срока 2 дня и меньше, а в работу не взят.
+   Просроченные считаются отдельно (фильтр «Просрочено»). Kaspi-записи не трогаем. */
+function stuckWhy(o){
+  if(!o||!isOpen(o)||o.status==='ready'||isKaspiLedger(o)||isOverdue(o))return '';
+  const early=o.status==='new'||o.status==='agree';
+  const since=+((o.statusAt||{})[o.status])||+o.createdAt||0,days=since?Math.floor((Date.now()-since)/864e5):0;
+  const paid=(+o.price||0)>0&&!debtOf(o)||(+o.paid||0)>0;
+  if(early&&paid&&days>=2)return 'оплачен, '+days+' дн в «'+ST[o.status].label+'»';
+  if(o.deadline&&(o.status==='new'||o.status==='agree'||o.status==='design')){const n=dayDiff(o.deadline);if(n<=2)return (n<=0?'сдать сегодня':n===1?'сдать завтра':'сдать через 2 дня')+', а ещё «'+ST[o.status].label+'»'}
+  return '';
+}
+const isStuck=o=>!!stuckWhy(o);
 const isToday=o=>o.deadline&&!CLOSED.has(o.status)&&dayDiff(o.deadline)===0;
 const taskLate=t=>!t.done&&t.date&&dayDiff(t.date)<0;
 function waLink(p){let d=String(p||'').replace(/\D/g,'');if(d.length===11&&d[0]==='8')d='7'+d.slice(1);if(d.length===10)d='7'+d;return d.length>=11?'https://wa.me/'+d:''}
@@ -2946,6 +2970,20 @@ function fmtRange(from,to){
   return m1===m2?d1+'–'+d2+' '+MONTHS[m2-1]:fmtDate(from)+' – '+fmtDate(to);
 }
 const receivedOf=o=>o.receivedAt||(o.createdAt?ds(new Date(o.createdAt)):'');
+/* выручка по дате оплаты (задача 6): каждое изменение «Оплачено» пишется в o.pays [{d,a}].
+   Заказ превращается в «кусочки денег» с датой оплаты. Старые заказы (заведены до журнала, без o.payLog): то, что не попало в журнал, считается по дате получения.
+   Новые заказы (o.payLog) попадают в выручку только когда за них заплатили. Kaspi: по дате заказа, как раньше. */
+function paySlices(o){
+  if(!o||o.virtual||isKaspiLedger(o))return [o];
+  const price=+o.price||0,rec=receivedOf(o),pays=(o.pays||[]).filter(p=>p&&p.d&&+p.a),old=!o.payLog;
+  if(!pays.length)return old?[o]:[];
+  const logged=pays.reduce((s,p)=>s+(+p.a||0),0),parts=[];
+  if(old&&price-logged>0)parts.push({d:rec,a:price-logged});
+  pays.forEach(p=>parts.push({d:p.d,a:+p.a}));
+  return parts.map((p,i)=>({...o,receivedAt:p.d,price:p.a,__o:o,__share:price?p.a/price:0,__n:i?0:1}));
+}
+const moneyList=L=>L.flatMap(paySlices);
+const nOrd=L=>new Set(L.map(o=>(o.__o||o).id)).size;
 const isoToDM=iso=>{if(!iso)return '';const [,m,d]=iso.split('-');return d+'.'+m};
 function setDM(el,iso){el.value=isoToDM(iso||'');el.dataset.iso=iso||''}
 function valIso(el,min){const v=el.value.trim();if(!v)return '';if(el.dataset.iso&&isoToDM(el.dataset.iso)===v)return el.dataset.iso;return parseDM(v,min)}
@@ -3024,7 +3062,7 @@ const curMonth=()=>todayStr().slice(0,7);
 const monthName=ym=>{const [y,m]=ym.split('-').map(Number);return MONTHS_FULL[m-1].toLowerCase()+(y!==new Date().getFullYear()?' '+y:'')};
 const monthNameIn=ym=>{const n=['январе','феврале','марте','апреле','мае','июне','июле','августе','сентябре','октябре','ноябре','декабре'];const [y,m]=ym.split('-').map(Number);return n[m-1]+(y!==new Date().getFullYear()?' '+y:'')};
 const inMonth=(o,ym)=>receivedOf(o).slice(0,7)===ym&&o.status!=='cancel';
-const profitOf=o=>(+o.price||0)-costOf(o);
+const profitOf=o=>o.__o?Math.round(((+o.__o.price||0)-costOf(o.__o))*o.__share):(+o.price||0)-costOf(o);
 /* закупки товаров для Kaspi уже сидят в себестоимости проданных товаров, поэтому в расходы и прибыль их не считаем, показываем отдельно */
 const isKBuy=(k,x)=>k==='supplies'&&x.cat==='kaspi';
 const lsum=(k,ym)=>ledger[k].filter(x=>!isKBuy(k,x)&&(x.date||'').slice(0,7)===ym).reduce((s,x)=>s+(+x.amount||0),0);
@@ -3056,7 +3094,7 @@ function kbuyForecast(ym){
 function salesGrowth(){
   const now=new Date(),day=now.getDate(),ym=curMonth(),pd=new Date(now.getFullYear(),now.getMonth()-1,1),pym=pd.getFullYear()+'-'+String(pd.getMonth()+1).padStart(2,'0');
   const upTo=(o,m)=>{const r=receivedOf(o);return o.status!=='cancel'&&r.slice(0,7)===m&&+r.slice(8,10)<=day};
-  const sum=(L,m)=>L.filter(o=>upTo(o,m)).reduce((s,o)=>s+(+o.price||0),0),pct=(a,b)=>b?Math.round((a-b)/b*100):null;
+  const sum=(L,m)=>moneyList(L).filter(o=>upTo(o,m)).reduce((s,o)=>s+(+o.price||0),0),pct=(a,b)=>b?Math.round((a-b)/b*100):null;
   const kv=kVirtualOrders(),st=[sum(orders,ym),sum(orders,pym)],kp=[sum(kv,ym),sum(kv,pym)];
   return {studio:pct(...st),kaspi:pct(...kp),all:pct(st[0]+kp[0],st[1]+kp[1]),cur:st[0]+kp[0],prev:st[1]+kp[1],st,kp};
 }
@@ -3065,8 +3103,8 @@ function series(){
   const created=o=>o.createdAt?ds(new Date(o.createdAt)):'';
   return {
     active:past.map(d=>orders.filter(o=>created(o)===d).length),
-    growth:past.map(d=>[...orders,...kVirtualOrders()].filter(o=>o.status!=='cancel'&&receivedOf(o)===d).reduce((s,o)=>s+(+o.price||0),0)),
-    profit:(()=>{const ym=curMonth(),n=new Date().getDate();let acc=0;return [...Array(Math.max(n,2))].map((_,i)=>{const day=ym+'-'+String(Math.min(i+1,n)).padStart(2,'0');if(i<n)acc+=orders.filter(o=>inMonth(o,ym)&&receivedOf(o)===day).reduce((s,o)=>s+profitOf(o),0);return acc})})(),
+    growth:past.map(d=>moneyList([...orders,...kVirtualOrders()]).filter(o=>o.status!=='cancel'&&receivedOf(o)===d).reduce((s,o)=>s+(+o.price||0),0)),
+    profit:(()=>{const ym=curMonth(),n=new Date().getDate();let acc=0;return [...Array(Math.max(n,2))].map((_,i)=>{const day=ym+'-'+String(Math.min(i+1,n)).padStart(2,'0');if(i<n)acc+=moneyList(orders).filter(o=>inMonth(o,ym)&&receivedOf(o)===day).reduce((s,o)=>s+profitOf(o),0);return acc})})(),
     debt:past.map(d=>orders.filter(o=>created(o)===d).reduce((s,o)=>s+debtOf(o),0))
   };
 }
@@ -3140,6 +3178,7 @@ function matches(o){
   const f=view.f;
   if(f==='active'&&CLOSED.has(o.status))return false;
   if(f==='overdue'&&!isOverdue(o))return false;
+  if(f==='stuck'&&!isStuck(o))return false;
   if(f==='month'&&!inMonth(o,curMonth()))return false;
   if(f==='today'&&!isToday(o))return false;
   if(f==='debt'&&!debtOf(o))return false;
@@ -3151,10 +3190,16 @@ function matches(o){
   }
   return true;
 }
+/* задача 11: срочность заказа — r: просрочен или сдать сегодня (красная полоска), o: завтра или застрял (оранжевая) */
+function urgOf(o){if(!o||!isOpen(o)||o.status==='ready'||isKaspiLedger(o))return '';if(o.deadline){const n=dayDiff(o.deadline);if(n<=0)return 'r';if(n===1)return 'o'}return isStuck(o)?'o':''}
+/* следующий статус для свайпа и кнопки «Дальше» */
+const STATUS_FLOW=['new','agree','design','prod','ready','done'];
+const nextStatus=s=>{const i=STATUS_FLOW.indexOf(s);return i>=0&&i<STATUS_FLOW.length-1?STATUS_FLOW[i+1]:''};
 function sortOrders(a,b){
   const ca=CLOSED.has(a.status),cb=CLOSED.has(b.status);
   if(ca!==cb)return ca?1:-1;
   if(ca)return (b.updatedAt||0)-(a.updatedAt||0);
+  {const R={r:0,o:1,'':2},ua=R[urgOf(a)],ub=R[urgOf(b)];if(ua!==ub)return ua-ub}
   if(a.deadline&&b.deadline&&a.deadline!==b.deadline)return a.deadline<b.deadline?-1:1;
   if(!!a.deadline!==!!b.deadline)return a.deadline?-1:1;
   return (b.num||0)-(a.num||0);
@@ -3212,6 +3257,17 @@ function bossRow(t){const b=bossParts(t),id=esc(t.id),open=openBoss.has(t.id)||e
     ${open?`<div class="bt-b">${b.meta.length?`<small class="bt-m${b.late?' late':''}">${esc(b.meta.join(', '))}</small>`:''}
       <div class="bt-acts">${b.sel}<span style="flex:1"></span>${b.att}${b.del}</div>${b.ted}${nf?b.files:''}${b.cmBox}</div>`:''}</div>`;
 }
+/* обслуживание оборудования (задачи с t.equip) не засоряет списки: одна строка «Обслуживание: N работ», по нажатию раскрывается */
+const isEqT=t=>!!(t&&t.equip);const openEqG=new Set();
+const WRENCH='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.8-3.8a6 6 0 0 1-7.9 7.9l-6.9 6.9a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 7.9-7.9z"/></svg>';
+function eqGroup(list,key){if(!list.length)return '';
+  const open=openEqG.has(key),left=list.filter(t=>!t.done),late=left.filter(taskLate).length,n=left.length;
+  const sub=n?(late?`<span class="late">просрочено ${late}</span>`:'не сделано '+n)+(list.length>n?' · сделано '+(list.length-n):''):'всё сделано';
+  return `<div class="btask eqg${open?' open':''}${n?'':' done'}" style="--sc:var(${late?'--danger':'--st-design'})">
+    <div class="bt-row"><span class="eqg-i" aria-hidden="true">${WRENCH}</span><button type="button" class="bt-h" data-eqg="${esc(key)}" aria-expanded="${open}">
+      <span class="bt-t"><b>Обслуживание: ${n||list.length} ${plural(n||list.length,'работа','работы','работ')}</b><small>${sub}</small></span><span class="bt-x">${CHEV}</span></button></div>
+    ${open?`<div class="eqg-b">${list.map(bossRow).join('')}</div>`:''}</div>`;
+}
 /* задача в виджете «Сегодня»: компактная строка своего цвета, раскрывается по нажатию */
 const openToday=new Set();let todayAllOrders=false;
 const CHEV='<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>';
@@ -3257,7 +3313,7 @@ function renderNav(){
   const act=orders.filter(o=>!CLOSED.has(o.status)).length;
   $('n-all').textContent=act;
   {const kn=(typeof kaspiOrders!=='undefined'&&kaspiOrders||[]).filter(x=>kStage(x)==='packing').length,ke=$('n-kaspi');if(ke){ke.hidden=!kn;ke.textContent=kn}}
-  const late=orders.filter(isOverdue).length+tasks.filter(taskLate).length;const nl=$('n-late');nl.hidden=!late;nl.textContent=late;
+  const late=orders.filter(isOverdue).length+tasks.filter(x=>taskLate(x)&&!isEqT(x)).length;const nl=$('n-late');nl.hidden=!late;nl.textContent=late;
   const owners=[...new Set([...orders.map(x=>x.owner),...tasks.map(t=>t.who),...ledger.office.map(x=>x.who),...ledger.supplies.map(x=>x.who)].filter(Boolean))];
   $('owners-dl').innerHTML=owners.map(n=>`<option value="${esc(n)}">`).join('');
 }
@@ -3272,7 +3328,7 @@ function renderHome(){
       gb.textContent=ar(g.all)+pc(g.all);gb.className=cl(g.all);
       $('s-growth-g').innerHTML=[['Студия',g.studio],['Kaspi',g.kaspi]].map(([l,v])=>`<span>${l} <em class="${cl(v)}">${ar(v)}${pc(v)}</em></span>`).join('');
       $('s-growth').closest('.stat').title='Выручка с 1-го по '+new Date().getDate()+' число: '+money(g.cur)+', за те же дни прошлого месяца: '+money(g.prev);}
-    const ym=curMonth(),pr=[...orders,...kVirtualOrders()].filter(o=>inMonth(o,ym)).reduce((s,o)=>s+profitOf(o),0);
+    const ym=curMonth(),pr=moneyList([...orders,...kVirtualOrders()]).filter(o=>inMonth(o,ym)).reduce((s,o)=>s+profitOf(o),0);
     const offM=lsum('office',ym),supM=lsum('supplies',ym),net=pr-offM-supM;
     $('s-profit-l').textContent='Прибыль за '+monthName(ym);
     const pb=$('s-profit');pb.textContent=money(pr);pb.classList.toggle('neg',pr<0);
@@ -3292,11 +3348,13 @@ function renderHome(){
   const open=boss.filter(t=>!t.done).sort((a,b)=>(isNow(b)-isNow(a))||(a.date||'9999').localeCompare(b.date||'9999'));
   const done=boss.filter(t=>t.done).sort((a,b)=>(b.doneAt||0)-(a.doneAt||0));
   const acc=open.filter(t=>bossStatus(t)==='accepted').length;
-  $('w-boss-c').textContent=open.length?open.length+' '+plural(open.length,'открыта','открыты','открыто')+(acc?', в работе '+acc:''):'открытых нет';
+  {const nR=open.filter(t=>!isEqT(t)).length,nE=open.length-nR;
+  $('w-boss-c').textContent=(nR?nR+' '+plural(nR,'открыта','открыты','открыто')+(acc?', в работе '+acc:''):'открытых нет')+(nE?', обслуживание '+nE:'');}
   if(planned)$('w-boss-c').textContent+=', ещё '+planned+' по графику в календаре';
-  const late=open.filter(t=>t.date&&t.date<tdy).length;
-  rkFill('w-boss-k',[[open.length,'открыто'],[acc,'в работе'],[late,'просрочено',late>0]]);
-  $('boss-list').innerHTML=!tasksLoaded?'':open.length?open.map(taskRow).join(''):`<div class="w-empty">Открытых задач нет.${canWrite?' Новую можно поставить кнопкой «+ Задача».':''}</div>`;
+  const openR=open.filter(t=>!isEqT(t)),openEq=open.filter(isEqT);
+  const late=openR.filter(t=>t.date&&t.date<tdy).length;
+  rkFill('w-boss-k',[[openR.length,'открыто'],[acc,'в работе'],[late,'просрочено',late>0]]);
+  $('boss-list').innerHTML=!tasksLoaded?'':open.length?openR.map(taskRow).join('')+eqGroup(openEq,'home'):`<div class="w-empty">Открытых задач нет.${canWrite?' Новую можно поставить кнопкой «+ Задача».':''}</div>`;
   const tog=$('boss-done-tog');tog.hidden=!done.length;tog.textContent=(showBossDone?'Скрыть выполненные':'Показать выполненные')+' ('+done.length+')';
   $('boss-done').hidden=!showBossDone||!done.length;$('boss-done').innerHTML=showBossDone?done.slice(0,20).map(taskRow).join(''):'';
   $('boss-add-btn').hidden=!canWrite;
@@ -3321,6 +3379,7 @@ function renderHome(){
   if(os.length){const lim=todayAllOrders?os.length:TODAY_LIM;
     parts.push(`<div class="tsub"><span>Заказы</span><em>${os.length}</em></div><div class="mini">${os.slice(0,lim).map(orderMini).join('')}</div>`
       +(os.length>TODAY_LIM?`<button class="done-tog" type="button" data-todaymore>${todayAllOrders?'Свернуть':'Показать ещё '+(os.length-TODAY_LIM)}</button>`:''))}
+  {const stk=orders.filter(isStuck);if(stk.length)parts.push(`<button type="button" class="mrow" data-go="orders" data-f="stuck"><span style="min-width:0;display:flex;flex-direction:column"><b class="stuck-t">Застряли заказы: ${stk.length}</b><small>${esc(stk.slice(0,3).map(o=>'№ '+o.num+' '+(o.client||'')).join(', '))}</small></span><span></span></button>`)}
   if(lateO.length)parts.push(`<button type="button" class="mrow" data-go="orders" data-f="overdue"><span style="min-width:0;display:flex;flex-direction:column"><b class="late">Просрочено заказов: ${lateO.length}</b><small>Открыть список в ведомости</small></span><span></span></button>`);
   rkFill('w-today-k',[[os.length,plural(os.length,'заказ сдать','заказа сдать','заказов сдать')],[tsOpen,plural(tsOpen,'дело','дела','дел')+' на сегодня'],[lateO.length,'просрочено',lateO.length>0]]);
   $('w-today').innerHTML=parts.length?parts.join(''):`<div class="w-empty">На сегодня ни сроков, ни задач.</div>`;
@@ -3336,7 +3395,7 @@ function renderOrders(){
   sel.classList.toggle('on',view.svc!=='all');
   const b2=base.filter(o=>view.svc==='all'||o.service===view.svc);
   const items=[{id:'active',label:'Активные',n:b2.filter(o=>!CLOSED.has(o.status)).length},{id:'all',label:'Все',n:b2.length},
-    {id:'overdue',label:'Просрочено',n:b2.filter(isOverdue).length,c:'--danger'},{id:'debt',label:'С долгом',n:b2.filter(o=>debtOf(o)).length,c:'--sky'},
+    {id:'overdue',label:'Просрочено',n:b2.filter(isOverdue).length,c:'--danger'},{id:'stuck',label:'Застряли',n:b2.filter(isStuck).length,c:'--warn-o'},{id:'debt',label:'С долгом',n:b2.filter(o=>debtOf(o)).length,c:'--sky'},
     ...STATUSES.map(s=>({id:s.id,label:s.label,n:b2.filter(o=>o.status===s.id).length,c:s.c}))];
   $('chips').innerHTML=items.map(i=>(i.id==='overdue'||i.id==='new'?'<span class="sep" aria-hidden="true"></span>':'')+`<button type="button" role="tab" class="chip${view.f===i.id?' on':''}${!i.n&&view.f!==i.id?' zero':''}" data-f="${i.id}" aria-selected="${view.f===i.id}">${i.c?`<span class="dot" style="--sc:var(${i.c})"></span>`:''}${esc(i.label)} <em>${i.n}</em></button>`).join('');
   const note=$('day-note');
@@ -3360,13 +3419,14 @@ function renderOrders(){
     const sv=SV[o.service]||SV.other;const due=relDue(o);const debt=debtOf(o);const s=ST[o.status]||ST.new;
     const qty=(o.items||[]).length?` · ${o.items.length} ${plural(o.items.length,'позиция','позиции','позиций')}`:o.qty?` · ${String(o.qty).replace('.',',')} ${o.unit||sv.unit}`:'';
     const pay=!o.price?'<small>сумма не указана</small>':debt?`<small class="debt">долг ${money(debt)}</small>`:`<small class="paid">оплачен</small>`;
-    const sub=[o.phone,o.owner?'ведёт '+o.owner:''].filter(Boolean).join(', ')||'—';
-    return `<div class="row item${CLOSED.has(o.status)?' closed':''}" data-id="${esc(o.id)}" tabindex="0">
+    const sub=[o.phone,o.owner?'получает '+o.owner:''].filter(Boolean).join(', ')||'—';
+    const urg=urgOf(o);
+    return `<div class="row item${CLOSED.has(o.status)?' closed':''}${urg?' urg-'+urg:''}" data-id="${esc(o.id)}" tabindex="0">
       <div class="cell num">${numTxt(o)}${receivedOf(o)?`<small>получен ${fmtDate(receivedOf(o))}</small>`:''}</div>
       <div class="cell c-client"><span class="cc-h"><b>${esc(o.client)}</b>${canWrite&&waLink(o.phone)&&!isKaspiLedger(o)?sendLinkBtn(o.id):''}</span><small>${esc(sub)}</small></div>
       <div class="cell c-svc"><b>${esc(svcLabel(o.service,o))}${esc(qty)}</b><small>${esc(itemsText(o)||o.desc||'')}</small></div>
       <div class="cell due"><b class="${due.cls}">${o.deadline?fmtRange(o.deadlineFrom,o.deadline):'—'}</b><small class="${due.cls}">${due.txt}</small></div>
-      <div class="c-status"><span class="st-w" style="--sc:var(${s.c})"><select class="st" data-id="${esc(o.id)}" aria-label="Статус заказа №${o.num}" ${canWrite?'':'disabled'}>${STATUSES.map(x=>`<option value="${x.id}" data-c="${x.c}"${x.id===s.id?' selected':''}>${x.label}</option>`).join('')}</select></span>${stCmBtn(o)}</div>
+      <div class="c-status"><span class="st-w" style="--sc:var(${s.c})"><select class="st" data-id="${esc(o.id)}" aria-label="Статус заказа №${o.num}" ${canWrite?'':'disabled'}>${STATUSES.map(x=>`<option value="${x.id}" data-c="${x.c}"${x.id===s.id?' selected':''}>${x.label}</option>`).join('')}</select></span>${stuckWhy(o)?`<span class="stuck" title="Заказ застрял: передвиньте статус">${esc(stuckWhy(o))}</span>`:''}${stCmBtn(o)}</div>
       <div class="cell money"><b>${o.price?money(o.price):'—'}</b>${pay}${(o.expenses||[]).length||(o.kaspi||[]).length||itemsCost(o.items)?`<small>прибыль ${money((+o.price||0)-costOf(o))}</small>`:''}</div>
     </div>`;
   }).join('');
@@ -3380,14 +3440,16 @@ function renderCalendar(){
   for(let i=0;i<42;i++){
     const d=new Date(start);d.setDate(start.getDate()+i);const k=ds(d);if(i===35&&d.getMonth()!==calM)break;
     const {os,ts}=itemsOn(k);
-    const ev=[...ts.map(x=>({t:(tmTxt(x)?tmTxt(x)+' ':'')+x.title,c:taskLate(x)?'--danger':isBossBlock(x)?'--boss':'--task',done:x.done,due:x.date===k})),
+    const eqs=ts.filter(isEqT),eqLeft=eqs.filter(x=>!x.done);
+    const eqEv=eqs.length?{t:'🔧 Станки: '+(eqLeft.length||eqs.length),c:eqLeft.some(taskLate)?'--danger':'--st-design',done:!eqLeft.length,due:true,eq:true}:null;
+    const ev=[...ts.filter(x=>!isEqT(x)).map(x=>({t:(tmTxt(x)?tmTxt(x)+' ':'')+x.title,c:taskLate(x)?'--danger':isBossBlock(x)?'--boss':'--task',done:x.done,due:x.date===k})),
               ...os.map(o=>({t:o.client,c:isOverdue(o)?'--danger':'--blue',due:o.deadline===k})),
               ...kPaysOn(k).map(x=>({t:'Kaspi +'+money(kNet(x)),c:'--st-ready',due:true})),
               ...(cnMap.get(k)||[]).map(p=>{const f=cnInfo(p);return {t:(f.i===4?'Забрать: ':'Китай: ')+(p.title||'посылка'),c:f.late?'--danger':f.i===4?'--ok':'--st-design',due:true}})];
     const mk=dayMarks(k);
     h+=`<button type="button" class="bday${d.getMonth()!==calM?' out':''}${k===t?' today':''}${k===selDay?' sel':''}" data-bday="${k}" aria-label="${d.getDate()} ${MONTHS_GEN[d.getMonth()]}${ev.length?', записей: '+ev.length:''}">
       <span class="dn">${d.getDate()}</span>
-      ${ev.slice(0,3).map(e=>`<span class="ev${e.done?' done':''}${e.due?' due':''}" style="--sc:var(${e.c})">${esc(e.t)}</span>`).join('')}${ev.length>3?`<span class="more">ещё ${ev.length-3}</span>`:''}
+      ${(()=>{const lim=eqEv?2:3,all=eqEv?[...ev.slice(0,lim),eqEv]:ev.slice(0,3),more=ev.length-lim;return all.map(e=>`<span class="ev${e.done?' done':''}${e.due?' due':''}${e.eq?' eq':''}" style="--sc:var(${e.c})">${esc(e.t)}</span>`).join('')+(more>0?`<span class="more">ещё ${more}</span>`:'')})()}
       ${mk.length?`<span class="mk">${mk.slice(0,3).map(c=>`<i style="--sc:var(${c})"></i>`).join('')}</span>`:''}</button>`;
   }
   $('big-grid').innerHTML=h;
@@ -3396,10 +3458,12 @@ function renderCalendar(){
   const n=dayDiff(selDay);
   $('dp-sub').textContent=WD_FULL[dd.getDay()]+(n===0?', сегодня':n===1?', завтра':n===-1?', вчера':'');
   const {os,ts}=itemsOn(selDay);
-  $('dp-tasks').innerHTML=ts.length?ts.map(taskRow).join(''):`<div class="w-empty">Задач на этот день нет.</div>`;
+  {const real=ts.filter(x=>!isEqT(x)),eq=ts.filter(isEqT);
+  $('dp-tasks').innerHTML=ts.length?real.map(taskRow).join('')+eqGroup(eq,'cal:'+selDay):`<div class="w-empty">Задач на этот день нет.</div>`;}
   const kps=kPaysOn(selDay),cns=cnMap.get(selDay)||[];
   $('dp-orders').innerHTML=cns.map(cnDayRow).join('')+(kps.length?kps.map(kPayRow).join(''):'')+(os.length?os.map(orderMini).join(''):kps.length||cns.length?'':`<div class="w-empty">Заказов в работе на этот день нет.</div>`);
   $('task-form').hidden=!canWrite;
+  calFeed();
 }
 function render(){
   const keep=[...document.querySelectorAll('textarea[data-cmtext]')].map(x=>[x.dataset.cmtext,x.value,document.activeElement===x]);
@@ -3629,8 +3693,8 @@ function hmRender(){
   const today=`<button type="button" class="hm-c hm-today" data-hmgo="today"><span class="hm-l">Сегодня</span><span class="hm-n"><b>${os.length}</b><small>${plural(os.length,'заказ сдать','заказа сдать','заказов сдать')}</small></span><span class="hm-f">${lateO.length?`<span class="hm-late">просрочено ${lateO.length}</span>`:''}${os.slice(0,2).map(o=>`<span>${esc(o.client||'')} · ${esc((ST[o.status]||ST.new).label)}</span>`).join('')||'<span>на сегодня сроков нет</span>'}</span></button>`;
   const byS=STATUSES.filter(x=>!CLOSED.has(x.id)).map(x=>({l:x.label,c:`var(${x.c})`,v:act.filter(o=>o.status===x.id).length})).filter(x=>x.v);
   const work=`<button type="button" class="hm-c" data-go="orders"><span class="hm-l" style="--c:var(--indigo,#5856d6)">В работе</span><span class="hm-n"><b>${act.length}</b><small>${plural(act.length,'заказ','заказа','заказов')}</small></span><span class="hm-bar">${byS.map(x=>`<i style="flex:${x.v};background:${x.c}"></i>`).join('')}</span><span class="hm-lg">${byS.map(x=>`<span><i style="background:${x.c}"></i>${esc(x.l)} ${x.v}</span>`).join('')}</span></button>`;
-  const later=x=>!x.done&&x.showFrom&&x.showFrom>t,bo=tasks.filter(x=>isBossBlock(x)&&!x.done&&!later(x)),bl=bo.filter(x=>x.date&&x.date<t).length,tsOpen=ts.filter(x=>!x.done&&!isBossBlock(x)).length;
-  const task=`<button type="button" class="hm-c" data-hmgo="tasks"><span class="hm-l" style="--c:var(--boss,#ff9500)">Задачи</span><span class="hm-n"><b>${bo.length}</b><small>${bo.length?plural(bo.length,'открыта','открыты','открыто'):'открытых нет'}</small></span><span class="hm-f">${bl?`<span class="hm-late">просрочено ${bl}</span>`:''}${tsOpen?`<span>дел на сегодня: ${tsOpen}</span>`:''}${canWrite?'<span class="hm-add" data-hmtask>+ Задача</span>':''}</span></button>`;
+  const later=x=>!x.done&&x.showFrom&&x.showFrom>t,boAll=tasks.filter(x=>isBossBlock(x)&&!x.done&&!later(x)),bo=boAll.filter(x=>!isEqT(x)),boEq=boAll.length-bo.length,bl=bo.filter(x=>x.date&&x.date<t).length,tsOpen=ts.filter(x=>!x.done&&!isBossBlock(x)).length;
+  const task=`<button type="button" class="hm-c" data-hmgo="tasks"><span class="hm-l" style="--c:var(--boss,#ff9500)">Задачи</span><span class="hm-n"><b>${bo.length}</b><small>${bo.length?plural(bo.length,'открыта','открыты','открыто'):'открытых нет'}</small></span><span class="hm-f">${bl?`<span class="hm-late">просрочено ${bl}</span>`:''}${boEq?`<span>обслуживание: ${boEq}</span>`:''}${tsOpen?`<span>дел на сегодня: ${tsOpen}</span>`:''}${canWrite?'<span class="hm-add" data-hmtask>+ Задача</span>':''}</span></button>`;
   hmEls.w.innerHTML=plan+today+work+task;
   /* вместо денег: погода на неделю, загрузка недели, готовые заказы */
   hmEls.m.innerHTML=`<div class="hq-c hq-wx" id="hq-wx">${hxWxHtml()}</div>${hxLoadHtml()}${hxReadyHtml()}`;
@@ -3695,6 +3759,10 @@ function renderPrices(){
   $('pr-kpi').innerHTML=`<div class="kpi"><span>Позиций в прайсе</span><b>${prices.length}</b><small>${hidN?hidN+' скрыто от клиентов':'все видны клиентам'}</small></div>
     <div class="kpi"><span>Услуг с ценами</span><b>${svcN} из ${SERVICES.length}</b><small>${SERVICES.filter(sv=>!prices.some(x=>x.svc===sv.id)).map(sv=>sv.label).slice(0,3).join(', ')||'все услуги заполнены'}${SERVICES.filter(sv=>!prices.some(x=>x.svc===sv.id)).length?' ещё без цен':''}</small></div>
     <div class="kpi"><span>Прайс обновлён</span><b>${last?new Date(last).toLocaleDateString('ru-RU',{day:'numeric',month:'short'}):'—'}</b><small>последнее изменение цены</small></div>`;
+  /* задача 8: напоминание — услуги без цен и давно не обновлявшийся прайс */
+  {const miss=SERVICES.filter(sv=>sv.id!=='other'&&!prices.some(x=>x.svc===sv.id)).map(sv=>sv.label),old=last?Math.floor((Date.now()-last)/864e5):0;
+   const w=[miss.length?'Нет цен: '+miss.join(', ')+'. Аня не сможет назвать клиенту цену, а КП соберётся без них.':'',old>=30?'Прайс не обновлялся '+old+' '+plural(old,'день','дня','дней')+': проверьте, не подорожали ли материалы.':''].filter(Boolean);
+   if(w.length&&pricesLoaded)$('pr-kpi').insertAdjacentHTML('beforeend',`<div class="data-warn" style="grid-column:1/-1">${w.map(esc).join('<br>')}</div>`)}
   $('pr-kpi').hidden=client;
   $('pr-chips').innerHTML=[['all','Все услуги',vis.length],...SERVICES.map(s=>[s.id,s.label,vis.filter(x=>x.svc===s.id).length])].map(([id,l,n])=>`<button type="button" class="chip${prSvc===id?' on':''}${!n&&prSvc!==id?' zero':''}" data-prsvc="${id}">${esc(l)} <em>${n}</em></button>`).join('');
   const rows=vis.filter(x=>(prSvc==='all'||x.svc===prSvc)&&(!q||[x.name,x.desc,svcLabel(x.svc),x.notes].join(' ').toLowerCase().includes(q)));
@@ -3949,8 +4017,9 @@ function openEditor(id,preset={}){
   $('f-desc').value=o.desc||'';
   setDM($('f-deadline'),o.deadline||'');setDM($('f-dfrom'),o.deadlineFrom||'');
   setDM($('f-received'),id==='new'?(o.receivedAt||todayStr()):receivedOf(o));
+  {const pl=(id==='new'?[]:(o.pays||[])).filter(p=>+p.a);const b=$('pay-log');b.hidden=!pl.length;b.innerHTML=pl.length?'Оплаты: '+pl.map(p=>esc(fmtDate(p.d))+' '+(+p.a>0?'+':'')+esc(money(+p.a))).join(', '):''}
   $('f-status').value=o.status||'new';$('f-price').value=o.price??'';$('f-paid').value=o.paid??'';
-  $('f-owner').value=o.owner||(id==='new'&&isMgr()?ROLE().name:'');$('f-notes').value=o.notes||'';$('f-stnote').value=o.stNote||'';
+  $('f-owner').value=o.owner||(id==='new'?(isMgr()?ROLE().name:'Милана'):'');ownSeg();$('f-notes').value=o.notes||'';$('f-stnote').value=o.stNote||'';
   const f=t=>new Date(t).toLocaleString('ru-RU',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'});
   $('f-meta').textContent=o.createdAt?'Создан '+f(o.createdAt)+(o.createdBy?' ('+o.createdBy+')':'')+(o.updatedAt&&o.updatedAt!==o.createdAt?', изменён '+f(o.updatedAt):''):'';
   renderHist(id==='new'?null:o);
@@ -3961,9 +4030,80 @@ function openEditor(id,preset={}){
   $('pub-row').hidden=id==='new'||isKaspiLedger(o)||(!o.pub&&!canWrite);$('pub-open').hidden=!o.pub;if(o.pub)$('pub-open').href=PUB_URL+o.pub;$('pub-copy').hidden=!canWrite;
   $('lb-row').hidden=id==='new'||isKaspiLedger(o);
   updateRest();setTab(preset.tab||'main');renderCost();priceHint();
+  edSummary(o,id);
   $('ed').hidden=false;edScrollReset.delete(edTab);$('pane-'+edTab).scrollTop=0;
   setTimeout(()=>{if(canWrite&&id==='new'&&!preset.req)$('f-client').focus()},50);
 }
+/* задача 12: на телефоне открытый заказ сначала показывается сводкой для чтения; поля — по кнопке «Изменить» */
+function edSummary(o,id){
+  const ed=$('ed'),box=$('ed-sum');const ro=id!=='new'&&innerWidth<=600;ed.classList.toggle('ro',ro);if(!ro){box.innerHTML='';return}
+  const s=ST[o.status]||ST.new,nx=nextStatus(o.status),debt=debtOf(o),ph=String(o.phone||'').replace(/\D/g,''),wa=waLink(o.phone),due=relDue(o);
+  const what=svcLabel(o.service,o)+(itemsText(o)?': '+itemsText(o):o.desc?': '+o.desc:'');
+  const row=(l,v,c='')=>`<div class="es-r"><span>${l}</span><b class="${c}">${v}</b></div>`;
+  box.innerHTML=`<div class="es-h"><b>${esc(o.client||'Без имени')}</b>${o.phone?`<small>${esc(o.phone)}</small>`:''}</div>
+    <div class="es-st" style="--sc:var(${s.c})"><i></i>${esc(s.label)}${o.owner?` · получает ${esc(o.owner)}`:''}</div>
+    <div class="es-l">${row('Что делаем',esc(what))}${row('Срок',o.deadline?esc(fmtRange(o.deadlineFrom,o.deadline))+(due.txt?' · '+esc(due.txt):''):'—',due.cls)}
+    ${row('Сумма',o.price?esc(money(o.price)):'—')}${row('Оплачено',esc(money(+o.paid||0)),debt?'':'ok')}${debt?row('Долг',esc(money(debt)),'late'):''}${o.notes?row('Заметки',esc(o.notes)):''}</div>
+    <div class="es-a">${nx&&canWrite?`<button type="button" class="btn primary" data-esnext>Дальше → ${esc(ST[nx].label)}</button>`:''}
+      <div class="es-a2">${ph?`<a class="btn white" href="tel:+${ph}">Позвонить</a>`:''}${wa?`<a class="btn white" href="${esc(wa)}" target="_blank" rel="noopener">WhatsApp</a>`:''}${canWrite?'<button type="button" class="btn white" data-esedit>Изменить</button>':''}</div></div>`;
+}
+/* задача 13: быстрый заказ с телефона, «Повторить прошлый заказ», «+» по разделу и меню по долгому нажатию */
+function quickOrder(){
+  sheet('Новый заказ',`<div class="fld"><label for="qo-name">Клиент</label><input id="qo-name" autocomplete="off" placeholder="Имя или компания" list="qo-cl"></div>
+    <datalist id="qo-cl">${[...new Set(orders.map(o=>o.client).filter(Boolean))].slice(0,300).map(n=>`<option value="${esc(n)}">`).join('')}</datalist>
+    <div class="fld"><label for="qo-phone">Телефон</label><input id="qo-phone" type="tel" placeholder="+7 7__ ___ __ __"></div>
+    <div id="qo-rep"></div>
+    <div class="fld"><label for="qo-svc">Услуга</label><select id="qo-svc">${SERVICES.filter(x=>x.id!=='kaspi').map(x=>`<option value="${x.id}"${x.id===(view.svc!=='all'?view.svc:'')?' selected':''}>${esc(x.label)}</option>`).join('')}</select></div>
+    <div class="fld"><label for="qo-price">Сумма, ₸</label><input id="qo-price" type="number" min="0" inputmode="numeric" placeholder="можно потом"></div>
+    <div class="sk-f qo-f"><button class="btn white sm" type="button" data-qofull>Полная форма</button><button class="btn primary sm" type="button" data-qosave>Создать</button></div>`,'Срок поставится через 3 дня, его можно поменять в заказе.');
+  const upd=()=>{const nm=$('qo-name').value.trim().toLowerCase(),ph=$('qo-phone').value.replace(/\D/g,'').slice(-10);
+    const last=(nm||ph.length>=10)?orders.filter(o=>!isKaspiLedger(o)&&((ph.length>=10&&String(o.phone||'').replace(/\D/g,'').slice(-10)===ph)||(nm&&String(o.client||'').trim().toLowerCase()===nm))).sort((a,b)=>(b.createdAt||0)-(a.createdAt||0))[0]:null;
+    if(last&&!$('qo-phone').value&&last.phone)$('qo-phone').placeholder=last.phone;
+    $('qo-rep').innerHTML=last?`<button type="button" class="btn soft qo-rep" data-qorep="${esc(last.id)}">↻ Повторить прошлый заказ: ${esc(svcLabel(last.service,last))}${last.price?', '+esc(money(last.price)):''}</button>`:''};
+  $('qo-name').addEventListener('input',upd);$('qo-phone').addEventListener('input',upd);setTimeout(()=>$('qo-name').focus(),50);
+}
+function qoGo(save){
+  const nm=$('qo-name').value.trim();if(save&&!nm){toast('Впишите клиента');$('qo-name').focus();return}
+  const ph=$('qo-phone').value.trim()||$('qo-phone').placeholder.replace(/^\+7 7_.*$/,''),pr=$('qo-price').value;
+  const o={client:nm,phone:ph,service:$('qo-svc').value,deadline:dayOffset(3),...(pr!==''?{price:+pr}:{})};closeSheet();
+  openEditor('new',{o});if(!save)return;$('ed').hidden=true;$('ed-form').requestSubmit();
+  setTimeout(()=>{if(editing==='new')$('ed').hidden=false},1500);
+}
+function qoRepeat(id){
+  const p=orders.find(o=>o.id===id);if(!p)return;closeSheet();
+  const items=(p.items||[]).map(({made,id:_i,...i})=>({...i,id:'i'+Math.random().toString(36).slice(2,9)}));
+  openEditor('new',{o:{client:p.client,phone:p.phone,service:p.service,customService:p.customService,items,price:p.price,desc:p.desc,owner:p.owner,legal:p.legal,buyer:p.buyer,deadline:dayOffset(3)}});
+  toast('Скопировал прошлый заказ: проверьте и сохраните');
+}
+function fabTask(){go('home');setTimeout(()=>{const f=$('boss-form');if(f&&f.hidden)$('boss-add-btn').click();if(selDay&&$('b-from'))setDM($('b-from'),selDay)},250)}
+function fabPick(k){closeSheet();if(k==='order')openEditor('new');else if(k==='quick')quickOrder();else if(k==='task')fabTask();else if(k==='office'||k==='supplies'){go(k);setTimeout(()=>openX(k,'new'),200)}}
+{let lp=null;document.addEventListener('pointerdown',e=>{const f=e.target.closest('.fab');if(!f||!canWrite)return;lp=setTimeout(()=>{lp='done';
+  sheet('Добавить',`<div class="fab-menu">${[['quick','Быстрый заказ'],['order','Заказ (полная форма)'],['task','Задача'],['office','Расход'],['supplies','Закупка']].map(([k,l])=>`<button type="button" class="mrow" data-fabpick="${k}">${l}</button>`).join('')}</div>`)},550)});
+ const stop=()=>{if(lp&&lp!=='done')clearTimeout(lp)};document.addEventListener('pointerup',stop);document.addEventListener('pointercancel',stop);
+ document.addEventListener('click',e=>{if(lp==='done'&&e.target.closest('.fab')){e.stopImmediatePropagation();e.preventDefault()}lp=null},true)}
+/* задача 15: календарь на телефоне лентой — полоска недели, дни подряд (Сегодня, Завтра…), сетка месяца по кнопке */
+let calMonth=false;
+function calFeed(){
+  const box=$('cal-feed');if(!box)return;const pg=document.querySelector('#p-calendar .cal-page');pg.classList.toggle('month',calMonth);box.classList.toggle('off',calMonth);
+  const sd=new Date(selDay+'T12:00'),mon=new Date(sd);mon.setDate(sd.getDate()-((sd.getDay()+6)%7));const t=todayStr(),WDs=['Пн','Вт','Ср','Чт','Пт','Сб','Вс'];
+  const week=[...Array(7)].map((_,i)=>{const d=new Date(mon);d.setDate(mon.getDate()+i);const k=ds(d);const {os,ts}=itemsOn(k);const due=os.filter(o=>o.deadline===k).length,tk=ts.filter(x=>!x.done&&!isEqT(x)).length;
+    return `<button type="button" class="cw-d${k===t?' today':''}${k===selDay?' sel':''}" data-cwday="${k}"><small>${WDs[i]}</small><b>${d.getDate()}</b><span class="cw-m">${due?'<i style="--sc:var(--blue)"></i>':''}${tk?'<i style="--sc:var(--boss)"></i>':''}</span></button>`}).join('');
+  const days=[...Array(7)].map((_,i)=>{const d=new Date(sd);d.setDate(sd.getDate()+i);const k=ds(d);const n=dayDiff(k);
+    const {os,ts:ts0}=itemsOn(k);const ts=k===t?ts0:ts0.filter(x=>x.date===k&&!x.done);const due=os.filter(o=>o.deadline===k&&!CLOSED.has(o.status));const real=ts.filter(x=>!isEqT(x)),eq=ts.filter(isEqT);const kps=kPaysOn(k);
+    const nm=(n===0?'Сегодня':n===1?'Завтра':n===-1?'Вчера':WD_FULL[d.getDay()][0].toUpperCase()+WD_FULL[d.getDay()].slice(1))+', '+d.getDate()+' '+MONTHS_GEN[d.getMonth()];
+    const body=(due.length?`<p class="cf-s">Сдать</p><div class="mini">${due.map(orderMini).join('')}</div>`:'')+(real.length||eq.length?`<p class="cf-s">Задачи</p><div class="tasks">${real.map(taskRow).join('')}${eqGroup(eq,'feed:'+k)}</div>`:'')+(kps.length?`<div class="mini">${kps.map(kPayRow).join('')}</div>`:'');
+    return `<section class="cf-day${n===0?' today':''}"><h3>${esc(nm)}</h3>${body||'<p class="cf-free">Свободно</p>'}</section>`}).join('');
+  box.innerHTML=`<div class="cw"><button type="button" class="cw-n" data-cwshift="-7" aria-label="Прошлая неделя">‹</button><div class="cw-g">${week}</div><button type="button" class="cw-n" data-cwshift="7" aria-label="Следующая неделя">›</button></div>
+    <div class="cw-b"><button type="button" class="btn white sm" data-cwtoday>Сегодня</button><button type="button" class="btn white sm" data-cwmonth>Месяц</button></div>${days}`;
+}
+document.addEventListener('click',e=>{const t=e.target;
+  const d=t.closest('[data-cwday]');if(d){selDay=d.dataset.cwday;render();return}
+  const sh=t.closest('[data-cwshift]');if(sh){const x=new Date(selDay+'T12:00');x.setDate(x.getDate()+(+sh.dataset.cwshift));selDay=ds(x);calY=x.getFullYear();calM=x.getMonth();render();return}
+  if(t.closest('[data-cwtoday]')){selDay=todayStr();render();return}
+  if(t.closest('[data-cwmonth]')){calMonth=true;render();return}
+  if(t.closest('[data-cwfeed]')){calMonth=false;render();return}
+  const lh=t.closest('#load-box .ld .w-h h2');if(lh&&isPhone()){lh.closest('.ld').classList.toggle('open');return}});
+document.addEventListener('click',e=>{if(e.target.closest('[data-anmore]')){const p=$('p-analytics');p.classList.toggle('an-open');e.target.closest('[data-anmore]').textContent=p.classList.contains('an-open')?'Скрыть подробности':'Подробнее: услуги, клиенты, расходы'}});
 function closeEditor(){dpClose();$('ed').hidden=true;editing=null;edReq=null;$('ed-save').textContent='Сохранить'}
 function addExpense(){
   const title=$('e-title').value.trim(),amount=+$('e-amount').value;
@@ -4647,26 +4787,26 @@ function renderAnalytics(){
   $('xim-btn').hidden=!canWrite||isMgr();
   $('an-per').innerHTML=AN_PER.map(([id,l])=>{const on=anPer===id||(id==='month'&&anPer.startsWith('m:'));return `<button type="button" data-anper="${id}" aria-pressed="${on}">${l}</button>`}).join('');
   const [from,to]=anRange(),inR=d=>d&&d>=from&&d<=to,ym0=anYM();
-  {const ms=[...new Set([...orders,...kVirtualOrders()].filter(o=>o.status!=='cancel').map(o=>receivedOf(o).slice(0,7)).filter(Boolean))].sort().reverse();
+  {const ms=[...new Set(moneyList([...orders,...kVirtualOrders()]).filter(o=>o.status!=='cancel').map(o=>receivedOf(o).slice(0,7)).filter(Boolean))].sort().reverse();
    if(ym0&&!ms.includes(ym0))ms.unshift(ym0);
    const sel=$('an-month'),pick=anPer.startsWith('m:');
    sel.innerHTML='<option value="">Выбрать месяц</option>'+ms.map(m=>{const [y,mm]=m.split('-').map(Number);return `<option value="${m}">${MONTHS_FULL[mm-1]} ${y}</option>`}).join('');
    sel.value=pick?ym0:'';sel.classList.toggle('on',pick);if(sel._btn)syncCs(sel)}
-  const os=[...orders,...kVirtualOrders()].filter(o=>o.status!=='cancel'&&inR(receivedOf(o)));
+  const os=moneyList([...orders,...kVirtualOrders()]).filter(o=>o.status!=='cancel'&&inR(receivedOf(o))),osN=nOrd(os);
   const rev=os.reduce((s,o)=>s+(+o.price||0),0),prof=os.reduce((s,o)=>s+profitOf(o),0);
   const expL=['office','supplies'].flatMap(k=>ledger[k].filter(x=>!isKBuy(k,x)&&inR(x.date)).map(x=>({...x,k})));
   const kbL=ledger.supplies.filter(x=>x.cat==='kaspi'&&inR(x.date)),kbT=kbL.reduce((s,x)=>s+(+x.amount||0),0);
   const exp=expL.reduce((s,x)=>s+(+x.amount||0),0),net=prof-exp;
   const perTxt=anPer==='all'?'за всё время':ym0?'за '+monthName(ym0):anPer==='3m'?'за 3 месяца':'за 12 месяцев';
-  $('an-sub').textContent='Данные '+perTxt+' по дате получения заказа. Отменённые заказы не считаются.';
+  $('an-sub').textContent='Данные '+perTxt+' по дате оплаты (старые заказы, заведённые до журнала оплат, по дате получения). Отменённые заказы не считаются.';
   const k=(t,v,sm,cls='')=>`<div class="kpi"><span>${t}<small>${sm}</small></span><b class="${cls}">${v}</b></div>`;
   /* чистыми с заказов: выручка минус себестоимость (расходы и товары заказа) и комиссия Kaspi; офис и закупки не вычитаем */
   const profSt=os.filter(o=>!o.virtual).reduce((s,o)=>s+profitOf(o),0),profK=prof-profSt;
-  $('an-kpis').innerHTML=k('Выручка',money(rev),os.length+' '+plural(os.length,'заказ','заказа','заказов'))
+  $('an-kpis').innerHTML=k('Выручка',money(rev),osN+' '+plural(osN,'заказ','заказа','заказов'))
     +k('Чистыми с заказов',money(prof),'студия '+money(profSt)+' · Kaspi '+money(profK),prof<0?'neg':prof>0?'pos':'')
     +k('Рентабельность',rev?Math.round(prof/rev*100)+'%':'—','себестоимость и комиссия Kaspi вычтены',prof<0?'neg':'')
     +k('После офиса и закупок',money(net),'офис и закупки: '+money(exp)+(kbT?', без Kaspi':''),net<0?'neg':net>0?'pos':'')
-    +k('Средний чек',money(os.length?rev/os.length:0),'на один заказ');
+    +k('Средний чек',money(osN?rev/osN:0),'на один заказ');
   /* динамика */
   let dyn=[],cur=-1;
   if(ym0){
@@ -4703,7 +4843,7 @@ function renderAnalytics(){
   const svc=new Map();os.forEach(o=>bump(svc,svcLabel(o.service,o),+o.price||0));
   $('an-svc').innerHTML=hbars(topN(svc,8).map(r=>({...r,s:r.n?r.n+' '+plural(r.n,'заказ','заказа','заказов'):'',tip:`${r.l}: ${money(r.v)}${r.n?', '+r.n+' '+plural(r.n,'заказ','заказа','заказов'):''}`})));
   /* позиции заказов */
-  const itm=new Map();os.forEach(o=>(o.items||[]).forEach(i=>{const q=+i.qty||0,sum=(+i.price||0)*q;const e=bump(itm,(i.name||'').trim()||'Без названия',sum,q);e.u=i.unit||'шт'}));
+  const itm=new Map();os.forEach(o=>(o.items||[]).forEach(i=>{const sh=o.__share??1,q=(+i.qty||0)*sh,sum=(+i.price||0)*q;const e=bump(itm,(i.name||'').trim()||'Без названия',sum,q);e.u=i.unit||'шт'}));
   $('an-items').innerHTML=hbars(topN(itm,8).map(r=>({...r,s:r.x?fmtQty(r.x)+' '+(r.u||'шт'):'',tip:`${r.l}: ${money(r.v)}${r.x?', '+fmtQty(r.x)+' '+(r.u||'шт'):''}`})));
   /* источники */
   const src=new Map();os.forEach(o=>bump(src,o.imported?'Таблица Excel (до учёта)':o.source==='toppers'?'Сайт топперов':(o.kaspi||[]).length||o.service==='kaspi'?'Kaspi':'Студия, вручную',+o.price||0));
@@ -4743,12 +4883,17 @@ function renderAnalytics(){
   const kb=new Map();kbL.forEach(x=>bump(kb,x.title||'Без названия',+x.amount||0));
   $('an-kbuy').innerHTML=hbars(topN(kb,8).map(r=>({...r,s:r.n+' '+plural(r.n,'закупка','закупки','закупок')})));
   anHero({os,rev,prof,net,exp,from,to,ym0,perTxt,svc,wd});
+  /* задача 16: на телефоне сводка из 4 цифр, остальное по кнопке «Подробнее» */
+  {const t=(l,v,c='')=>`<div class="as-t"><small>${l}</small><b class="${c}">${v}</b></div>`,g=anCmp&&anCmp.g;
+   $('an-sum').innerHTML=t('Выручка',esc(money(rev)))+t('Чистыми',esc(money(prof)),prof<0?'neg':'')+t('Расходы',esc(money(exp)))+t(anCmp?'Сравнение '+esc(anCmp.lab):'Сравнение',g==null?'—':(g>0?'+':'')+g+'%',g==null?'':g>=0?'pos':'neg')}
   $('an-kbuy-n').textContent=kbT?'Всего '+money(kbT)+' '+perTxt+'. Эти деньги уже в себестоимости товаров Kaspi, поэтому в расходы и «После офиса и закупок» не входят.':'';
 }
 
 /* аналитика как у Apple: крупная цифра сверху и «Основное» — короткие выводы простыми словами */
 function anShift(d,k){const [y,m,dd]=d.split('-').map(Number),last=new Date(y,m-1+k+1,0).getDate();return ds(new Date(y,m-1+k,Math.min(dd,last)))}
+let anCmp=null;
 function anHero({os,rev,prof,net,from,to,ym0,perTxt,svc,wd}){
+  anCmp=null;
   const st=$('an-step');const mon=!!ym0;st.hidden=!mon;
   if(mon){const [y,m]=ym0.split('-').map(Number);$('an-step-l').textContent=MONTHS_FULL[m-1]+(y!==new Date().getFullYear()?' '+y:'');st.querySelector('[data-anstep="1"]').disabled=ym0>=curMonth()}
   const days=Math.max(1,Math.round((new Date(to)-new Date(from==='0000-00-00'?((orders.map(receivedOf).filter(Boolean).sort()[0])||to):from))/864e5)+1);
@@ -4760,11 +4905,11 @@ function anHero({os,rev,prof,net,from,to,ym0,perTxt,svc,wd}){
   const pct=(a,b)=>b?Math.round((a-b)/b*100):null;
   const bars=(a,b,la,lb,c)=>{const mx=Math.max(a,b,1);return `<span class="an-cmp"><span><i style="width:${(b/mx*100).toFixed(1)}%"></i><em>${esc(lb)}</em></span><span><i style="width:${(a/mx*100).toFixed(1)}%;background:${c}"></i><em>${esc(la)}</em></span></span>`};
   if(k){const pf=anShift(from,-k),pt=anShift(to,-k),inP=d=>d&&d>=pf&&d<=pt;
-    const po=[...orders,...kVirtualOrders()].filter(o=>o.status!=='cancel'&&inP(receivedOf(o))),prev=po.reduce((s,o)=>s+(+o.price||0),0);
+    const po=moneyList([...orders,...kVirtualOrders()]).filter(o=>o.status!=='cancel'&&inP(receivedOf(o))),prev=po.reduce((s,o)=>s+(+o.price||0),0);
     const plab=k===1?'за '+monthName(pf.slice(0,7)):'раньше';
-    const g=pct(rev,prev);
+    const g=pct(rev,prev);anCmp={g,lab:k===1?'с прошлым месяцем':'с прошлым периодом'};
     if(g!=null)H.push({c:'#ff9500',t:'Выручка',x:g>=0?`Выручка выросла на ${g}% по сравнению с тем же отрезком ${k===1?'прошлого месяца':'раньше'}.`:`Выручка меньше на ${Math.abs(g)}%, чем в тот же отрезок ${k===1?'прошлого месяца':'раньше'}.`,v:bars(rev,prev,money(rev),money(prev),'#ff9500')});
-    const ac=os.length?rev/os.length:0,pa=po.length?prev/po.length:0,ga=pct(ac,pa);
+    const ac=nOrd(os)?rev/nOrd(os):0,pa=nOrd(po)?prev/nOrd(po):0,ga=pct(ac,pa);
     if(ga!=null&&os.length)H.push({c:'#34c759',t:'Средний чек',x:ga>=0?`Средний чек вырос на ${ga}%: сейчас ${money(ac)} на заказ.`:`Средний чек снизился на ${Math.abs(ga)}%: сейчас ${money(ac)} на заказ.`,v:bars(ac,pa,money(ac),money(pa),'#34c759')});}
   const top=[...svc.entries()].sort((a,b)=>b[1].v-a[1].v)[0];
   if(top&&rev)H.push({c:'#007aff',t:'Главная услуга',x:`Больше всего приносит «${top[0]}»: ${Math.round(top[1].v/rev*100)}% выручки.`});
@@ -5379,6 +5524,10 @@ async function saveOrder(ev){
     if(!d.desc)d.desc=d.kaspi.map(l=>l.name+(l.qty>1?' × '+l.qty:'')).join(', ');
     if(d.paid==null&&d.price)d.paid=d.price;
   }
+  /* журнал оплат: когда меняется «Оплачено», запоминаем дату и сумму (выручка считается по дате оплаты) */
+  if(!isKaspiLedger(d)){const was=editing==='new'?0:(+(edOrig&&edOrig.paid)||0),nowP=+d.paid||0;
+    if(editing==='new')d.payLog=1;
+    if(nowP!==was)d.pays=[...((editing!=='new'&&edOrig&&edOrig.pays)||[]),{d:todayStr(),a:nowP-was,by:ROLE().name||''}].slice(-60)}
   if(!d.client){setTab('main');showErr('f-err','Впишите клиента, без него заказ не сохранить.');$('f-client').focus();return}
   const rec=valIso($('f-received'));
   if(rec===null){setTab('main');showErr('f-err','Дата получения не распознана. Пишите день и месяц, например 12.10.');$('f-received').focus();return}
@@ -5444,9 +5593,17 @@ async function saveStNote(id,v){
   try{await db.doc('orders/'+id).update({stNote:v,...(prev?histPatch(prev,{...prev,stNote:v},now):{}),updatedAt:now});toast(v?'Клиент увидит: «'+v+'»':'Комментарий убран')}
   catch(e){toast(handleWriteError(e));render()}
 }
-async function quickStatus(id,status){
+/* задача 11: смена статуса с кнопкой «Отменить» (5 секунд) — для свайпа и кнопки «Дальше» */
+async function stepStatus(id){
+  const o=orders.find(x=>x.id===id);if(!o||!canWrite)return;const nx=nextStatus(o.status);if(!nx)return;const was=o.status;
+  await quickStatus(id,nx,true);
+  const t=$('toast');t.innerHTML=`${esc(numTxt(o))}: ${esc(ST[nx].label)} <button type="button" class="undo-b">Отменить</button>`;t.hidden=false;t.style.pointerEvents='auto';
+  t.querySelector('.undo-b').onclick=()=>{t.hidden=true;quickStatus(id,was)};
+  clearTimeout(toast._t);toast._t=setTimeout(()=>{t.hidden=true;t.style.pointerEvents=''},5000);
+}
+async function quickStatus(id,status,quiet){
   const now=Date.now(),prev=orders.find(o=>o.id===id);
-  try{await db.doc('orders/'+id).update({status,stNote:'',...(prev?histPatch(prev,{...prev,status,stNote:''},now):{}),updatedAt:now});toast('Статус: '+ST[status].label);waNotify(id)}
+  try{await db.doc('orders/'+id).update({status,stNote:'',statusAt:{...((prev&&prev.statusAt)||{}),[status]:now},...(prev?histPatch(prev,{...prev,status,stNote:''},now):{}),updatedAt:now});if(!quiet)toast('Статус: '+ST[status].label);waNotify(id)}
   catch(e){toast(handleWriteError(e));render()}
 }
 /* уведомление клиенту в WhatsApp: учёт кладёт задание в wa_outbox, бот на рабочем компьютере (папка whatsapp-bot)
@@ -5809,7 +5966,11 @@ document.addEventListener('click',e=>{
   if(t.closest('[data-nvmore]')){openMore();return}
   const g=t.closest('[data-go]');
   if(g){if(g.dataset.f){view={f:g.dataset.f,svc:'all',q:'',day:''};$('q').value=''}go(g.dataset.go);return}
-  if(t.closest('[data-new]')){if(t.closest('.fab')&&mgrLimited()&&MGR_LOCKED.includes(page))return;if(t.closest('.fab')&&page==='prices'){openQ('new');return}if(t.closest('.fab')&&page==='projects'){openP('new');return}if(t.closest('.fab')&&page==='equip'&&window.openEq){openEq('new');return}if(t.closest('.fab')&&page==='docs'){openIv('new');return}if(t.closest('.fab')&&(page==='office'||page==='supplies')){openX(page,'new');return}openEditor('new');return}
+  if(t.closest('[data-new]')){if(t.closest('.fab')&&mgrLimited()&&MGR_LOCKED.includes(page))return;if(t.closest('.fab')&&page==='prices'){openQ('new');return}if(t.closest('.fab')&&page==='projects'){openP('new');return}if(t.closest('.fab')&&page==='equip'&&window.openEq){openEq('new');return}if(t.closest('.fab')&&page==='docs'){openIv('new');return}if(t.closest('.fab')&&(page==='office'||page==='supplies')){openX(page,'new');return}if(t.closest('.fab')&&page==='calendar'){fabTask();return}if(t.closest('.fab')&&isPhone()){quickOrder();return}openEditor('new');return}
+  const fp=t.closest('[data-fabpick]');if(fp){fabPick(fp.dataset.fabpick);return}
+  if(t.closest('[data-qofull]')){qoGo(false);return}
+  if(t.closest('[data-qosave]')){qoGo(true);return}
+  const qr=t.closest('[data-qorep]');if(qr){qoRepeat(qr.dataset.qorep);return}
   const op=t.closest('[data-open]');if(op){openEditor(op.dataset.open);return}
   const dn=t.closest('[data-tdone]');if(dn){toggleTask(dn.dataset.tdone);return}
   const td=t.closest('[data-tdel]');if(td&&mgrLimited()&&(x=>x&&x.kind==='boss'&&!isMgrTask(x))(tasks.find(x=>x.id===td.dataset.tdel))){toast('Удалять эту задачу может только руководитель');return}
@@ -5839,6 +6000,7 @@ document.addEventListener('click',e=>{
   const tcl=t.closest('[data-ttclear]');if(tcl){saveTaskTime(tcl.dataset.ttclear,'','');return}
   const tsv=t.closest('[data-ttsave]');if(tsv){const w=tsv.closest('[data-tted]');saveTaskTime(tsv.dataset.ttsave,w.querySelector('[data-ttf]').value||'',w.querySelector('[data-ttt]').value||'');return}
   if(t.closest('[data-convundo]')&&edConvFrom){const prev=edAutoTotal();edItems=edConvFrom;edConvFrom=null;oiClear();kSyncPrice(prev);renderItems();toast('Позиции вернули как было');return}
+  const eqg=t.closest('[data-eqg]');if(eqg){const k=eqg.dataset.eqg;openEqG.has(k)?openEqG.delete(k):openEqG.add(k);render();return}
   const btg=t.closest('[data-btog]');if(btg){const id=btg.dataset.btog;if(openBoss.has(id)||editTime===id){openBoss.delete(id);if(editTime===id){editTime=null;ttDraft=null}}else openBoss.add(id);render();return}
   const cmr=t.closest('[data-cmreply]');if(cmr){const id=cmr.dataset.cmreply;cmReply.add(id);render();setTimeout(()=>document.querySelector('[data-cmtext="'+CSS.escape(id)+'"]')?.focus(),0);return}
   const tg=t.closest('[data-ttog]');if(tg){const id=tg.dataset.ttog;openToday.has(id)?openToday.delete(id):openToday.add(id);render();return}
@@ -5849,7 +6011,7 @@ document.addEventListener('click',e=>{
   const xcl=t.closest('[data-xcolor]');if(xcl&&canWrite){$('x-color').value=xcl.dataset.xcolor;renderXCats();return}
   const xc=t.closest('[data-xcat]');if(xc&&canWrite){xCat=xc.dataset.xcat;if(xCat==='plastic'&&xKind==='supplies'&&$('x-unit').value==='шт')$('x-unit').value='кг';if(xCat==='kaspi')$('x-unit').value='шт';renderXCats();return}
   const wl=t.closest('[data-wl]');if(wl){go(wl.dataset.wl);return}
-  const bd=t.closest('[data-bday]');if(bd){selDay=bd.dataset.bday;const [y,m]=selDay.split('-').map(Number);if(m-1!==calM){calY=y;calM=m-1}render();setTimeout(()=>{if(matchMedia('(max-width:1060px)').matches)$('dp-title').scrollIntoView({block:'start',behavior:'auto'})},0);return}
+  const bd=t.closest('[data-bday]');if(bd){selDay=bd.dataset.bday;if(isPhone())calMonth=false;const [y,m]=selDay.split('-').map(Number);if(m-1!==calM){calY=y;calM=m-1}render();setTimeout(()=>{if(matchMedia('(max-width:1060px)').matches)$('dp-title').scrollIntoView({block:'start',behavior:'auto'})},0);return}
   const pk=t.closest('[data-pick]');if(pk&&canWrite){edSvc=pk.dataset.pick;renderSvcPick();return}
 });
 ['w-cal','w-office','w-supplies','w-projects'].forEach(id=>$(id).addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.id===id){e.preventDefault();$(id).click()}}));
@@ -5864,6 +6026,15 @@ $('del-box').addEventListener('click',e=>{const b=e.target.closest('[data-del]')
 document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(csSel){csClose(true);return}if(dpEl){dpClose();return}if(!$('xed').hidden){closeX();return}if(!$('ped').hidden){closeP();return}if(!$('qed').hidden){closeQ();return}if(!$('copy-lb').hidden){$('copy-lb').hidden=true;return}if(!$('lb').hidden){closeViewer();return}if(!$('ed').hidden)closeEditor()});
 let qt;$('q').addEventListener('input',e=>{clearTimeout(qt);qt=setTimeout(()=>{view.q=e.target.value.trim();render()},120)});
 $('list').addEventListener('change',e=>{const s=e.target.closest('select.st');if(s)quickStatus(s.dataset.id,s.value)});
+/* задача 11: свайп строки вправо на телефоне — следующий статус */
+{let sw=null;const L=$('list');
+ L.addEventListener('touchstart',e=>{const r=e.target.closest('.row.item');if(!r||!canWrite||e.target.closest('select,button,a'))return;const o=orders.find(x=>x.id===r.dataset.id);const nx=o&&nextStatus(o.status);if(!nx)return;
+   const t=e.touches[0];sw={r,x:t.clientX,y:t.clientY,dx:0,on:false,nx}},{passive:true});
+ L.addEventListener('touchmove',e=>{if(!sw)return;const t=e.touches[0],dx=t.clientX-sw.x,dy=t.clientY-sw.y;
+   if(!sw.on){if(Math.abs(dy)>10&&Math.abs(dy)>Math.abs(dx)){sw=null;return}if(dx>12&&dx>Math.abs(dy)){sw.on=true;sw.r.classList.add('swiping');sw.r.dataset.next='→ '+ST[sw.nx].label}else return}
+   sw.dx=Math.max(0,dx);sw.r.style.transform='translateX('+Math.min(sw.dx,160)+'px)';sw.r.classList.toggle('sw-ok',sw.dx>90)},{passive:true});
+ L.addEventListener('touchend',()=>{if(!sw)return;const {r,dx,on}=sw;sw=null;r.style.transform='';r.classList.remove('swiping','sw-ok');if(on&&dx>90)stepStatus(r.dataset.id)});
+ L.addEventListener('click',e=>{const r=e.target.closest('.row.item');if(r&&r.dataset.swiped){delete r.dataset.swiped;e.stopPropagation()}},true)}
 $('list').addEventListener('click',e=>{const sl=e.target.closest('[data-sendlink]');if(sl){sendLink(sl);return}const cm=e.target.closest('[data-stcm]');if(cm){if(!cm.disabled)editStNote(cm);return}if(e.target.closest('select,.cs-btn,.st-cm-in'))return;const r=e.target.closest('.row.item');if(r)openEditor(r.dataset.id)});
 $('list').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.classList.contains('item'))openEditor(e.target.dataset.id)});
 $('svc-sel').addEventListener('change',e=>{view.svc=e.target.value;render()});
@@ -6323,7 +6494,9 @@ function kRow(k,stage){
       +(stage==='sold'?d('Доставка Kaspi',k.deliveryCost!=null?money(kDeliv(k))+(+k.total?' · '+(kDeliv(k)/k.total*100).toFixed(1).replace('.',',')+'%':''):'нет данных'):'');
     act=`<b class="kr-sum">${money(k.total)}</b>`;
   }
-  return `<div class="krow k-${stage}" data-kid="${esc(k.id)}">${pre}<div class="kr-m"><b>${esc(kWhat(k))}</b><small>№ ${esc(k.code)}${who?' · '+esc(who):''}${stage!=='shipped'&&stage!=='sold'&&stage!=='cancel'?' · '+money(k.total):''}</small></div>${mid}<div class="kr-a">${act}</div></div>`;
+  if(stage==='packing'&&k.state==='KASPI_DELIVERY'&&k.status==='ACCEPTED_BY_MERCHANT'&&!busy&&canWrite)act=act.replace('>Отправить на передачу<','><span class="lf-pc">Отправить на передачу</span><span class="lf-ph">Упаковано ✓</span><');
+  if(stage==='handover'&&k.waybill)act=act.replace('>Накладная ↗<','><span class="lf-pc">Накладная ↗</span><span class="lf-ph">Напечатать накладную</span><');
+  return `<div class="krow k-${stage}" data-kid="${esc(k.id)}">${pre}<div class="kr-m"><b>${esc(kWhat(k))}</b>${stage==='packing'?`<span class="kr-q">${kQty(k)} шт</span>`:''}<small>№ ${esc(k.code)}${who?' · '+esc(who):''}${stage!=='shipped'&&stage!=='sold'&&stage!=='cancel'?' · '+money(k.total):''}</small></div>${mid}<div class="kr-a">${act}</div></div>`;
 }
 function kFeesBlock(sold){
   const now=Date.now();
@@ -7265,6 +7438,8 @@ async function daulAsk(query){
 }
 $('daulet-ref-btn').addEventListener('click',()=>daulAsk(''));
 $('daulet-ask').addEventListener('submit',e=>{e.preventDefault();const inp=$('daulet-q'),q=inp.value.trim();if(!q)return;inp.value='';daulAsk(q)});
+/* имена сотрудников (как в «Ответственный» и зарплате) — их переписки не считаются «ждут менеджера» */
+const ANNA_STAFF=new Set(['евгений','евгений кириллович','милана','милаша']);
 let annaChatsRt=false,annaD=null,annaQ=[],annaLoaded=false,annaErr='',annaIns=null,annaInsWait={},annaWait=null,annaLead=[];
 /* отмеченные дела из «Сегодня сделать»: wa_anna/done {items:{ключ:{text, at, by, orderId?, kaspiId?}}}.
    Видно всем, кто открыл учёт; дело скрыто сутки после отметки, Аня его в новую сводку не возвращает. */
@@ -7297,8 +7472,12 @@ function annaListen(){
      списки в Realtime Database — sig/anna/waiting и sig/anna/leads, а «Снять»/«Убрать» передаются ему через sig/anna/chatDone.
      До переезда читаем чаты по-старому из Firestore. */
   let unW=null,unL=null,mvW=null,rtW={},rtL={},rtDone={};
+  /* задача 7: в «Ждут менеджера» не показываем сотрудников (Евгений Кириллович, Милана) и тех, кого Аня передала больше 3 дней назад: список сам обнуляется (Евгений, 13.12) */
+  const annaKeep=c=>{if(!c)return false;const nm=String(c.clientName||c.name||'').trim(),last=+c.managerCalledAt||+c.updatedAt||0;
+    if(/^(евгений\s+кириллович|милана|милаша)\b/i.test(nm)||ANNA_STAFF.has(nm.toLowerCase()))return false;
+    return !last||Date.now()-last<3*864e5};
   const rtApply=()=>{const pend=new Set(Object.values(rtDone).map(d=>d&&d.kind+':'+d.id));
-    annaWait=Object.values(rtW).filter(c=>c&&!pend.has('manager:'+c.id));annaLead=Object.values(rtL).filter(c=>c&&!pend.has('lead:'+c.id));renderAnna();cehSync()};
+    annaWait=Object.values(rtW).filter(c=>c&&!pend.has('manager:'+c.id)&&annaKeep(c));annaLead=Object.values(rtL).filter(c=>c&&!pend.has('lead:'+c.id));renderAnna();cehSync()};
   r.ref('sig/chatsMovedAt').on('value',m=>{
     annaChatsRt=!!m.val();
     if(annaChatsRt){
@@ -7308,7 +7487,7 @@ function annaListen(){
         r.ref('sig/anna/leads').on('value',x=>{rtL=x.val()||{};rtApply()},()=>{annaLead=[]});
         r.ref('sig/anna/chatDone').on('value',x=>{rtDone=x.val()||{};rtApply()},()=>{});}
     }else if(!unW){
-      unW=fs.collection('wa_chats').where('needsManager','==',true).onSnapshot(s=>{annaWait=s.docs.map(d=>({id:d.id,...d.data()}));renderAnna();cehSync()},()=>{annaWait=null});
+      unW=fs.collection('wa_chats').where('needsManager','==',true).onSnapshot(s=>{annaWait=s.docs.map(d=>({id:d.id,...d.data()})).filter(annaKeep);renderAnna();cehSync()},()=>{annaWait=null});
       unL=fs.collection('wa_chats').where('leadOpen','==',true).onSnapshot(s=>{annaLead=s.docs.map(d=>({id:d.id,...d.data()}));renderAnna()},()=>{annaLead=[]});
     }
   });
@@ -7378,7 +7557,7 @@ function renderAnna(){
       const ph=String(n.phone||'').replace(/\D/g,''),who=esc(n.name||(ph?'+'+ph:'Клиент')),key=ph||n.name||'#'+i,op=annaNm===key;
       const say=String(n.brief||n.reason||'').trim()||'Клиент просит менеджера, подробностей Аня не записала.';
       return `<div class="an-nm${op?' open':''}"><button type="button" class="mrow" data-annm="${esc(key)}" aria-expanded="${op}"><span class="an-w"><b>${who}</b><small>${esc(n.reason||'')}</small></span><span class="r">${n.since?`<small>${annaAgo(+n.since)}</small>`:''}<i class="ch" aria-hidden="true"></i></span></button>`
-        +`<div class="an-nb"><div><p>${esc(say)}</p><div class="an-nba">${ph?`<a class="btn sm" href="https://wa.me/${ph}" target="_blank" rel="noopener">Перейти в чат WhatsApp ↗</a>`:''}${n.id&&canWrite?`<button type="button" class="an-hb" data-andone="${esc(n.id)}" title="Клиенту ответили: убрать из списка">Снять ✓</button>`:''}</div></div></div></div>`}).join('')}</div>`:'';
+        +`<div class="an-nb"><div><p>${esc(say)}</p><div class="an-nba">${ph?`<a class="btn sm" href="https://wa.me/${ph}" target="_blank" rel="noopener">Перейти в чат WhatsApp ↗</a>`:''}${n.id&&canWrite?`<button type="button" class="an-hb" data-andone="${esc(n.id)}" title="Клиенту ответили: убрать из списка">Решено ✓</button>`:''}</div></div></div></div>`}).join('')}</div>`:'';
     $('w-anna-lead').innerHTML=annaLeadHtml();
     $('w-anna-stats').innerHTML='';
     $('w-anna-ins').innerHTML=annaInsHtml();
@@ -7428,7 +7607,7 @@ function annaCheck(k){
 async function annaDone(id){
   const fs=annaFs(),r=rt();if(!fs||!canWrite)return;
   try{if(annaChatsRt&&r)await r.ref('sig/anna/chatDone/m_'+String(id).replace(/[.#$[\]\/]/g,'_')).set({id:String(id),kind:'manager',at:Date.now(),by:annaWho()});
-    else await fs.doc('wa_chats/'+id).update({needsManager:false,managerDoneAt:Date.now(),managerDoneBy:annaWho()});toast('Сняла: клиенту ответили')}
+    else await fs.doc('wa_chats/'+id).update({needsManager:false,managerDoneAt:Date.now(),managerDoneBy:annaWho()});toast('Готово: убрала из списка')}
   catch(e){toast('Не получилось снять, попробуйте ещё раз')}
 }
 /* «Кому можно написать»: прячем, если клиент снова написал или у него появился заказ; «Убрать» — менеджер решил не писать или уже написал */
@@ -7584,6 +7763,162 @@ setInterval(()=>{const a=document.activeElement;if(loaded&&!(a&&(a.matches('inpu
 }
 </style>
 <link rel="stylesheet" href="glass.css?v=20261111190000">
+<style id="aud-12">
+/* аудит 12.2026, задача 3: телефон без обрезанных текстов */
+@media(max-width:640px){
+  /* фильтры ведомости: одна строка с прокруткой вбок вместо полэкрана */
+  #chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -8px;padding:0 8px;-webkit-overflow-scrolling:touch}
+  #chips::-webkit-scrollbar{display:none}
+  /* Kaspi: подписи плиток целиком */
+  #k-kpi{grid-template-columns:1fr!important;gap:1px!important;border-radius:14px;overflow:hidden}
+  #k-kpi .kpi{display:grid;grid-template-columns:1fr auto;align-items:baseline;gap:0 10px;border-radius:0;padding:9px 12px}
+  #k-kpi .kpi b{grid-column:2;grid-row:1;font-size:17px}
+  #k-kpi .kpi span{grid-column:1;grid-row:1}
+  #k-kpi .kpi small{grid-column:1/-1;white-space:normal;overflow:visible;line-height:1.3}
+  /* загрузка на неделю: заголовок не режется */
+  .ld .w-h{flex-direction:column;align-items:flex-start;gap:6px}
+  .ld .w-h h2{display:block;white-space:normal;font-size:19px}
+  .ld .w-h h2 .c{display:block}
+  /* окно заказа: имя клиента во всю ширину, телефон ниже */
+  #pane-main .grid2:has(#f-client){grid-template-columns:1fr}
+  /* кольцо плана: подпись */
+  .hm-plan .hm-pl::before{content:'План месяца';color:var(--muted);font:600 11px var(--f);margin-bottom:2px}
+}
+/* задача 10: телефон компактнее, анимации вдвое быстрее */
+@media(max-width:640px){
+  .ph h1,#p-home .ph h1{font-size:26px!important}
+  .ph p{font-size:12.5px}
+  .page{gap:12px!important}
+  #pack .pcol{gap:12px!important}
+  .w-h h2{font-size:19px}
+}
+.page:not([hidden]){animation-duration:.2s!important}
+.ed-panel{animation-duration:.25s!important}
+.sh,.toast,.ed-back,.sh-ov{animation-duration:.22s!important}
+body>.shell{transition-duration:.25s!important}
+.btn,.go,.chip,.tab,.pill,.fab,.mrow,.stat,.sh-x,.seg button,.bnav button,.kq,.tday-t{transition-duration:.18s,.1s,.1s,.1s!important}
+/* задача 10: плашка «Нет связи» жёлтая, а не красная (это не ошибка) */
+.net-bar{background:#ffcc00!important;color:#1c1c1e!important}
+@media(max-width:640px){.net-bar{left:12px;right:12px;transform:none;text-align:center;border-radius:14px;font-size:13px;padding:9px 12px}}
+/* задача 11: полоска срочности слева у строки ведомости */
+#list .row.item{position:relative}
+#list .row.item.urg-r::before,#list .row.item.urg-o::before{content:"";position:absolute;left:0;top:8px;bottom:8px;width:4px;border-radius:0 4px 4px 0;background:var(--danger)}
+#list .row.item.urg-o::before{background:#ff9500}
+#list .row.item{transition:transform .18s}
+#list .row.item.swiping{transition:none;box-shadow:-200px 0 0 0 color-mix(in srgb,#34c759 18%,transparent)}
+#list .row.item.swiping::after{content:attr(data-next);position:absolute;right:calc(100% + 12px);top:50%;transform:translateY(-50%);white-space:nowrap;font:700 13px var(--f);color:#1f9d45}
+#list .row.item.sw-ok{box-shadow:-200px 0 0 0 #34c759}#list .row.item.sw-ok::after{color:#fff}
+.toast .undo-b{margin-left:10px;color:#64d2ff;font:700 15px var(--f);background:none;border:0;padding:0;cursor:pointer}
+/* задача 11: ведомость на телефоне — строка в 2 линии */
+@media(max-width:600px){
+  #list{overflow-x:hidden}
+  #list .row.item{grid-template-columns:auto minmax(0,1fr) auto auto!important;grid-template-areas:"client client client money" "num svc due status"!important;gap:1px 8px!important;padding:8px 12px 8px 14px!important;align-items:center!important}
+  #list .row.item>.c-client{grid-area:client;align-self:center}
+  #list .row.item>.c-client .cc-h{gap:6px}
+  #list .row.item>.c-client .cc-h button{transform:scale(.8);margin:-6px 0}
+  #list .row.item>.c-svc{grid-area:svc;min-width:0}
+  #list .row.item>.c-svc b{max-width:100%}
+  #list .row.item>.c-svc small,#list .row.item>.due small,#list .row.item>.num small{display:none!important}
+  #list .row.item>.due{grid-area:due}
+  #list .row.item>.num{grid-area:num;font-size:12px}
+  #list .row.item>.money{grid-area:money;flex-direction:row;gap:6px;align-items:baseline;align-self:center;justify-self:end}
+  #list .row.item>.money small.paid{display:none}
+  #list .row.item>.c-status{grid-area:status;display:flex;flex-direction:row;align-items:center;justify-content:flex-end}
+  #list .row.item>.c-status .stuck,#list .row.item>.c-status .st-cm:not(.on){display:none}
+  #list .row.item>.c-status .st-cm.on{display:none}
+  #list .row.item .st{min-height:26px;font-size:11.5px}
+}
+/* задача 12: сводка заказа на телефоне */
+.ed-sum{display:none}
+#ed.ro .ed-sum{display:flex;flex-direction:column;gap:12px}
+#ed.ro #pane-main>.edc,#ed.ro .ed-foot,#ed.ro .ed-actions{display:none!important}
+.es-h b{display:block;font:700 22px/1.2 var(--f);letter-spacing:-.02em}.es-h small{color:var(--muted);font-size:14px}
+.es-st{display:inline-flex;align-items:center;gap:7px;align-self:flex-start;background:var(--fill,var(--tile));border-radius:999px;padding:6px 12px;font:600 14px var(--f)}
+.es-st i{width:8px;height:8px;border-radius:50%;background:var(--sc)}
+.es-l{background:var(--tile);border-radius:14px;overflow:hidden}
+.es-r{display:flex;justify-content:space-between;gap:14px;padding:11px 14px;border-bottom:.5px solid var(--sep,rgba(0,0,0,.08));font-size:15px}
+.es-r:last-child{border-bottom:0}.es-r span{color:var(--muted);flex:none}.es-r b{font-weight:600;text-align:right;min-width:0}
+.es-r b.late{color:var(--danger)}.es-r b.ok{color:#1f9d45}.es-r b.soon{color:#ff9500}
+.es-a{display:flex;flex-direction:column;gap:8px}.es-a .btn{width:100%;justify-content:center;min-height:46px;text-decoration:none;display:inline-flex;align-items:center}
+.es-a2{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:8px}
+/* задача 16: аналитика на телефоне — 4 цифры, подробности по кнопке */
+.an-sum,.an-more-b{display:none}
+@media(max-width:600px){
+  .an-sum{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .as-t{background:var(--tile);border-radius:16px;padding:10px 12px;display:flex;flex-direction:column;gap:2px;min-width:0}
+  .as-t small{color:var(--muted);font-size:12px}.as-t b{font:700 19px var(--f);white-space:nowrap}.as-t b.neg{color:var(--danger)}.as-t b.pos{color:#1f9d45}
+  .an-more-b{display:flex;width:100%;justify-content:center}
+  #p-analytics:not(.an-open) .an-grid{display:none}
+  #p-analytics .an-hero .cols,#p-analytics .an-hero .an-note{display:none}
+  #p-analytics.an-open .an-hero .cols{display:flex}
+}
+/* задача 16: Kaspi «Упаковка» на телефоне — крупно товар и кнопка */
+@media(max-width:600px){
+  .krow.k-packing,.krow.k-handover{display:flex!important;flex-direction:column;align-items:stretch;gap:8px;padding:14px!important}
+  .krow.k-packing .kr-m b,.krow.k-handover .kr-m b{font:700 18px/1.3 var(--f);white-space:normal}
+  .krow.k-packing .kr-q{align-self:flex-start;background:var(--blue);color:#fff;border-radius:999px;padding:3px 10px;font:700 14px var(--f)}
+  .krow.k-packing .kr-d,.krow.k-handover .kr-d{display:none}
+  .krow.k-packing .kr-a .btn,.krow.k-handover .kr-a .btn{width:100%;min-height:46px;justify-content:center}
+  .krow.k-handover .kr-ck{position:absolute;right:14px;top:14px}
+  .krow.k-handover .kr-m{padding-right:60px}
+  .krow .kr-a a.btn{text-decoration:none}
+  .krow.k-packing,.krow.k-handover{position:relative}
+}
+.kr-q{display:none}.lf-ph{display:none}@media(max-width:600px){.lf-pc{display:none}.lf-ph{display:inline}}@media(max-width:600px){.k-packing .kr-q{display:inline-block}}
+/* задача 15: календарь лентой на телефоне */
+.cal-feed,.cw-feedb{display:none}
+@media(max-width:600px){
+  .cal-feed:not(.off){display:flex;flex-direction:column;gap:10px}
+  .cal-page:not(.month){display:none!important}
+  .cal-page.month .cw-feedb{display:inline-flex}
+  .cw{display:flex;align-items:center;gap:4px;background:var(--tile);border-radius:16px;padding:6px}
+  .cw-g{flex:1;display:grid;grid-template-columns:repeat(7,1fr);gap:2px}
+  .cw-n{width:28px;height:44px;font-size:22px;color:var(--blue);background:none;border:0}
+  .cw-d{display:flex;flex-direction:column;align-items:center;gap:1px;padding:5px 0;border-radius:12px;background:none;border:0;color:var(--ink)}
+  .cw-d small{font-size:11px;color:var(--muted)}.cw-d b{font:600 17px var(--f)}
+  .cw-d.today b{color:var(--danger)}.cw-d.sel{background:var(--blue)}.cw-d.sel b,.cw-d.sel small{color:#fff}
+  .cw-m{display:flex;gap:2px;height:5px}.cw-m i{width:5px;height:5px;border-radius:50%;background:var(--sc)}.cw-d.sel .cw-m i{background:#fff}
+  .cw-b{display:flex;gap:6px;justify-content:flex-end}
+  .cf-day{background:var(--tile);border-radius:16px;padding:10px 12px;display:flex;flex-direction:column;gap:6px}
+  .cf-day h3{margin:0;font:700 16px var(--f)}.cf-day.today h3{color:var(--danger)}
+  .cf-s{margin:2px 0 0;font:600 11.5px var(--f);text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+  .cf-free{margin:0;color:var(--muted);font-size:13px}
+  /* «Загрузка на неделю» свёрнута, раскрывается нажатием на заголовок */
+  #load-box .ld:not(.open) .ld-g,#load-box .ld:not(.open) [data-capedit],#load-box .ld:not(.open) .w-h h2 .c{display:none}
+  #load-box .ld .w-h h2{cursor:pointer}#load-box .ld .w-h h2::after{content:" ›";color:var(--muted)}#load-box .ld.open .w-h h2::after{content:" ⌄"}
+}
+/* задача 14: настройка нижнего меню */
+.bn-ed{display:flex;flex-direction:column;gap:4px;margin-top:12px;padding-top:12px;border-top:.5px solid var(--sep,rgba(0,0,0,.1))}
+.bn-ed small{color:var(--muted);font-size:12.5px}
+.bn-sl{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px}.bn-sl .selwrap{min-width:0;flex:auto}
+/* задача 13: быстрый заказ и меню «+» */
+.qo-f{display:flex;justify-content:space-between;gap:8px}
+.qo-rep{width:100%;justify-content:flex-start;text-align:left;white-space:normal;min-height:42px}
+.fab-menu{display:flex;flex-direction:column;gap:6px}.fab-menu .mrow{min-height:46px;font:600 16px var(--f);justify-content:flex-start;padding:0 14px}
+.fab{-webkit-touch-callout:none;user-select:none}
+/* задача 9: переключатель «Кто получает» */
+.own-seg{align-self:flex-start;background:var(--fill,var(--paper))}
+.own-seg button{min-height:34px;padding:0 18px}
+.own-seg button[aria-pressed="true"]{background:var(--blue)!important;color:#fff!important}
+/* задача 8: предупреждения о странных данных */
+.data-warn{display:block;background:color-mix(in srgb,#ff9500 14%,transparent);color:#c66a00;border-radius:12px;padding:9px 12px;font:600 13px/1.4 var(--f)}
+html.dark .data-warn{color:#ffb340}
+.pay-n .data-warn{padding:4px 8px;margin-top:4px;font-size:12px}
+/* задача 6: журнал оплат в окне заказа */
+.pay-log{font-size:12.5px;color:var(--muted);margin-top:-6px;padding:0 4px}
+/* задача 4: окно заказа на компьютере шире и в две колонки */
+.edc{display:contents}
+/* на телефоне заметки и файлы остаются внизу, как раньше */
+@media(max-width:1199px){#pane-main .edc-l>:is(.ofiles,.meta,.hist,.fld:has(#f-notes)){order:1}#pane-main .ed-x{order:2}}
+@media(min-width:1200px){
+  #ed .ed-panel{width:min(1080px,100%)!important}
+  #pane-main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 28px;align-items:start}
+  #pane-main>.edc{display:flex;flex-direction:column;gap:14px;min-width:0}
+  #pane-main>.edc-r{position:relative}
+}
+/* задача 4: место под кнопкой «+», чтобы она не закрывала суммы внизу списков */
+.page{padding-bottom:96px}
+</style>
 <nav class="bnav" id="bnav" aria-label="Разделы">
   <button type="button" data-bgo="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>Главная</button>
   <button type="button" data-bgo="orders"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg>Ведомость<span class="n" data-src="n-req|n-all" hidden></span></button>
@@ -7593,6 +7928,7 @@ setInterval(()=>{const a=document.activeElement;if(loaded&&!(a&&(a.matches('inpu
   <button type="button" data-bgo="more"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg>Ещё</button>
 </nav>
 <div class="net-bar" id="net-bar" hidden></div>
+<script>addEventListener('DOMContentLoaded',()=>{try{renderBnav()}catch(_){}})</script>
 <script>
 /* ---------- общий счётчик номеров заказов (учёт и бот берут номер по очереди, без повторов) ---------- */
 async function nextOrderNum(){
@@ -8069,9 +8405,23 @@ async function kArchiveOld(){
 
 function extRender(){if(page==='clients')renderClients();if(page==='prices')renderPortfolio();renderTrashBtn();syncBottomNav()}
 /* ---------- нижнее меню на телефоне ---------- */
+/* задача 14: свои 4 раздела в нижнем меню (на каждом устройстве свои, raz.bnav в localStorage) */
+const BN_DEF=['home','orders','kaspi','calendar'];let bnOrig=null;
+function bnPills(){return [...document.querySelectorAll('.pills [data-go]:not([data-nomenu])')]}
+function bnGet(){let a=null;try{a=JSON.parse(localStorage.getItem('raz.bnav')||'null')}catch(_){}const ok=new Set(bnPills().map(p=>p.dataset.go));
+  return Array.isArray(a)&&a.length===4&&a.every(x=>ok.has(x))&&new Set(a).size===4?a:BN_DEF}
+function renderBnav(){const nav=$('bnav');if(!nav)return;const slots=[...nav.querySelectorAll('[data-bgo]')].filter(b=>b.dataset.bgo!=='more'||b.dataset.slot);
+  if(!bnOrig){bnOrig={};slots.forEach((b,i)=>{b.dataset.slot=i;bnOrig[b.dataset.bgo]=b.innerHTML})}
+  const mine=bnGet();slots.forEach((b,i)=>{const k=mine[i];b.dataset.bgo=k;if(bnOrig[k]){b.innerHTML=bnOrig[k];return}
+    const p=bnPills().find(x=>x.dataset.go===k);if(!p)return;const ic=p.querySelector('svg');const lb=(p.querySelector('.ls')||p.querySelector('.lf')||p).textContent.replace(/\d+/g,'').trim();const n=p.querySelector('.n[id]');
+    b.innerHTML=(ic?ic.outerHTML.replace('class="pi"','').replace('stroke-width="2"','stroke-width="2.2"'):'')+esc(lb)+(n?`<span class="n" data-src="${n.id}" hidden></span>`:'')});syncBottomNav()}
+function bnEditHtml(){const ps=bnPills(),mine=bnGet(),lab=p=>(p.querySelector('.ls')||p.querySelector('.lf')||p).textContent.replace(/\d+/g,'').trim();
+  return `<div class="bn-ed"><b>Нижнее меню</b><small>Выберите 4 раздела, которые всегда под рукой на этом телефоне</small><div class="bn-sl">${mine.map((k,i)=>`<label class="selwrap"><select data-bnslot="${i}" aria-label="Место ${i+1}">${ps.map(p=>`<option value="${p.dataset.go}"${p.dataset.go===k?' selected':''}>${esc(lab(p))}</option>`).join('')}</select></label>`).join('')}</div></div>`}
+document.addEventListener('change',e=>{const s=e.target.closest('[data-bnslot]');if(!s)return;const a=bnGet().slice(),i=+s.dataset.bnslot,v=s.value,j=a.indexOf(v);if(j>=0&&j!==i)a[j]=a[i];a[i]=v;
+  try{localStorage.setItem('raz.bnav',JSON.stringify(a))}catch(_){}renderBnav();document.querySelectorAll('[data-bnslot]').forEach((x,k)=>x.value=a[k]);toast('Нижнее меню сохранено')});
 function syncBottomNav(){
   const nav=$('bnav');if(!nav)return;
-  nav.querySelectorAll('[data-bgo]').forEach(b=>b.classList.toggle('on',b.dataset.bgo===page||(b.dataset.bgo==='more'&&!['home','orders','kaspi','calendar'].includes(page))));
+  const mine=bnGet();nav.querySelectorAll('[data-bgo]').forEach(b=>b.classList.toggle('on',b.dataset.bgo===page||(b.dataset.bgo==='more'&&!mine.includes(page))));
   /* «n-req|n-all»: есть новые заявки с сайта — красная цифра заявок, иначе обычная */
   nav.querySelectorAll('[data-src]').forEach(s=>{const ids=s.dataset.src.split('|');let v='',id='';for(const k of ids){const src=$(k);const t=src&&!src.hidden?src.textContent.trim():'';if(t&&t!=='0'){v=t;id=k;break}}s.hidden=!v;s.textContent=v;if(ids.length>1)s.classList.toggle('req',id==='n-req')});
 }
@@ -8080,14 +8430,14 @@ function openMore(){
   const who=document.querySelector('.who-pill');
   sheet('Разделы',`<p class="nv-hint">Зажмите раздел и перетащите, чтобы поменять порядок</p><div class="more-g">${pills.map(p=>`<button type="button" class="${p.dataset.go===page?'on':''}" data-mgo="${p.dataset.go}">${(p.querySelector('.pi')||{outerHTML:''}).outerHTML}${esc((p.querySelector('.ls')||p.querySelector('.lf')||p).textContent.replace(/\d+$/,'').trim())}</button>`).join('')}</div>
     <div class="sh-row" style="margin-top:6px"><div class="t"><b>${esc(who?who.textContent:'')}</b><small>${esc((firebase.auth().currentUser||{}).email||'')}</small></div><div class="a">${isBoss()?'<button class="btn white" type="button" data-mstaff>Сотрудники</button>':''}<button class="btn danger" type="button" data-mout>Выйти</button></div></div>
-    ${isBoss()?'<button class="btn soft" type="button" data-wgt style="margin-top:6px">📱 Виджеты на iPhone</button>':''}<button class="btn soft" type="button" data-ceh style="margin-top:6px">📺 Экран для цеха</button>`);
+    ${isBoss()?'<button class="btn soft" type="button" data-wgt style="margin-top:6px">📱 Виджеты на iPhone</button>':''}<button class="btn soft" type="button" data-ceh style="margin-top:6px">📺 Экран для цеха</button>${isPhone()?bnEditHtml():''}`);
 }
 
 /* ---------- нет интернета или запись не прошла — говорим об этом прямо ---------- */
 function netBar(msg){const b=$('net-bar');if(!b)return;b.textContent=msg||'';b.hidden=!msg}
-addEventListener('offline',()=>netBar('Нет интернета. Изменения сохранятся, когда связь вернётся.'));
+addEventListener('offline',()=>netBar('Нет связи. Изменения сохранятся, когда связь вернётся.'));
 addEventListener('online',()=>{netBar('');toast('Связь вернулась')});
-if(!navigator.onLine)netBar('Нет интернета. Изменения сохранятся, когда связь вернётся.');
+if(!navigator.onLine)netBar('Нет связи. Изменения сохранятся, когда связь вернётся.');
 addEventListener('unhandledrejection',e=>{
   const r=e.reason||{},code=String(r.code||'');
   if(/permission|denied|invalid_argument|not_granted|unavailable|quota|resource-exhausted|deadline/.test(code)){toast('Не сохранилось: '+handleWriteError(r));}
@@ -8231,7 +8581,7 @@ function renderHomeBar(){
   const ym=curMonth(),pl=fx.plan||{},P=[];
   const dLeft=new Date(new Date().getFullYear(),new Date().getMonth()+1,0).getDate()-new Date().getDate()+1;
   const add=(lbl,c,fact,goal,days)=>{const pct=Math.round(fact/goal*100),rest=Math.max(0,goal-fact);P.push({lbl,c,fact,goal,pct,day:rest&&days?rest/days:0,rest})};
-  if(+pl.studio>0)add('Студия','var(--blue)',orders.filter(o=>inMonth(o,ym)).reduce((s,o)=>s+(+o.price||0),0),+pl.studio,workDaysLeft());
+  if(+pl.studio>0)add('Студия','var(--blue)',moneyList(orders).filter(o=>inMonth(o,ym)).reduce((s,o)=>s+(+o.price||0),0),+pl.studio,workDaysLeft());
   if(+pl.kaspi>0)add('Kaspi','#f14635',kaspiMonthSum(ym),+pl.kaspi,dLeft);
   hmPlan=P;hmRender();
   const low=fx.stock?skLow():[];
@@ -8282,7 +8632,7 @@ async function printTag(id){
 /* кнопки в окне заказа: «Бирка» и «В примеры для Ани» */
 {const _oe=openEditor;openEditor=function(id){const r=_oe.apply(this,arguments);setTimeout(()=>edExtras(id),0);return r}}
 function edExtras(id){
-  let box=$('ed-x');if(!box){box=document.createElement('div');box.id='ed-x';box.className='ed-x';$('pane-main').appendChild(box)}
+  let box=$('ed-x');if(!box){box=document.createElement('div');box.id='ed-x';box.className='ed-x';($('edc-r')||$('pane-main')).appendChild(box)}
   const real=id&&id!=='new';
   box.innerHTML=real?`<button class="btn soft sm" type="button" data-tag="${esc(id)}">Бирка с QR</button>${canWrite&&assets?`<button class="btn soft sm" type="button" data-topf="${esc(id)}">В примеры для Ани</button>`:''}`:'';
 }
@@ -8306,9 +8656,9 @@ async function toPortfolioSave(){
 function payRows(ym){
   const ppl=(fx.pay||{}).people||{};
   const names=[...new Set([...Object.keys(ppl),...orders.map(o=>o.owner).filter(Boolean)])];
-  return names.map(n=>{const p=ppl[n]||{},done=orders.filter(o=>o.owner===n&&inMonth(o,ym)&&['ready','done'].includes(o.status));
+  return names.map(n=>{const p=ppl[n]||{},done=moneyList(orders).filter(o=>o.owner===n&&inMonth(o,ym)&&['ready','done'].includes(o.status));
     const sum=done.reduce((s,o)=>s+(+o.price||0),0),bonus=Math.round(sum*(+p.pct||0)/100);
-    return {name:n,base:+p.base||0,pct:+p.pct||0,n:done.length,sum,bonus,total:(+p.base||0)+bonus,set:!!ppl[n]}}).sort((a,b)=>b.total-a.total);
+    return {name:n,base:+p.base||0,pct:+p.pct||0,n:done.length,sum,bonus,total:(+p.base||0)+bonus,set:!!ppl[n],n:nOrd(done)}}).sort((a,b)=>b.total-a.total);
 }
 function renderPay(){
   const box=$('pay-box');if(!box)return;if(fx.pay===null){box.innerHTML='';return}
@@ -8316,17 +8666,23 @@ function renderPay(){
   const rows=payRows(ym).filter(r=>boss||r.name===me);
   if(!rows.length){box.innerHTML='';return}
   box.innerHTML=`<div class="w an-wide"><div class="w-h"><h2>Зарплата <span class="c">за ${esc(monthName(ym))}, оклад + процент от готовых и выданных заказов</span></h2></div>
-    <div class="pay-l">${rows.map(r=>`<div class="pay-r"><div class="pay-n"><b>${esc(r.name)}</b><small>${r.set?(r.base?'оклад '+money(r.base):'без оклада')+(r.pct?' + '+fxN(r.pct)+'%':''):'условия не заданы'}</small></div>
+    <div class="pay-l">${rows.map(r=>`<div class="pay-r"><div class="pay-n"><b>${esc(r.name)}</b><small>${r.set?(r.base?'оклад '+money(r.base):'без оклада')+(r.pct?' + '+fxN(r.pct)+'%':''):'условия не заданы'}</small>${payOdd(r)?`<small class="data-warn">Проверьте условия: ${esc(payOdd(r))}</small>`:''}</div>
       <div class="pay-c"><small>Заказов</small><b>${r.n} на ${money(r.sum)}</b></div><div class="pay-c"><small>Процент</small><b>${money(r.bonus)}</b></div><div class="pay-c"><small>Итого</small><b>${money(r.total)}</b></div>
       ${boss&&canWrite?`<button class="btn white sm" type="button" data-payedit="${esc(r.name)}">Условия</button>`:''}</div>`).join('')}</div></div>`;
 }
+/* задача 8: подозрительные условия зарплаты (опечатка в окладе или проценте) */
+const payOdd=r=>[r.base>1e6?'оклад '+money(r.base)+' слишком большой':'',r.pct>50?'процент '+fxN(r.pct)+'% больше половины заказа':''].filter(Boolean).join(', ');
+/* задача 9: «Кто получает за заказ» — переключатель вместо поля «Ответственный»; процент в зарплате считается только с заказов этого человека */
+function ownSeg(){const cur=$('f-owner').value.trim(),names=[...new Set(['Милана','Евгений',...Object.keys((fx.pay||{}).people||{}),...(cur?[cur]:[])])];
+  $('own-seg').innerHTML=names.map(n=>`<button type="button" data-own="${esc(n)}" aria-pressed="${n===cur}">${esc(n)}</button>`).join('')}
 function payEdit(name){
   const p=((fx.pay||{}).people||{})[name]||{};
   sheet('Зарплата: '+name,`<div class="sk-2"><div class="fld"><label for="py-b">Оклад, ₸ в месяц</label><input id="py-b" type="number" min="0" inputmode="numeric" value="${p.base||''}"></div>
     <div class="fld"><label for="py-p">Процент от заказов</label><input id="py-p" type="number" min="0" max="100" step="any" inputmode="decimal" value="${p.pct||''}" placeholder="например 5"></div></div>
-    <div class="sk-f"><span></span><button class="btn primary sm" type="button" data-paysave="${esc(name)}">Сохранить</button></div>`,'Процент считается от суммы заказов этого сотрудника (поле «Ответственный»), которые в этом месяце стали «Готов» или «Выдан». Сотрудник видит только свою строку.');
+    <div class="sk-f"><span></span><button class="btn primary sm" type="button" data-paysave="${esc(name)}">Сохранить</button></div>`,'Процент считается от суммы заказов, где в «Кто получает за заказ» выбран этот сотрудник, которые в этом месяце стали «Готов» или «Выдан». Сотрудник видит только свою строку.');
 }
 async function paySave(name){try{const b=Math.max(0,+$('py-b').value||0),p=Math.min(100,Math.max(0,fxNum($('py-p').value||0)||0));
+  {const odd=payOdd({base:b,pct:p}),btn=document.querySelector('[data-paysave]');if(odd&&btn&&!btn.dataset.sure){btn.dataset.sure=1;btn.textContent='Да, сохранить так';toast('Проверьте: '+odd+'. Если всё верно, нажмите ещё раз');return}}
   await fxSave('pay',cur=>({...cur,people:{...(cur.people||{}),[name]:{base:b,pct:p}},updatedAt:Date.now()}));closeSheet();render();toast('Сохранено')}catch(e){toast(handleWriteError(e))}}
 
 /* ===== загрузка производства (календарь) ===== */
@@ -8344,7 +8700,7 @@ function renderLoad(){
   const box=$('load-box');if(!box)return;if(fx.cap===null||!loaded){box.innerHTML='';return}
   const days=loadDays(),WDs=['вс','пн','вт','ср','чт','пт','сб'];
   box.innerHTML=`<div class="w ld"><div class="w-h"><h2>Загрузка на неделю <span class="c">штук к сдаче по рабочим дням${Object.values(fx.cap||{}).some(v=>+v>0)?', красным перегруз':''}</span></h2>${isBoss()&&canWrite?'<button class="btn white sm" type="button" data-capedit>Сколько успеваем</button>':''}</div>
-    <div class="ld-g">${days.map(x=>`<div class="ld-d${x.over.length?' over':''}"><b>${WDs[x.d.getDay()]}, ${x.d.getDate()} ${MONTHS[x.d.getMonth()]}</b>${Object.keys(x.by).length?Object.entries(x.by).sort((a,b)=>b[1]-a[1]).map(([s,q])=>`<span class="${x.over.includes(s)?'bad':''}">${esc((SV[s]||{}).label||s)}: ${Math.round(q)}${+(fx.cap||{})[s]>0?' / '+fx.cap[s]:''}</span>`).join(''):'<span class="free">свободно</span>'}</div>`).join('')}</div></div>`;
+    <div class="ld-g">${days.map(x=>`<div class="ld-d${x.over.length?' over':''}"><b>${WDs[x.d.getDay()]}, ${x.d.getDate()} ${MONTHS[x.d.getMonth()]}</b>${Object.values(x.by).some(q=>Math.round(q)>0)?Object.entries(x.by).filter(([s,q])=>Math.round(q)>0).sort((a,b)=>b[1]-a[1]).map(([s,q])=>`<span class="${x.over.includes(s)?'bad':''}">${esc((SV[s]||{}).label||s)}: ${Math.round(q)}${+(fx.cap||{})[s]>0?' / '+fx.cap[s]:''}</span>`).join(''):'<span class="free">свободно</span>'}</div>`).join('')}</div></div>`;
 }
 function capEdit(){
   const c=fx.cap||{};
@@ -8414,6 +8770,9 @@ document.addEventListener('click',e=>{
   const tg=t.closest('[data-tag]');if(tg){printTag(tg.dataset.tag);return}
   const tp=t.closest('[data-topf]');if(tp){toPortfolio(tp.dataset.topf);return}
   if(t.closest('[data-tpsave]')){toPortfolioSave();return}
+  if(t.closest('[data-esedit]')){$('ed').classList.remove('ro');$('pane-main').scrollTop=0;return}
+  if(t.closest('[data-esnext]')){const id=editing;closeEditor();stepStatus(id);return}
+  const ow=t.closest('[data-own]');if(ow){$('f-owner').value=ow.dataset.own;ownSeg();return}
   const pe=t.closest('[data-payedit]');if(pe){payEdit(pe.dataset.payedit);return}
   const ps=t.closest('[data-paysave]');if(ps){paySave(ps.dataset.paysave);return}
   if(t.closest('[data-capedit]')){capEdit();return}

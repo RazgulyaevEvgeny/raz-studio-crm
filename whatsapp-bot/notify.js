@@ -2,6 +2,7 @@
 //   - Аня позвала менеджера в WhatsApp;
 //   - пришёл новый заказ Kaspi (бот сам раз в 5 минут спрашивает воркер kaspi-orders, учёт открывать не нужно);
 //   - посылки из Китая (учёт → Kaspi → «Из Китая»): сменился этап, посылка задерживается, лежит в карго 2+ дня (раз в 5 минут, с 8 до 22);
+//   - утром в будни в 10:00 — список застрявших заказов (оплачен, а 2+ дня в «Новый/Согласование»; срок через 0–2 дня, а ещё не в производстве);
 //   - то, о чём попросили Аню: «оповести, когда принтер закончит печать / закроется заказ / выполнят задачу» (раз в минуту).
 // Подписка: открыть своего бота в Telegram и отправить ему /start. Список подписчиков — wa_anna/telegram.
 // Подписчики могут писать или наговаривать Ане вопросы и задачи (ответ готовит tgAssistant в anna.js).
@@ -189,8 +190,49 @@ export function startNotify(fs, env, idToken, log) {
     }
   }
 
+  // Утром в будни (10:00 по Павлодару) — застрявшие заказы. Правило то же, что у оранжевой метки в учёте (stuckWhy в index.html).
+  // Один раз в день: день отправки помним в wa_anna/stuck_tg, чтобы после перезапуска бота не прислать второй раз.
+  const ST_LABEL = { new: 'Новый', agree: 'Согласование', design: 'Разработка' };
+  const isKaspiO = o => o.source === 'kaspi' || o.service === 'kaspi' || (o.kaspi || []).length > 0 || /^kaspi(\s|·|$)/i.test(String(o.client || '').trim());
+  function stuckWhy(o, now, today) {
+    if (!ST_LABEL[o.status] || isKaspiO(o)) return '';
+    if (o.deadline && o.deadline < today) return ''; // просроченные и так красные в учёте
+    const since = +((o.statusAt || {})[o.status]) || +o.createdAt || 0, days = since ? Math.floor((now - since) / 864e5) : 0;
+    const price = +o.price || 0, paidSum = +o.paid || 0, paid = (price > 0 && paidSum >= price) || paidSum > 0;
+    const early = o.status === 'new' || o.status === 'agree';
+    if (early && paid && days >= 2) return `оплачен, ${days} дн в «${ST_LABEL[o.status]}»`;
+    if (o.deadline) {
+      const n = Math.round((Date.parse(o.deadline) - Date.parse(today)) / 864e5);
+      if (n <= 2) return `${n <= 0 ? 'сдать сегодня' : n === 1 ? 'сдать завтра' : 'сдать через 2 дня'}, а ещё «${ST_LABEL[o.status]}»`;
+    }
+    return '';
+  }
+  let stuckDay = null;
+  async function checkStuck() {
+    const k = kzNow(), wd = k.getUTCDay(), today = k.toISOString().slice(0, 10);
+    if (wd === 0 || wd === 6 || k.getUTCHours() < 10 || k.getUTCHours() >= 13) return; // будни, с 10:00 (если ПК включили позже — до 13:00)
+    try {
+      if (stuckDay == null) stuckDay = (await fs.get('wa_anna/stuck_tg'))?.day || '';
+      if (stuckDay === today) return;
+      const list = await fs.query('orders', { where: { fieldFilter: { field: { fieldPath: 'status' }, op: 'IN', value: { arrayValue: { values: Object.keys(ST_LABEL).map(v => ({ stringValue: v })) } } } } });
+      const now = Date.now();
+      const st = list.map(o => ({ o, why: stuckWhy(o, now, today) })).filter(x => x.why)
+        .sort((a, b) => String(a.o.deadline || '9').localeCompare(String(b.o.deadline || '9')));
+      stuckDay = today;
+      await fs.set('wa_anna/stuck_tg', { day: today, n: st.length, at: now });
+      if (!st.length) { log('Застрявших заказов нет'); return; }
+      const num = o => o.num != null ? '№ ' + String(o.num).padStart(3, '0') + ' ' : '';
+      await send(`🟠 Застряли заказы: ${st.length}\n` + st.slice(0, 15).map(x => `• ${num(x.o)}${x.o.client || 'Без имени'}: ${x.why}`).join('\n') + (st.length > 15 ? `\n…и ещё ${st.length - 15}` : '') + '\nВ учёте: Ведомость → «Застряли»');
+      log('Telegram: застрявшие заказы', st.length);
+    } catch (e) {
+      log('ошибка проверки застрявших заказов', e?.message || e);
+    }
+  }
+
   if (on) {
     poll();
+    checkStuck();
+    setInterval(checkStuck, 10 * 60e3);
     testOnce().catch(e => log('Telegram: тест не отправлен', e?.message || e));
     checkKaspi();
     setInterval(watchTick, 60e3);
