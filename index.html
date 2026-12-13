@@ -2428,7 +2428,7 @@ details.dsec[open]>summary::after{transform:rotate(-135deg);margin-top:4px}
       <div class="fld" id="custom-wrap" hidden><label for="f-custom">Название услуги *</label><input id="f-custom" autocomplete="off" placeholder="Например: лазерная гравировка"></div>
       <div class="grid2">
         <div class="fld"><label for="f-status">Статус</label><select id="f-status"></select></div>
-        <div class="fld"><label for="f-owner">Ответственный</label><input id="f-owner" data-sugg="owners-dl" autocomplete="off" placeholder="Кто ведёт заказ"></div>
+        <div class="fld"><span class="lb" id="own-lb">Кто получает</span><div class="seg own-seg" id="own-seg" role="group" aria-labelledby="own-lb"></div><input id="f-owner" type="hidden"></div>
       </div>
       <div class="fld"><label for="f-stnote">Комментарий к статусу для клиента</label><input id="f-stnote" list="stnote-dl" maxlength="120" autocomplete="off" placeholder="Например: на печати">
         <div class="sugg" id="stnote-sugg"><button type="button" data-stnote="На печати">На печати</button><button type="button" data-stnote="На вышивке">На вышивке</button><button type="button" data-stnote="На упаковке">На упаковке</button><button type="button" data-stnote="Ждём материал">Ждём материал</button><button type="button" data-stnote="Согласуем макет">Согласуем макет</button></div>
@@ -4007,7 +4007,7 @@ function openEditor(id,preset={}){
   setDM($('f-received'),id==='new'?(o.receivedAt||todayStr()):receivedOf(o));
   {const pl=(id==='new'?[]:(o.pays||[])).filter(p=>+p.a);const b=$('pay-log');b.hidden=!pl.length;b.innerHTML=pl.length?'Оплаты: '+pl.map(p=>esc(fmtDate(p.d))+' '+(+p.a>0?'+':'')+esc(money(+p.a))).join(', '):''}
   $('f-status').value=o.status||'new';$('f-price').value=o.price??'';$('f-paid').value=o.paid??'';
-  $('f-owner').value=o.owner||(id==='new'&&isMgr()?ROLE().name:'');$('f-notes').value=o.notes||'';$('f-stnote').value=o.stNote||'';
+  $('f-owner').value=o.owner||(id==='new'?(isMgr()?ROLE().name:'Милана'):'');ownSeg();$('f-notes').value=o.notes||'';$('f-stnote').value=o.stNote||'';
   const f=t=>new Date(t).toLocaleString('ru-RU',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'});
   $('f-meta').textContent=o.createdAt?'Создан '+f(o.createdAt)+(o.createdBy?' ('+o.createdBy+')':'')+(o.updatedAt&&o.updatedAt!==o.createdAt?', изменён '+f(o.updatedAt):''):'';
   renderHist(id==='new'?null:o);
@@ -7673,6 +7673,10 @@ setInterval(()=>{const a=document.activeElement;if(loaded&&!(a&&(a.matches('inpu
   /* кольцо плана: подпись */
   .hm-plan .hm-pl::before{content:'План месяца';color:var(--muted);font:600 11px var(--f);margin-bottom:2px}
 }
+/* задача 9: переключатель «Кто получает» */
+.own-seg{align-self:flex-start;background:var(--fill,var(--paper))}
+.own-seg button{min-height:34px;padding:0 18px}
+.own-seg button[aria-pressed="true"]{background:var(--blue)!important;color:#fff!important}
 /* задача 8: предупреждения о странных данных */
 .data-warn{display:block;background:color-mix(in srgb,#ff9500 14%,transparent);color:#c66a00;border-radius:12px;padding:9px 12px;font:600 13px/1.4 var(--f)}
 html.dark .data-warn{color:#ffb340}
@@ -8430,11 +8434,14 @@ function renderPay(){
 }
 /* задача 8: подозрительные условия зарплаты (опечатка в окладе или проценте) */
 const payOdd=r=>[r.base>1e6?'оклад '+money(r.base)+' слишком большой':'',r.pct>50?'процент '+fxN(r.pct)+'% больше половины заказа':''].filter(Boolean).join(', ');
+/* задача 9: «Кто получает за заказ» — переключатель вместо поля «Ответственный»; процент в зарплате считается только с заказов этого человека */
+function ownSeg(){const cur=$('f-owner').value.trim(),names=[...new Set(['Милана','Евгений',...Object.keys((fx.pay||{}).people||{}),...(cur?[cur]:[])])];
+  $('own-seg').innerHTML=names.map(n=>`<button type="button" data-own="${esc(n)}" aria-pressed="${n===cur}">${esc(n)}</button>`).join('')}
 function payEdit(name){
   const p=((fx.pay||{}).people||{})[name]||{};
   sheet('Зарплата: '+name,`<div class="sk-2"><div class="fld"><label for="py-b">Оклад, ₸ в месяц</label><input id="py-b" type="number" min="0" inputmode="numeric" value="${p.base||''}"></div>
     <div class="fld"><label for="py-p">Процент от заказов</label><input id="py-p" type="number" min="0" max="100" step="any" inputmode="decimal" value="${p.pct||''}" placeholder="например 5"></div></div>
-    <div class="sk-f"><span></span><button class="btn primary sm" type="button" data-paysave="${esc(name)}">Сохранить</button></div>`,'Процент считается от суммы заказов этого сотрудника (поле «Ответственный»), которые в этом месяце стали «Готов» или «Выдан». Сотрудник видит только свою строку.');
+    <div class="sk-f"><span></span><button class="btn primary sm" type="button" data-paysave="${esc(name)}">Сохранить</button></div>`,'Процент считается от суммы заказов, где в «Кто получает за заказ» выбран этот сотрудник, которые в этом месяце стали «Готов» или «Выдан». Сотрудник видит только свою строку.');
 }
 async function paySave(name){try{const b=Math.max(0,+$('py-b').value||0),p=Math.min(100,Math.max(0,fxNum($('py-p').value||0)||0));
   {const odd=payOdd({base:b,pct:p}),btn=document.querySelector('[data-paysave]');if(odd&&btn&&!btn.dataset.sure){btn.dataset.sure=1;btn.textContent='Да, сохранить так';toast('Проверьте: '+odd+'. Если всё верно, нажмите ещё раз');return}}
@@ -8525,6 +8532,7 @@ document.addEventListener('click',e=>{
   const tg=t.closest('[data-tag]');if(tg){printTag(tg.dataset.tag);return}
   const tp=t.closest('[data-topf]');if(tp){toPortfolio(tp.dataset.topf);return}
   if(t.closest('[data-tpsave]')){toPortfolioSave();return}
+  const ow=t.closest('[data-own]');if(ow){$('f-owner').value=ow.dataset.own;ownSeg();return}
   const pe=t.closest('[data-payedit]');if(pe){payEdit(pe.dataset.payedit);return}
   const ps=t.closest('[data-paysave]');if(ps){paySave(ps.dataset.paysave);return}
   if(t.closest('[data-capedit]')){capEdit();return}
