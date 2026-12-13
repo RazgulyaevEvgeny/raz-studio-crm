@@ -2474,6 +2474,9 @@ details.dsec[open]>summary::after{transform:rotate(-135deg);margin-top:4px}
       <div class="meta" id="f-meta"></div>
       <details class="hist" id="f-hist" hidden><summary>История изменений</summary><div id="f-hist-list"></div></details>
     </div>
+    <script>/* задача 4: окно заказа на компьютере в две колонки (на телефоне колонки «прозрачные») */
+    (function(){const m=document.getElementById('pane-main');const L=document.createElement('div'),R=document.createElement('div');L.className='edc edc-l';R.className='edc edc-r';R.id='edc-r';
+      let right=false;[...m.children].forEach(el=>{if(el.classList.contains('oi-box'))right=true;const back=el.matches('.ofiles,.meta,.hist')||!!el.querySelector('#f-notes');(right&&!back?R:L).appendChild(el)});m.append(L,R)})();</script>
     <div class="ed-body" id="pane-cost" hidden>
       <div class="pnl"><div><small>Сумма заказа</small><b id="c-price">0 ₸</b></div><div><small>Потратили</small><b id="c-cost">0 ₸</b></div><div><small>Прибыль</small><b id="c-profit">0 ₸</b></div></div>
       <div class="meta" id="c-margin"></div>
@@ -7626,17 +7629,32 @@ setInterval(()=>{const a=document.activeElement;if(loaded&&!(a&&(a.matches('inpu
   #chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -8px;padding:0 8px;-webkit-overflow-scrolling:touch}
   #chips::-webkit-scrollbar{display:none}
   /* Kaspi: подписи плиток целиком */
-  #k-kpi .kpi small{white-space:normal;overflow:visible;line-height:1.3}
-  #k-kpi .kpi span{white-space:normal}
+  #k-kpi{grid-template-columns:1fr!important;gap:1px!important;border-radius:14px;overflow:hidden}
+  #k-kpi .kpi{display:grid;grid-template-columns:1fr auto;align-items:baseline;gap:0 10px;border-radius:0;padding:9px 12px}
+  #k-kpi .kpi b{grid-column:2;grid-row:1;font-size:17px}
+  #k-kpi .kpi span{grid-column:1;grid-row:1}
+  #k-kpi .kpi small{grid-column:1/-1;white-space:normal;overflow:visible;line-height:1.3}
   /* загрузка на неделю: заголовок не режется */
   .ld .w-h{flex-direction:column;align-items:flex-start;gap:6px}
   .ld .w-h h2{display:block;white-space:normal;font-size:19px}
   .ld .w-h h2 .c{display:block}
   /* окно заказа: имя клиента во всю ширину, телефон ниже */
-  #pane-main>.grid2:has(#f-client){grid-template-columns:1fr}
+  #pane-main .grid2:has(#f-client){grid-template-columns:1fr}
   /* кольцо плана: подпись */
   .hm-plan .hm-pl::before{content:'План месяца';color:var(--muted);font:600 11px var(--f);margin-bottom:2px}
 }
+/* задача 4: окно заказа на компьютере шире и в две колонки */
+.edc{display:contents}
+/* на телефоне заметки и файлы остаются внизу, как раньше */
+@media(max-width:1199px){#pane-main .edc-l>:is(.ofiles,.meta,.hist,.fld:has(#f-notes)){order:1}#pane-main .ed-x{order:2}}
+@media(min-width:1200px){
+  #ed .ed-panel{width:min(1080px,100%)!important}
+  #pane-main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 28px;align-items:start}
+  #pane-main>.edc{display:flex;flex-direction:column;gap:14px;min-width:0}
+  #pane-main>.edc-r{position:relative}
+}
+/* задача 4: место под кнопкой «+», чтобы она не закрывала суммы внизу списков */
+.page{padding-bottom:96px}
 </style>
 <nav class="bnav" id="bnav" aria-label="Разделы">
   <button type="button" data-bgo="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>Главная</button>
@@ -8336,7 +8354,7 @@ async function printTag(id){
 /* кнопки в окне заказа: «Бирка» и «В примеры для Ани» */
 {const _oe=openEditor;openEditor=function(id){const r=_oe.apply(this,arguments);setTimeout(()=>edExtras(id),0);return r}}
 function edExtras(id){
-  let box=$('ed-x');if(!box){box=document.createElement('div');box.id='ed-x';box.className='ed-x';$('pane-main').appendChild(box)}
+  let box=$('ed-x');if(!box){box=document.createElement('div');box.id='ed-x';box.className='ed-x';($('edc-r')||$('pane-main')).appendChild(box)}
   const real=id&&id!=='new';
   box.innerHTML=real?`<button class="btn soft sm" type="button" data-tag="${esc(id)}">Бирка с QR</button>${canWrite&&assets?`<button class="btn soft sm" type="button" data-topf="${esc(id)}">В примеры для Ани</button>`:''}`:'';
 }
