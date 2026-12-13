@@ -3747,6 +3747,10 @@ function renderPrices(){
   $('pr-kpi').innerHTML=`<div class="kpi"><span>Позиций в прайсе</span><b>${prices.length}</b><small>${hidN?hidN+' скрыто от клиентов':'все видны клиентам'}</small></div>
     <div class="kpi"><span>Услуг с ценами</span><b>${svcN} из ${SERVICES.length}</b><small>${SERVICES.filter(sv=>!prices.some(x=>x.svc===sv.id)).map(sv=>sv.label).slice(0,3).join(', ')||'все услуги заполнены'}${SERVICES.filter(sv=>!prices.some(x=>x.svc===sv.id)).length?' ещё без цен':''}</small></div>
     <div class="kpi"><span>Прайс обновлён</span><b>${last?new Date(last).toLocaleDateString('ru-RU',{day:'numeric',month:'short'}):'—'}</b><small>последнее изменение цены</small></div>`;
+  /* задача 8: напоминание — услуги без цен и давно не обновлявшийся прайс */
+  {const miss=SERVICES.filter(sv=>sv.id!=='other'&&!prices.some(x=>x.svc===sv.id)).map(sv=>sv.label),old=last?Math.floor((Date.now()-last)/864e5):0;
+   const w=[miss.length?'Нет цен: '+miss.join(', ')+'. Аня не сможет назвать клиенту цену, а КП соберётся без них.':'',old>=30?'Прайс не обновлялся '+old+' '+plural(old,'день','дня','дней')+': проверьте, не подорожали ли материалы.':''].filter(Boolean);
+   if(w.length&&pricesLoaded)$('pr-kpi').insertAdjacentHTML('beforeend',`<div class="data-warn" style="grid-column:1/-1">${w.map(esc).join('<br>')}</div>`)}
   $('pr-kpi').hidden=client;
   $('pr-chips').innerHTML=[['all','Все услуги',vis.length],...SERVICES.map(s=>[s.id,s.label,vis.filter(x=>x.svc===s.id).length])].map(([id,l,n])=>`<button type="button" class="chip${prSvc===id?' on':''}${!n&&prSvc!==id?' zero':''}" data-prsvc="${id}">${esc(l)} <em>${n}</em></button>`).join('');
   const rows=vis.filter(x=>(prSvc==='all'||x.svc===prSvc)&&(!q||[x.name,x.desc,svcLabel(x.svc),x.notes].join(' ').toLowerCase().includes(q)));
@@ -7357,8 +7361,8 @@ function annaListen(){
      списки в Realtime Database — sig/anna/waiting и sig/anna/leads, а «Снять»/«Убрать» передаются ему через sig/anna/chatDone.
      До переезда читаем чаты по-старому из Firestore. */
   let unW=null,unL=null,mvW=null,rtW={},rtL={},rtDone={};
-  /* задача 7: в «Ждут менеджера» не показываем сотрудников (Евгений Кириллович, Милана) и тех, кто молчит 3 дня — их уборка автоматическая */
-  const annaKeep=c=>{if(!c)return false;const nm=String(c.clientName||c.name||'').trim(),last=Math.max(+c.lastAt||0,+c.updatedAt||0,+c.managerCalledAt||0);
+  /* задача 7: в «Ждут менеджера» не показываем сотрудников (Евгений Кириллович, Милана) и тех, кого Аня передала больше 3 дней назад: список сам обнуляется (Евгений, 13.12) */
+  const annaKeep=c=>{if(!c)return false;const nm=String(c.clientName||c.name||'').trim(),last=+c.managerCalledAt||+c.updatedAt||0;
     if(/^(евгений\s+кириллович|милана|милаша)\b/i.test(nm)||ANNA_STAFF.has(nm.toLowerCase()))return false;
     return !last||Date.now()-last<3*864e5};
   const rtApply=()=>{const pend=new Set(Object.values(rtDone).map(d=>d&&d.kind+':'+d.id));
@@ -7669,6 +7673,10 @@ setInterval(()=>{const a=document.activeElement;if(loaded&&!(a&&(a.matches('inpu
   /* кольцо плана: подпись */
   .hm-plan .hm-pl::before{content:'План месяца';color:var(--muted);font:600 11px var(--f);margin-bottom:2px}
 }
+/* задача 8: предупреждения о странных данных */
+.data-warn{display:block;background:color-mix(in srgb,#ff9500 14%,transparent);color:#c66a00;border-radius:12px;padding:9px 12px;font:600 13px/1.4 var(--f)}
+html.dark .data-warn{color:#ffb340}
+.pay-n .data-warn{padding:4px 8px;margin-top:4px;font-size:12px}
 /* задача 6: журнал оплат в окне заказа */
 .pay-log{font-size:12.5px;color:var(--muted);margin-top:-6px;padding:0 4px}
 /* задача 4: окно заказа на компьютере шире и в две колонки */
@@ -8416,10 +8424,12 @@ function renderPay(){
   const rows=payRows(ym).filter(r=>boss||r.name===me);
   if(!rows.length){box.innerHTML='';return}
   box.innerHTML=`<div class="w an-wide"><div class="w-h"><h2>Зарплата <span class="c">за ${esc(monthName(ym))}, оклад + процент от готовых и выданных заказов</span></h2></div>
-    <div class="pay-l">${rows.map(r=>`<div class="pay-r"><div class="pay-n"><b>${esc(r.name)}</b><small>${r.set?(r.base?'оклад '+money(r.base):'без оклада')+(r.pct?' + '+fxN(r.pct)+'%':''):'условия не заданы'}</small></div>
+    <div class="pay-l">${rows.map(r=>`<div class="pay-r"><div class="pay-n"><b>${esc(r.name)}</b><small>${r.set?(r.base?'оклад '+money(r.base):'без оклада')+(r.pct?' + '+fxN(r.pct)+'%':''):'условия не заданы'}</small>${payOdd(r)?`<small class="data-warn">Проверьте условия: ${esc(payOdd(r))}</small>`:''}</div>
       <div class="pay-c"><small>Заказов</small><b>${r.n} на ${money(r.sum)}</b></div><div class="pay-c"><small>Процент</small><b>${money(r.bonus)}</b></div><div class="pay-c"><small>Итого</small><b>${money(r.total)}</b></div>
       ${boss&&canWrite?`<button class="btn white sm" type="button" data-payedit="${esc(r.name)}">Условия</button>`:''}</div>`).join('')}</div></div>`;
 }
+/* задача 8: подозрительные условия зарплаты (опечатка в окладе или проценте) */
+const payOdd=r=>[r.base>1e6?'оклад '+money(r.base)+' слишком большой':'',r.pct>50?'процент '+fxN(r.pct)+'% больше половины заказа':''].filter(Boolean).join(', ');
 function payEdit(name){
   const p=((fx.pay||{}).people||{})[name]||{};
   sheet('Зарплата: '+name,`<div class="sk-2"><div class="fld"><label for="py-b">Оклад, ₸ в месяц</label><input id="py-b" type="number" min="0" inputmode="numeric" value="${p.base||''}"></div>
@@ -8427,6 +8437,7 @@ function payEdit(name){
     <div class="sk-f"><span></span><button class="btn primary sm" type="button" data-paysave="${esc(name)}">Сохранить</button></div>`,'Процент считается от суммы заказов этого сотрудника (поле «Ответственный»), которые в этом месяце стали «Готов» или «Выдан». Сотрудник видит только свою строку.');
 }
 async function paySave(name){try{const b=Math.max(0,+$('py-b').value||0),p=Math.min(100,Math.max(0,fxNum($('py-p').value||0)||0));
+  {const odd=payOdd({base:b,pct:p}),btn=document.querySelector('[data-paysave]');if(odd&&btn&&!btn.dataset.sure){btn.dataset.sure=1;btn.textContent='Да, сохранить так';toast('Проверьте: '+odd+'. Если всё верно, нажмите ещё раз');return}}
   await fxSave('pay',cur=>({...cur,people:{...(cur.people||{}),[name]:{base:b,pct:p}},updatedAt:Date.now()}));closeSheet();render();toast('Сохранено')}catch(e){toast(handleWriteError(e))}}
 
 /* ===== загрузка производства (календарь) ===== */
