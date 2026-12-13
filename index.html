@@ -7619,6 +7619,25 @@ setInterval(()=>{const a=document.activeElement;if(loaded&&!(a&&(a.matches('inpu
 }
 </style>
 <link rel="stylesheet" href="glass.css?v=20261111190000">
+<style id="aud-12">
+/* аудит 12.2026, задача 3: телефон без обрезанных текстов */
+@media(max-width:640px){
+  /* фильтры ведомости: одна строка с прокруткой вбок вместо полэкрана */
+  #chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -8px;padding:0 8px;-webkit-overflow-scrolling:touch}
+  #chips::-webkit-scrollbar{display:none}
+  /* Kaspi: подписи плиток целиком */
+  #k-kpi .kpi small{white-space:normal;overflow:visible;line-height:1.3}
+  #k-kpi .kpi span{white-space:normal}
+  /* загрузка на неделю: заголовок не режется */
+  .ld .w-h{flex-direction:column;align-items:flex-start;gap:6px}
+  .ld .w-h h2{display:block;white-space:normal;font-size:19px}
+  .ld .w-h h2 .c{display:block}
+  /* окно заказа: имя клиента во всю ширину, телефон ниже */
+  #pane-main>.grid2:has(#f-client){grid-template-columns:1fr}
+  /* кольцо плана: подпись */
+  .hm-plan .hm-pl::before{content:'План месяца';color:var(--muted);font:600 11px var(--f);margin-bottom:2px}
+}
+</style>
 <nav class="bnav" id="bnav" aria-label="Разделы">
   <button type="button" data-bgo="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>Главная</button>
   <button type="button" data-bgo="orders"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg>Ведомость<span class="n" data-src="n-req|n-all" hidden></span></button>
@@ -8379,7 +8398,7 @@ function renderLoad(){
   const box=$('load-box');if(!box)return;if(fx.cap===null||!loaded){box.innerHTML='';return}
   const days=loadDays(),WDs=['вс','пн','вт','ср','чт','пт','сб'];
   box.innerHTML=`<div class="w ld"><div class="w-h"><h2>Загрузка на неделю <span class="c">штук к сдаче по рабочим дням${Object.values(fx.cap||{}).some(v=>+v>0)?', красным перегруз':''}</span></h2>${isBoss()&&canWrite?'<button class="btn white sm" type="button" data-capedit>Сколько успеваем</button>':''}</div>
-    <div class="ld-g">${days.map(x=>`<div class="ld-d${x.over.length?' over':''}"><b>${WDs[x.d.getDay()]}, ${x.d.getDate()} ${MONTHS[x.d.getMonth()]}</b>${Object.keys(x.by).length?Object.entries(x.by).sort((a,b)=>b[1]-a[1]).map(([s,q])=>`<span class="${x.over.includes(s)?'bad':''}">${esc((SV[s]||{}).label||s)}: ${Math.round(q)}${+(fx.cap||{})[s]>0?' / '+fx.cap[s]:''}</span>`).join(''):'<span class="free">свободно</span>'}</div>`).join('')}</div></div>`;
+    <div class="ld-g">${days.map(x=>`<div class="ld-d${x.over.length?' over':''}"><b>${WDs[x.d.getDay()]}, ${x.d.getDate()} ${MONTHS[x.d.getMonth()]}</b>${Object.values(x.by).some(q=>Math.round(q)>0)?Object.entries(x.by).filter(([s,q])=>Math.round(q)>0).sort((a,b)=>b[1]-a[1]).map(([s,q])=>`<span class="${x.over.includes(s)?'bad':''}">${esc((SV[s]||{}).label||s)}: ${Math.round(q)}${+(fx.cap||{})[s]>0?' / '+fx.cap[s]:''}</span>`).join(''):'<span class="free">свободно</span>'}</div>`).join('')}</div></div>`;
 }
 function capEdit(){
   const c=fx.cap||{};
