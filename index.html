@@ -3186,10 +3186,16 @@ function matches(o){
   }
   return true;
 }
+/* задача 11: срочность заказа — r: просрочен или сдать сегодня (красная полоска), o: завтра или застрял (оранжевая) */
+function urgOf(o){if(!o||!isOpen(o)||o.status==='ready'||isKaspiLedger(o))return '';if(o.deadline){const n=dayDiff(o.deadline);if(n<=0)return 'r';if(n===1)return 'o'}return isStuck(o)?'o':''}
+/* следующий статус для свайпа и кнопки «Дальше» */
+const STATUS_FLOW=['new','agree','design','prod','ready','done'];
+const nextStatus=s=>{const i=STATUS_FLOW.indexOf(s);return i>=0&&i<STATUS_FLOW.length-1?STATUS_FLOW[i+1]:''};
 function sortOrders(a,b){
   const ca=CLOSED.has(a.status),cb=CLOSED.has(b.status);
   if(ca!==cb)return ca?1:-1;
   if(ca)return (b.updatedAt||0)-(a.updatedAt||0);
+  {const R={r:0,o:1,'':2},ua=R[urgOf(a)],ub=R[urgOf(b)];if(ua!==ub)return ua-ub}
   if(a.deadline&&b.deadline&&a.deadline!==b.deadline)return a.deadline<b.deadline?-1:1;
   if(!!a.deadline!==!!b.deadline)return a.deadline?-1:1;
   return (b.num||0)-(a.num||0);
@@ -3409,8 +3415,9 @@ function renderOrders(){
     const sv=SV[o.service]||SV.other;const due=relDue(o);const debt=debtOf(o);const s=ST[o.status]||ST.new;
     const qty=(o.items||[]).length?` · ${o.items.length} ${plural(o.items.length,'позиция','позиции','позиций')}`:o.qty?` · ${String(o.qty).replace('.',',')} ${o.unit||sv.unit}`:'';
     const pay=!o.price?'<small>сумма не указана</small>':debt?`<small class="debt">долг ${money(debt)}</small>`:`<small class="paid">оплачен</small>`;
-    const sub=[o.phone,o.owner?'ведёт '+o.owner:''].filter(Boolean).join(', ')||'—';
-    return `<div class="row item${CLOSED.has(o.status)?' closed':''}" data-id="${esc(o.id)}" tabindex="0">
+    const sub=[o.phone,o.owner?'получает '+o.owner:''].filter(Boolean).join(', ')||'—';
+    const urg=urgOf(o);
+    return `<div class="row item${CLOSED.has(o.status)?' closed':''}${urg?' urg-'+urg:''}" data-id="${esc(o.id)}" tabindex="0">
       <div class="cell num">${numTxt(o)}${receivedOf(o)?`<small>получен ${fmtDate(receivedOf(o))}</small>`:''}</div>
       <div class="cell c-client"><span class="cc-h"><b>${esc(o.client)}</b>${canWrite&&waLink(o.phone)&&!isKaspiLedger(o)?sendLinkBtn(o.id):''}</span><small>${esc(sub)}</small></div>
       <div class="cell c-svc"><b>${esc(svcLabel(o.service,o))}${esc(qty)}</b><small>${esc(itemsText(o)||o.desc||'')}</small></div>
@@ -5505,9 +5512,17 @@ async function saveStNote(id,v){
   try{await db.doc('orders/'+id).update({stNote:v,...(prev?histPatch(prev,{...prev,stNote:v},now):{}),updatedAt:now});toast(v?'Клиент увидит: «'+v+'»':'Комментарий убран')}
   catch(e){toast(handleWriteError(e));render()}
 }
-async function quickStatus(id,status){
+/* задача 11: смена статуса с кнопкой «Отменить» (5 секунд) — для свайпа и кнопки «Дальше» */
+async function stepStatus(id){
+  const o=orders.find(x=>x.id===id);if(!o||!canWrite)return;const nx=nextStatus(o.status);if(!nx)return;const was=o.status;
+  await quickStatus(id,nx,true);
+  const t=$('toast');t.innerHTML=`${esc(numTxt(o))}: ${esc(ST[nx].label)} <button type="button" class="undo-b">Отменить</button>`;t.hidden=false;t.style.pointerEvents='auto';
+  t.querySelector('.undo-b').onclick=()=>{t.hidden=true;quickStatus(id,was)};
+  clearTimeout(toast._t);toast._t=setTimeout(()=>{t.hidden=true;t.style.pointerEvents=''},5000);
+}
+async function quickStatus(id,status,quiet){
   const now=Date.now(),prev=orders.find(o=>o.id===id);
-  try{await db.doc('orders/'+id).update({status,stNote:'',...(prev?histPatch(prev,{...prev,status,stNote:''},now):{}),updatedAt:now});toast('Статус: '+ST[status].label);waNotify(id)}
+  try{await db.doc('orders/'+id).update({status,stNote:'',statusAt:{...((prev&&prev.statusAt)||{}),[status]:now},...(prev?histPatch(prev,{...prev,status,stNote:''},now):{}),updatedAt:now});if(!quiet)toast('Статус: '+ST[status].label);waNotify(id)}
   catch(e){toast(handleWriteError(e));render()}
 }
 /* уведомление клиенту в WhatsApp: учёт кладёт задание в wa_outbox, бот на рабочем компьютере (папка whatsapp-bot)
@@ -5926,6 +5941,15 @@ $('del-box').addEventListener('click',e=>{const b=e.target.closest('[data-del]')
 document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(csSel){csClose(true);return}if(dpEl){dpClose();return}if(!$('xed').hidden){closeX();return}if(!$('ped').hidden){closeP();return}if(!$('qed').hidden){closeQ();return}if(!$('copy-lb').hidden){$('copy-lb').hidden=true;return}if(!$('lb').hidden){closeViewer();return}if(!$('ed').hidden)closeEditor()});
 let qt;$('q').addEventListener('input',e=>{clearTimeout(qt);qt=setTimeout(()=>{view.q=e.target.value.trim();render()},120)});
 $('list').addEventListener('change',e=>{const s=e.target.closest('select.st');if(s)quickStatus(s.dataset.id,s.value)});
+/* задача 11: свайп строки вправо на телефоне — следующий статус */
+{let sw=null;const L=$('list');
+ L.addEventListener('touchstart',e=>{const r=e.target.closest('.row.item');if(!r||!canWrite||e.target.closest('select,button,a'))return;const o=orders.find(x=>x.id===r.dataset.id);const nx=o&&nextStatus(o.status);if(!nx)return;
+   const t=e.touches[0];sw={r,x:t.clientX,y:t.clientY,dx:0,on:false,nx}},{passive:true});
+ L.addEventListener('touchmove',e=>{if(!sw)return;const t=e.touches[0],dx=t.clientX-sw.x,dy=t.clientY-sw.y;
+   if(!sw.on){if(Math.abs(dy)>10&&Math.abs(dy)>Math.abs(dx)){sw=null;return}if(dx>12&&dx>Math.abs(dy)){sw.on=true;sw.r.classList.add('swiping');sw.r.dataset.next='→ '+ST[sw.nx].label}else return}
+   sw.dx=Math.max(0,dx);sw.r.style.transform='translateX('+Math.min(sw.dx,160)+'px)';sw.r.classList.toggle('sw-ok',sw.dx>90)},{passive:true});
+ L.addEventListener('touchend',()=>{if(!sw)return;const {r,dx,on}=sw;sw=null;r.style.transform='';r.classList.remove('swiping','sw-ok');if(on&&dx>90)stepStatus(r.dataset.id)});
+ L.addEventListener('click',e=>{const r=e.target.closest('.row.item');if(r&&r.dataset.swiped){delete r.dataset.swiped;e.stopPropagation()}},true)}
 $('list').addEventListener('click',e=>{const sl=e.target.closest('[data-sendlink]');if(sl){sendLink(sl);return}const cm=e.target.closest('[data-stcm]');if(cm){if(!cm.disabled)editStNote(cm);return}if(e.target.closest('select,.cs-btn,.st-cm-in'))return;const r=e.target.closest('.row.item');if(r)openEditor(r.dataset.id)});
 $('list').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.classList.contains('item'))openEditor(e.target.dataset.id)});
 $('svc-sel').addEventListener('change',e=>{view.svc=e.target.value;render()});
@@ -7689,6 +7713,34 @@ body>.shell{transition-duration:.25s!important}
 /* задача 10: плашка «Нет связи» жёлтая, а не красная (это не ошибка) */
 .net-bar{background:#ffcc00!important;color:#1c1c1e!important}
 @media(max-width:640px){.net-bar{left:12px;right:12px;transform:none;text-align:center;border-radius:14px;font-size:13px;padding:9px 12px}}
+/* задача 11: полоска срочности слева у строки ведомости */
+#list .row.item{position:relative}
+#list .row.item.urg-r::before,#list .row.item.urg-o::before{content:"";position:absolute;left:0;top:8px;bottom:8px;width:4px;border-radius:0 4px 4px 0;background:var(--danger)}
+#list .row.item.urg-o::before{background:#ff9500}
+#list .row.item{transition:transform .18s}
+#list .row.item.swiping{transition:none;box-shadow:-200px 0 0 0 color-mix(in srgb,#34c759 18%,transparent)}
+#list .row.item.swiping::after{content:attr(data-next);position:absolute;right:calc(100% + 12px);top:50%;transform:translateY(-50%);white-space:nowrap;font:700 13px var(--f);color:#1f9d45}
+#list .row.item.sw-ok{box-shadow:-200px 0 0 0 #34c759}#list .row.item.sw-ok::after{color:#fff}
+.toast .undo-b{margin-left:10px;color:#64d2ff;font:700 15px var(--f);background:none;border:0;padding:0;cursor:pointer}
+/* задача 11: ведомость на телефоне — строка в 2 линии */
+@media(max-width:600px){
+  #list{overflow-x:hidden}
+  #list .row.item{grid-template-columns:auto minmax(0,1fr) auto auto!important;grid-template-areas:"client client client money" "num svc due status"!important;gap:1px 8px!important;padding:8px 12px 8px 14px!important;align-items:center!important}
+  #list .row.item>.c-client{grid-area:client;align-self:center}
+  #list .row.item>.c-client .cc-h{gap:6px}
+  #list .row.item>.c-client .cc-h button{transform:scale(.8);margin:-6px 0}
+  #list .row.item>.c-svc{grid-area:svc;min-width:0}
+  #list .row.item>.c-svc b{max-width:100%}
+  #list .row.item>.c-svc small,#list .row.item>.due small,#list .row.item>.num small{display:none!important}
+  #list .row.item>.due{grid-area:due}
+  #list .row.item>.num{grid-area:num;font-size:12px}
+  #list .row.item>.money{grid-area:money;flex-direction:row;gap:6px;align-items:baseline;align-self:center;justify-self:end}
+  #list .row.item>.money small.paid{display:none}
+  #list .row.item>.c-status{grid-area:status;display:flex;flex-direction:row;align-items:center;justify-content:flex-end}
+  #list .row.item>.c-status .stuck,#list .row.item>.c-status .st-cm:not(.on){display:none}
+  #list .row.item>.c-status .st-cm.on{display:none}
+  #list .row.item .st{min-height:26px;font-size:11.5px}
+}
 /* задача 9: переключатель «Кто получает» */
 .own-seg{align-self:flex-start;background:var(--fill,var(--paper))}
 .own-seg button{min-height:34px;padding:0 18px}
