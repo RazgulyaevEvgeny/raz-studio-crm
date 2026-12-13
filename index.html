@@ -7807,6 +7807,10 @@ body>.shell{transition-duration:.25s!important}
 .es-r b.late{color:var(--danger)}.es-r b.ok{color:#1f9d45}.es-r b.soon{color:#ff9500}
 .es-a{display:flex;flex-direction:column;gap:8px}.es-a .btn{width:100%;justify-content:center;min-height:46px;text-decoration:none;display:inline-flex;align-items:center}
 .es-a2{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:8px}
+/* задача 14: настройка нижнего меню */
+.bn-ed{display:flex;flex-direction:column;gap:4px;margin-top:12px;padding-top:12px;border-top:.5px solid var(--sep,rgba(0,0,0,.1))}
+.bn-ed small{color:var(--muted);font-size:12.5px}
+.bn-sl{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px}.bn-sl .selwrap{min-width:0;flex:auto}
 /* задача 13: быстрый заказ и меню «+» */
 .qo-f{display:flex;justify-content:space-between;gap:8px}
 .qo-rep{width:100%;justify-content:flex-start;text-align:left;white-space:normal;min-height:42px}
@@ -7844,6 +7848,7 @@ html.dark .data-warn{color:#ffb340}
   <button type="button" data-bgo="more"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg>Ещё</button>
 </nav>
 <div class="net-bar" id="net-bar" hidden></div>
+<script>addEventListener('DOMContentLoaded',()=>{try{renderBnav()}catch(_){}})</script>
 <script>
 /* ---------- общий счётчик номеров заказов (учёт и бот берут номер по очереди, без повторов) ---------- */
 async function nextOrderNum(){
@@ -8320,9 +8325,23 @@ async function kArchiveOld(){
 
 function extRender(){if(page==='clients')renderClients();if(page==='prices')renderPortfolio();renderTrashBtn();syncBottomNav()}
 /* ---------- нижнее меню на телефоне ---------- */
+/* задача 14: свои 4 раздела в нижнем меню (на каждом устройстве свои, raz.bnav в localStorage) */
+const BN_DEF=['home','orders','kaspi','calendar'];let bnOrig=null;
+function bnPills(){return [...document.querySelectorAll('.pills [data-go]:not([data-nomenu])')]}
+function bnGet(){let a=null;try{a=JSON.parse(localStorage.getItem('raz.bnav')||'null')}catch(_){}const ok=new Set(bnPills().map(p=>p.dataset.go));
+  return Array.isArray(a)&&a.length===4&&a.every(x=>ok.has(x))&&new Set(a).size===4?a:BN_DEF}
+function renderBnav(){const nav=$('bnav');if(!nav)return;const slots=[...nav.querySelectorAll('[data-bgo]')].filter(b=>b.dataset.bgo!=='more'||b.dataset.slot);
+  if(!bnOrig){bnOrig={};slots.forEach((b,i)=>{b.dataset.slot=i;bnOrig[b.dataset.bgo]=b.innerHTML})}
+  const mine=bnGet();slots.forEach((b,i)=>{const k=mine[i];b.dataset.bgo=k;if(bnOrig[k]){b.innerHTML=bnOrig[k];return}
+    const p=bnPills().find(x=>x.dataset.go===k);if(!p)return;const ic=p.querySelector('svg');const lb=(p.querySelector('.ls')||p.querySelector('.lf')||p).textContent.replace(/\d+/g,'').trim();const n=p.querySelector('.n[id]');
+    b.innerHTML=(ic?ic.outerHTML.replace('class="pi"','').replace('stroke-width="2"','stroke-width="2.2"'):'')+esc(lb)+(n?`<span class="n" data-src="${n.id}" hidden></span>`:'')});syncBottomNav()}
+function bnEditHtml(){const ps=bnPills(),mine=bnGet(),lab=p=>(p.querySelector('.ls')||p.querySelector('.lf')||p).textContent.replace(/\d+/g,'').trim();
+  return `<div class="bn-ed"><b>Нижнее меню</b><small>Выберите 4 раздела, которые всегда под рукой на этом телефоне</small><div class="bn-sl">${mine.map((k,i)=>`<label class="selwrap"><select data-bnslot="${i}" aria-label="Место ${i+1}">${ps.map(p=>`<option value="${p.dataset.go}"${p.dataset.go===k?' selected':''}>${esc(lab(p))}</option>`).join('')}</select></label>`).join('')}</div></div>`}
+document.addEventListener('change',e=>{const s=e.target.closest('[data-bnslot]');if(!s)return;const a=bnGet().slice(),i=+s.dataset.bnslot,v=s.value,j=a.indexOf(v);if(j>=0&&j!==i)a[j]=a[i];a[i]=v;
+  try{localStorage.setItem('raz.bnav',JSON.stringify(a))}catch(_){}renderBnav();document.querySelectorAll('[data-bnslot]').forEach((x,k)=>x.value=a[k]);toast('Нижнее меню сохранено')});
 function syncBottomNav(){
   const nav=$('bnav');if(!nav)return;
-  nav.querySelectorAll('[data-bgo]').forEach(b=>b.classList.toggle('on',b.dataset.bgo===page||(b.dataset.bgo==='more'&&!['home','orders','kaspi','calendar'].includes(page))));
+  const mine=bnGet();nav.querySelectorAll('[data-bgo]').forEach(b=>b.classList.toggle('on',b.dataset.bgo===page||(b.dataset.bgo==='more'&&!mine.includes(page))));
   /* «n-req|n-all»: есть новые заявки с сайта — красная цифра заявок, иначе обычная */
   nav.querySelectorAll('[data-src]').forEach(s=>{const ids=s.dataset.src.split('|');let v='',id='';for(const k of ids){const src=$(k);const t=src&&!src.hidden?src.textContent.trim():'';if(t&&t!=='0'){v=t;id=k;break}}s.hidden=!v;s.textContent=v;if(ids.length>1)s.classList.toggle('req',id==='n-req')});
 }
@@ -8331,7 +8350,7 @@ function openMore(){
   const who=document.querySelector('.who-pill');
   sheet('Разделы',`<p class="nv-hint">Зажмите раздел и перетащите, чтобы поменять порядок</p><div class="more-g">${pills.map(p=>`<button type="button" class="${p.dataset.go===page?'on':''}" data-mgo="${p.dataset.go}">${(p.querySelector('.pi')||{outerHTML:''}).outerHTML}${esc((p.querySelector('.ls')||p.querySelector('.lf')||p).textContent.replace(/\d+$/,'').trim())}</button>`).join('')}</div>
     <div class="sh-row" style="margin-top:6px"><div class="t"><b>${esc(who?who.textContent:'')}</b><small>${esc((firebase.auth().currentUser||{}).email||'')}</small></div><div class="a">${isBoss()?'<button class="btn white" type="button" data-mstaff>Сотрудники</button>':''}<button class="btn danger" type="button" data-mout>Выйти</button></div></div>
-    ${isBoss()?'<button class="btn soft" type="button" data-wgt style="margin-top:6px">📱 Виджеты на iPhone</button>':''}<button class="btn soft" type="button" data-ceh style="margin-top:6px">📺 Экран для цеха</button>`);
+    ${isBoss()?'<button class="btn soft" type="button" data-wgt style="margin-top:6px">📱 Виджеты на iPhone</button>':''}<button class="btn soft" type="button" data-ceh style="margin-top:6px">📺 Экран для цеха</button>${isPhone()?bnEditHtml():''}`);
 }
 
 /* ---------- нет интернета или запись не прошла — говорим об этом прямо ---------- */
