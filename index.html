@@ -2462,6 +2462,7 @@ details.dsec[open]>summary::after{transform:rotate(-135deg);margin-top:4px}
         <div class="fld"><label for="f-paid">Оплачено</label><div class="suffix"><input id="f-paid" type="number" min="0" step="1" inputmode="numeric"><span>₸</span></div></div>
       </div>
       <div class="sum"><span>Остаток к оплате <button class="linkbtn" type="button" id="pay-full">· оплачено полностью</button></span><b id="f-rest">0 ₸</b></div>
+      <div class="pay-log" id="pay-log" hidden></div>
       <div class="pub-row" id="pub-row" hidden><span>Страница заказа для клиента: состав, сроки, оплата и статус</span><span class="pub-a"><a class="wa" id="pub-open" target="_blank" rel="noopener">Открыть ↗</a><button class="linkbtn" type="button" id="pub-copy">Скопировать ссылку</button></span></div>
       <div class="pub-row" id="lb-row" hidden><span>Этикетка на упаковку, 54×40 мм</span><span class="pub-a"><button class="linkbtn" type="button" id="lb-open">Сделать этикетку</button></span></div>
       <div class="fld"><label for="f-notes">Заметки</label><textarea id="f-notes" placeholder="Макет согласован в WhatsApp, клиент заберёт сам и т.п."></textarea></div>
@@ -2965,6 +2966,20 @@ function fmtRange(from,to){
   return m1===m2?d1+'–'+d2+' '+MONTHS[m2-1]:fmtDate(from)+' – '+fmtDate(to);
 }
 const receivedOf=o=>o.receivedAt||(o.createdAt?ds(new Date(o.createdAt)):'');
+/* выручка по дате оплаты (задача 6): каждое изменение «Оплачено» пишется в o.pays [{d,a}].
+   Заказ превращается в «кусочки денег» с датой оплаты. Старые заказы (заведены до журнала, без o.payLog): то, что не попало в журнал, считается по дате получения.
+   Новые заказы (o.payLog) попадают в выручку только когда за них заплатили. Kaspi: по дате заказа, как раньше. */
+function paySlices(o){
+  if(!o||o.virtual||isKaspiLedger(o))return [o];
+  const price=+o.price||0,rec=receivedOf(o),pays=(o.pays||[]).filter(p=>p&&p.d&&+p.a),old=!o.payLog;
+  if(!pays.length)return old?[o]:[];
+  const logged=pays.reduce((s,p)=>s+(+p.a||0),0),parts=[];
+  if(old&&price-logged>0)parts.push({d:rec,a:price-logged});
+  pays.forEach(p=>parts.push({d:p.d,a:+p.a}));
+  return parts.map((p,i)=>({...o,receivedAt:p.d,price:p.a,__o:o,__share:price?p.a/price:0,__n:i?0:1}));
+}
+const moneyList=L=>L.flatMap(paySlices);
+const nOrd=L=>new Set(L.map(o=>(o.__o||o).id)).size;
 const isoToDM=iso=>{if(!iso)return '';const [,m,d]=iso.split('-');return d+'.'+m};
 function setDM(el,iso){el.value=isoToDM(iso||'');el.dataset.iso=iso||''}
 function valIso(el,min){const v=el.value.trim();if(!v)return '';if(el.dataset.iso&&isoToDM(el.dataset.iso)===v)return el.dataset.iso;return parseDM(v,min)}
@@ -3043,7 +3058,7 @@ const curMonth=()=>todayStr().slice(0,7);
 const monthName=ym=>{const [y,m]=ym.split('-').map(Number);return MONTHS_FULL[m-1].toLowerCase()+(y!==new Date().getFullYear()?' '+y:'')};
 const monthNameIn=ym=>{const n=['январе','феврале','марте','апреле','мае','июне','июле','августе','сентябре','октябре','ноябре','декабре'];const [y,m]=ym.split('-').map(Number);return n[m-1]+(y!==new Date().getFullYear()?' '+y:'')};
 const inMonth=(o,ym)=>receivedOf(o).slice(0,7)===ym&&o.status!=='cancel';
-const profitOf=o=>(+o.price||0)-costOf(o);
+const profitOf=o=>o.__o?Math.round(((+o.__o.price||0)-costOf(o.__o))*o.__share):(+o.price||0)-costOf(o);
 /* закупки товаров для Kaspi уже сидят в себестоимости проданных товаров, поэтому в расходы и прибыль их не считаем, показываем отдельно */
 const isKBuy=(k,x)=>k==='supplies'&&x.cat==='kaspi';
 const lsum=(k,ym)=>ledger[k].filter(x=>!isKBuy(k,x)&&(x.date||'').slice(0,7)===ym).reduce((s,x)=>s+(+x.amount||0),0);
@@ -3075,7 +3090,7 @@ function kbuyForecast(ym){
 function salesGrowth(){
   const now=new Date(),day=now.getDate(),ym=curMonth(),pd=new Date(now.getFullYear(),now.getMonth()-1,1),pym=pd.getFullYear()+'-'+String(pd.getMonth()+1).padStart(2,'0');
   const upTo=(o,m)=>{const r=receivedOf(o);return o.status!=='cancel'&&r.slice(0,7)===m&&+r.slice(8,10)<=day};
-  const sum=(L,m)=>L.filter(o=>upTo(o,m)).reduce((s,o)=>s+(+o.price||0),0),pct=(a,b)=>b?Math.round((a-b)/b*100):null;
+  const sum=(L,m)=>moneyList(L).filter(o=>upTo(o,m)).reduce((s,o)=>s+(+o.price||0),0),pct=(a,b)=>b?Math.round((a-b)/b*100):null;
   const kv=kVirtualOrders(),st=[sum(orders,ym),sum(orders,pym)],kp=[sum(kv,ym),sum(kv,pym)];
   return {studio:pct(...st),kaspi:pct(...kp),all:pct(st[0]+kp[0],st[1]+kp[1]),cur:st[0]+kp[0],prev:st[1]+kp[1],st,kp};
 }
@@ -3084,8 +3099,8 @@ function series(){
   const created=o=>o.createdAt?ds(new Date(o.createdAt)):'';
   return {
     active:past.map(d=>orders.filter(o=>created(o)===d).length),
-    growth:past.map(d=>[...orders,...kVirtualOrders()].filter(o=>o.status!=='cancel'&&receivedOf(o)===d).reduce((s,o)=>s+(+o.price||0),0)),
-    profit:(()=>{const ym=curMonth(),n=new Date().getDate();let acc=0;return [...Array(Math.max(n,2))].map((_,i)=>{const day=ym+'-'+String(Math.min(i+1,n)).padStart(2,'0');if(i<n)acc+=orders.filter(o=>inMonth(o,ym)&&receivedOf(o)===day).reduce((s,o)=>s+profitOf(o),0);return acc})})(),
+    growth:past.map(d=>moneyList([...orders,...kVirtualOrders()]).filter(o=>o.status!=='cancel'&&receivedOf(o)===d).reduce((s,o)=>s+(+o.price||0),0)),
+    profit:(()=>{const ym=curMonth(),n=new Date().getDate();let acc=0;return [...Array(Math.max(n,2))].map((_,i)=>{const day=ym+'-'+String(Math.min(i+1,n)).padStart(2,'0');if(i<n)acc+=moneyList(orders).filter(o=>inMonth(o,ym)&&receivedOf(o)===day).reduce((s,o)=>s+profitOf(o),0);return acc})})(),
     debt:past.map(d=>orders.filter(o=>created(o)===d).reduce((s,o)=>s+debtOf(o),0))
   };
 }
@@ -3303,7 +3318,7 @@ function renderHome(){
       gb.textContent=ar(g.all)+pc(g.all);gb.className=cl(g.all);
       $('s-growth-g').innerHTML=[['Студия',g.studio],['Kaspi',g.kaspi]].map(([l,v])=>`<span>${l} <em class="${cl(v)}">${ar(v)}${pc(v)}</em></span>`).join('');
       $('s-growth').closest('.stat').title='Выручка с 1-го по '+new Date().getDate()+' число: '+money(g.cur)+', за те же дни прошлого месяца: '+money(g.prev);}
-    const ym=curMonth(),pr=[...orders,...kVirtualOrders()].filter(o=>inMonth(o,ym)).reduce((s,o)=>s+profitOf(o),0);
+    const ym=curMonth(),pr=moneyList([...orders,...kVirtualOrders()]).filter(o=>inMonth(o,ym)).reduce((s,o)=>s+profitOf(o),0);
     const offM=lsum('office',ym),supM=lsum('supplies',ym),net=pr-offM-supM;
     $('s-profit-l').textContent='Прибыль за '+monthName(ym);
     const pb=$('s-profit');pb.textContent=money(pr);pb.classList.toggle('neg',pr<0);
@@ -3986,6 +4001,7 @@ function openEditor(id,preset={}){
   $('f-desc').value=o.desc||'';
   setDM($('f-deadline'),o.deadline||'');setDM($('f-dfrom'),o.deadlineFrom||'');
   setDM($('f-received'),id==='new'?(o.receivedAt||todayStr()):receivedOf(o));
+  {const pl=(id==='new'?[]:(o.pays||[])).filter(p=>+p.a);const b=$('pay-log');b.hidden=!pl.length;b.innerHTML=pl.length?'Оплаты: '+pl.map(p=>esc(fmtDate(p.d))+' '+(+p.a>0?'+':'')+esc(money(+p.a))).join(', '):''}
   $('f-status').value=o.status||'new';$('f-price').value=o.price??'';$('f-paid').value=o.paid??'';
   $('f-owner').value=o.owner||(id==='new'&&isMgr()?ROLE().name:'');$('f-notes').value=o.notes||'';$('f-stnote').value=o.stNote||'';
   const f=t=>new Date(t).toLocaleString('ru-RU',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'});
@@ -4684,26 +4700,26 @@ function renderAnalytics(){
   $('xim-btn').hidden=!canWrite||isMgr();
   $('an-per').innerHTML=AN_PER.map(([id,l])=>{const on=anPer===id||(id==='month'&&anPer.startsWith('m:'));return `<button type="button" data-anper="${id}" aria-pressed="${on}">${l}</button>`}).join('');
   const [from,to]=anRange(),inR=d=>d&&d>=from&&d<=to,ym0=anYM();
-  {const ms=[...new Set([...orders,...kVirtualOrders()].filter(o=>o.status!=='cancel').map(o=>receivedOf(o).slice(0,7)).filter(Boolean))].sort().reverse();
+  {const ms=[...new Set(moneyList([...orders,...kVirtualOrders()]).filter(o=>o.status!=='cancel').map(o=>receivedOf(o).slice(0,7)).filter(Boolean))].sort().reverse();
    if(ym0&&!ms.includes(ym0))ms.unshift(ym0);
    const sel=$('an-month'),pick=anPer.startsWith('m:');
    sel.innerHTML='<option value="">Выбрать месяц</option>'+ms.map(m=>{const [y,mm]=m.split('-').map(Number);return `<option value="${m}">${MONTHS_FULL[mm-1]} ${y}</option>`}).join('');
    sel.value=pick?ym0:'';sel.classList.toggle('on',pick);if(sel._btn)syncCs(sel)}
-  const os=[...orders,...kVirtualOrders()].filter(o=>o.status!=='cancel'&&inR(receivedOf(o)));
+  const os=moneyList([...orders,...kVirtualOrders()]).filter(o=>o.status!=='cancel'&&inR(receivedOf(o))),osN=nOrd(os);
   const rev=os.reduce((s,o)=>s+(+o.price||0),0),prof=os.reduce((s,o)=>s+profitOf(o),0);
   const expL=['office','supplies'].flatMap(k=>ledger[k].filter(x=>!isKBuy(k,x)&&inR(x.date)).map(x=>({...x,k})));
   const kbL=ledger.supplies.filter(x=>x.cat==='kaspi'&&inR(x.date)),kbT=kbL.reduce((s,x)=>s+(+x.amount||0),0);
   const exp=expL.reduce((s,x)=>s+(+x.amount||0),0),net=prof-exp;
   const perTxt=anPer==='all'?'за всё время':ym0?'за '+monthName(ym0):anPer==='3m'?'за 3 месяца':'за 12 месяцев';
-  $('an-sub').textContent='Данные '+perTxt+' по дате получения заказа. Отменённые заказы не считаются.';
+  $('an-sub').textContent='Данные '+perTxt+' по дате оплаты (старые заказы, заведённые до журнала оплат, по дате получения). Отменённые заказы не считаются.';
   const k=(t,v,sm,cls='')=>`<div class="kpi"><span>${t}<small>${sm}</small></span><b class="${cls}">${v}</b></div>`;
   /* чистыми с заказов: выручка минус себестоимость (расходы и товары заказа) и комиссия Kaspi; офис и закупки не вычитаем */
   const profSt=os.filter(o=>!o.virtual).reduce((s,o)=>s+profitOf(o),0),profK=prof-profSt;
-  $('an-kpis').innerHTML=k('Выручка',money(rev),os.length+' '+plural(os.length,'заказ','заказа','заказов'))
+  $('an-kpis').innerHTML=k('Выручка',money(rev),osN+' '+plural(osN,'заказ','заказа','заказов'))
     +k('Чистыми с заказов',money(prof),'студия '+money(profSt)+' · Kaspi '+money(profK),prof<0?'neg':prof>0?'pos':'')
     +k('Рентабельность',rev?Math.round(prof/rev*100)+'%':'—','себестоимость и комиссия Kaspi вычтены',prof<0?'neg':'')
     +k('После офиса и закупок',money(net),'офис и закупки: '+money(exp)+(kbT?', без Kaspi':''),net<0?'neg':net>0?'pos':'')
-    +k('Средний чек',money(os.length?rev/os.length:0),'на один заказ');
+    +k('Средний чек',money(osN?rev/osN:0),'на один заказ');
   /* динамика */
   let dyn=[],cur=-1;
   if(ym0){
@@ -4740,7 +4756,7 @@ function renderAnalytics(){
   const svc=new Map();os.forEach(o=>bump(svc,svcLabel(o.service,o),+o.price||0));
   $('an-svc').innerHTML=hbars(topN(svc,8).map(r=>({...r,s:r.n?r.n+' '+plural(r.n,'заказ','заказа','заказов'):'',tip:`${r.l}: ${money(r.v)}${r.n?', '+r.n+' '+plural(r.n,'заказ','заказа','заказов'):''}`})));
   /* позиции заказов */
-  const itm=new Map();os.forEach(o=>(o.items||[]).forEach(i=>{const q=+i.qty||0,sum=(+i.price||0)*q;const e=bump(itm,(i.name||'').trim()||'Без названия',sum,q);e.u=i.unit||'шт'}));
+  const itm=new Map();os.forEach(o=>(o.items||[]).forEach(i=>{const sh=o.__share??1,q=(+i.qty||0)*sh,sum=(+i.price||0)*q;const e=bump(itm,(i.name||'').trim()||'Без названия',sum,q);e.u=i.unit||'шт'}));
   $('an-items').innerHTML=hbars(topN(itm,8).map(r=>({...r,s:r.x?fmtQty(r.x)+' '+(r.u||'шт'):'',tip:`${r.l}: ${money(r.v)}${r.x?', '+fmtQty(r.x)+' '+(r.u||'шт'):''}`})));
   /* источники */
   const src=new Map();os.forEach(o=>bump(src,o.imported?'Таблица Excel (до учёта)':o.source==='toppers'?'Сайт топперов':(o.kaspi||[]).length||o.service==='kaspi'?'Kaspi':'Студия, вручную',+o.price||0));
@@ -4797,11 +4813,11 @@ function anHero({os,rev,prof,net,from,to,ym0,perTxt,svc,wd}){
   const pct=(a,b)=>b?Math.round((a-b)/b*100):null;
   const bars=(a,b,la,lb,c)=>{const mx=Math.max(a,b,1);return `<span class="an-cmp"><span><i style="width:${(b/mx*100).toFixed(1)}%"></i><em>${esc(lb)}</em></span><span><i style="width:${(a/mx*100).toFixed(1)}%;background:${c}"></i><em>${esc(la)}</em></span></span>`};
   if(k){const pf=anShift(from,-k),pt=anShift(to,-k),inP=d=>d&&d>=pf&&d<=pt;
-    const po=[...orders,...kVirtualOrders()].filter(o=>o.status!=='cancel'&&inP(receivedOf(o))),prev=po.reduce((s,o)=>s+(+o.price||0),0);
+    const po=moneyList([...orders,...kVirtualOrders()]).filter(o=>o.status!=='cancel'&&inP(receivedOf(o))),prev=po.reduce((s,o)=>s+(+o.price||0),0);
     const plab=k===1?'за '+monthName(pf.slice(0,7)):'раньше';
     const g=pct(rev,prev);
     if(g!=null)H.push({c:'#ff9500',t:'Выручка',x:g>=0?`Выручка выросла на ${g}% по сравнению с тем же отрезком ${k===1?'прошлого месяца':'раньше'}.`:`Выручка меньше на ${Math.abs(g)}%, чем в тот же отрезок ${k===1?'прошлого месяца':'раньше'}.`,v:bars(rev,prev,money(rev),money(prev),'#ff9500')});
-    const ac=os.length?rev/os.length:0,pa=po.length?prev/po.length:0,ga=pct(ac,pa);
+    const ac=nOrd(os)?rev/nOrd(os):0,pa=nOrd(po)?prev/nOrd(po):0,ga=pct(ac,pa);
     if(ga!=null&&os.length)H.push({c:'#34c759',t:'Средний чек',x:ga>=0?`Средний чек вырос на ${ga}%: сейчас ${money(ac)} на заказ.`:`Средний чек снизился на ${Math.abs(ga)}%: сейчас ${money(ac)} на заказ.`,v:bars(ac,pa,money(ac),money(pa),'#34c759')});}
   const top=[...svc.entries()].sort((a,b)=>b[1].v-a[1].v)[0];
   if(top&&rev)H.push({c:'#007aff',t:'Главная услуга',x:`Больше всего приносит «${top[0]}»: ${Math.round(top[1].v/rev*100)}% выручки.`});
@@ -5416,6 +5432,10 @@ async function saveOrder(ev){
     if(!d.desc)d.desc=d.kaspi.map(l=>l.name+(l.qty>1?' × '+l.qty:'')).join(', ');
     if(d.paid==null&&d.price)d.paid=d.price;
   }
+  /* журнал оплат: когда меняется «Оплачено», запоминаем дату и сумму (выручка считается по дате оплаты) */
+  if(!isKaspiLedger(d)){const was=editing==='new'?0:(+(edOrig&&edOrig.paid)||0),nowP=+d.paid||0;
+    if(editing==='new')d.payLog=1;
+    if(nowP!==was)d.pays=[...((editing!=='new'&&edOrig&&edOrig.pays)||[]),{d:todayStr(),a:nowP-was,by:ROLE().name||''}].slice(-60)}
   if(!d.client){setTab('main');showErr('f-err','Впишите клиента, без него заказ не сохранить.');$('f-client').focus();return}
   const rec=valIso($('f-received'));
   if(rec===null){setTab('main');showErr('f-err','Дата получения не распознана. Пишите день и месяц, например 12.10.');$('f-received').focus();return}
@@ -7643,6 +7663,8 @@ setInterval(()=>{const a=document.activeElement;if(loaded&&!(a&&(a.matches('inpu
   /* кольцо плана: подпись */
   .hm-plan .hm-pl::before{content:'План месяца';color:var(--muted);font:600 11px var(--f);margin-bottom:2px}
 }
+/* задача 6: журнал оплат в окне заказа */
+.pay-log{font-size:12.5px;color:var(--muted);margin-top:-6px;padding:0 4px}
 /* задача 4: окно заказа на компьютере шире и в две колонки */
 .edc{display:contents}
 /* на телефоне заметки и файлы остаются внизу, как раньше */
@@ -8303,7 +8325,7 @@ function renderHomeBar(){
   const ym=curMonth(),pl=fx.plan||{},P=[];
   const dLeft=new Date(new Date().getFullYear(),new Date().getMonth()+1,0).getDate()-new Date().getDate()+1;
   const add=(lbl,c,fact,goal,days)=>{const pct=Math.round(fact/goal*100),rest=Math.max(0,goal-fact);P.push({lbl,c,fact,goal,pct,day:rest&&days?rest/days:0,rest})};
-  if(+pl.studio>0)add('Студия','var(--blue)',orders.filter(o=>inMonth(o,ym)).reduce((s,o)=>s+(+o.price||0),0),+pl.studio,workDaysLeft());
+  if(+pl.studio>0)add('Студия','var(--blue)',moneyList(orders).filter(o=>inMonth(o,ym)).reduce((s,o)=>s+(+o.price||0),0),+pl.studio,workDaysLeft());
   if(+pl.kaspi>0)add('Kaspi','#f14635',kaspiMonthSum(ym),+pl.kaspi,dLeft);
   hmPlan=P;hmRender();
   const low=fx.stock?skLow():[];
@@ -8378,9 +8400,9 @@ async function toPortfolioSave(){
 function payRows(ym){
   const ppl=(fx.pay||{}).people||{};
   const names=[...new Set([...Object.keys(ppl),...orders.map(o=>o.owner).filter(Boolean)])];
-  return names.map(n=>{const p=ppl[n]||{},done=orders.filter(o=>o.owner===n&&inMonth(o,ym)&&['ready','done'].includes(o.status));
+  return names.map(n=>{const p=ppl[n]||{},done=moneyList(orders).filter(o=>o.owner===n&&inMonth(o,ym)&&['ready','done'].includes(o.status));
     const sum=done.reduce((s,o)=>s+(+o.price||0),0),bonus=Math.round(sum*(+p.pct||0)/100);
-    return {name:n,base:+p.base||0,pct:+p.pct||0,n:done.length,sum,bonus,total:(+p.base||0)+bonus,set:!!ppl[n]}}).sort((a,b)=>b.total-a.total);
+    return {name:n,base:+p.base||0,pct:+p.pct||0,n:done.length,sum,bonus,total:(+p.base||0)+bonus,set:!!ppl[n],n:nOrd(done)}}).sort((a,b)=>b.total-a.total);
 }
 function renderPay(){
   const box=$('pay-box');if(!box)return;if(fx.pay===null){box.innerHTML='';return}
