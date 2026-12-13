@@ -7323,6 +7323,8 @@ async function daulAsk(query){
 }
 $('daulet-ref-btn').addEventListener('click',()=>daulAsk(''));
 $('daulet-ask').addEventListener('submit',e=>{e.preventDefault();const inp=$('daulet-q'),q=inp.value.trim();if(!q)return;inp.value='';daulAsk(q)});
+/* имена сотрудников (как в «Ответственный» и зарплате) — их переписки не считаются «ждут менеджера» */
+const ANNA_STAFF=new Set(['евгений','евгений кириллович','милана','милаша']);
 let annaChatsRt=false,annaD=null,annaQ=[],annaLoaded=false,annaErr='',annaIns=null,annaInsWait={},annaWait=null,annaLead=[];
 /* отмеченные дела из «Сегодня сделать»: wa_anna/done {items:{ключ:{text, at, by, orderId?, kaspiId?}}}.
    Видно всем, кто открыл учёт; дело скрыто сутки после отметки, Аня его в новую сводку не возвращает. */
@@ -7355,8 +7357,12 @@ function annaListen(){
      списки в Realtime Database — sig/anna/waiting и sig/anna/leads, а «Снять»/«Убрать» передаются ему через sig/anna/chatDone.
      До переезда читаем чаты по-старому из Firestore. */
   let unW=null,unL=null,mvW=null,rtW={},rtL={},rtDone={};
+  /* задача 7: в «Ждут менеджера» не показываем сотрудников (Евгений Кириллович, Милана) и тех, кто молчит 3 дня — их уборка автоматическая */
+  const annaKeep=c=>{if(!c)return false;const nm=String(c.clientName||c.name||'').trim(),last=Math.max(+c.lastAt||0,+c.updatedAt||0,+c.managerCalledAt||0);
+    if(/^(евгений\s+кириллович|милана|милаша)\b/i.test(nm)||ANNA_STAFF.has(nm.toLowerCase()))return false;
+    return !last||Date.now()-last<3*864e5};
   const rtApply=()=>{const pend=new Set(Object.values(rtDone).map(d=>d&&d.kind+':'+d.id));
-    annaWait=Object.values(rtW).filter(c=>c&&!pend.has('manager:'+c.id));annaLead=Object.values(rtL).filter(c=>c&&!pend.has('lead:'+c.id));renderAnna();cehSync()};
+    annaWait=Object.values(rtW).filter(c=>c&&!pend.has('manager:'+c.id)&&annaKeep(c));annaLead=Object.values(rtL).filter(c=>c&&!pend.has('lead:'+c.id));renderAnna();cehSync()};
   r.ref('sig/chatsMovedAt').on('value',m=>{
     annaChatsRt=!!m.val();
     if(annaChatsRt){
@@ -7366,7 +7372,7 @@ function annaListen(){
         r.ref('sig/anna/leads').on('value',x=>{rtL=x.val()||{};rtApply()},()=>{annaLead=[]});
         r.ref('sig/anna/chatDone').on('value',x=>{rtDone=x.val()||{};rtApply()},()=>{});}
     }else if(!unW){
-      unW=fs.collection('wa_chats').where('needsManager','==',true).onSnapshot(s=>{annaWait=s.docs.map(d=>({id:d.id,...d.data()}));renderAnna();cehSync()},()=>{annaWait=null});
+      unW=fs.collection('wa_chats').where('needsManager','==',true).onSnapshot(s=>{annaWait=s.docs.map(d=>({id:d.id,...d.data()})).filter(annaKeep);renderAnna();cehSync()},()=>{annaWait=null});
       unL=fs.collection('wa_chats').where('leadOpen','==',true).onSnapshot(s=>{annaLead=s.docs.map(d=>({id:d.id,...d.data()}));renderAnna()},()=>{annaLead=[]});
     }
   });
@@ -7436,7 +7442,7 @@ function renderAnna(){
       const ph=String(n.phone||'').replace(/\D/g,''),who=esc(n.name||(ph?'+'+ph:'Клиент')),key=ph||n.name||'#'+i,op=annaNm===key;
       const say=String(n.brief||n.reason||'').trim()||'Клиент просит менеджера, подробностей Аня не записала.';
       return `<div class="an-nm${op?' open':''}"><button type="button" class="mrow" data-annm="${esc(key)}" aria-expanded="${op}"><span class="an-w"><b>${who}</b><small>${esc(n.reason||'')}</small></span><span class="r">${n.since?`<small>${annaAgo(+n.since)}</small>`:''}<i class="ch" aria-hidden="true"></i></span></button>`
-        +`<div class="an-nb"><div><p>${esc(say)}</p><div class="an-nba">${ph?`<a class="btn sm" href="https://wa.me/${ph}" target="_blank" rel="noopener">Перейти в чат WhatsApp ↗</a>`:''}${n.id&&canWrite?`<button type="button" class="an-hb" data-andone="${esc(n.id)}" title="Клиенту ответили: убрать из списка">Снять ✓</button>`:''}</div></div></div></div>`}).join('')}</div>`:'';
+        +`<div class="an-nb"><div><p>${esc(say)}</p><div class="an-nba">${ph?`<a class="btn sm" href="https://wa.me/${ph}" target="_blank" rel="noopener">Перейти в чат WhatsApp ↗</a>`:''}${n.id&&canWrite?`<button type="button" class="an-hb" data-andone="${esc(n.id)}" title="Клиенту ответили: убрать из списка">Решено ✓</button>`:''}</div></div></div></div>`}).join('')}</div>`:'';
     $('w-anna-lead').innerHTML=annaLeadHtml();
     $('w-anna-stats').innerHTML='';
     $('w-anna-ins').innerHTML=annaInsHtml();
@@ -7486,7 +7492,7 @@ function annaCheck(k){
 async function annaDone(id){
   const fs=annaFs(),r=rt();if(!fs||!canWrite)return;
   try{if(annaChatsRt&&r)await r.ref('sig/anna/chatDone/m_'+String(id).replace(/[.#$[\]\/]/g,'_')).set({id:String(id),kind:'manager',at:Date.now(),by:annaWho()});
-    else await fs.doc('wa_chats/'+id).update({needsManager:false,managerDoneAt:Date.now(),managerDoneBy:annaWho()});toast('Сняла: клиенту ответили')}
+    else await fs.doc('wa_chats/'+id).update({needsManager:false,managerDoneAt:Date.now(),managerDoneBy:annaWho()});toast('Готово: убрала из списка')}
   catch(e){toast('Не получилось снять, попробуйте ещё раз')}
 }
 /* «Кому можно написать»: прячем, если клиент снова написал или у него появился заказ; «Убрать» — менеджер решил не писать или уже написал */
