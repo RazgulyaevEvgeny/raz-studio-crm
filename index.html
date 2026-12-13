@@ -4043,6 +4043,40 @@ function edSummary(o,id){
     <div class="es-a">${nx&&canWrite?`<button type="button" class="btn primary" data-esnext>Дальше → ${esc(ST[nx].label)}</button>`:''}
       <div class="es-a2">${ph?`<a class="btn white" href="tel:+${ph}">Позвонить</a>`:''}${wa?`<a class="btn white" href="${esc(wa)}" target="_blank" rel="noopener">WhatsApp</a>`:''}${canWrite?'<button type="button" class="btn white" data-esedit>Изменить</button>':''}</div></div>`;
 }
+/* задача 13: быстрый заказ с телефона, «Повторить прошлый заказ», «+» по разделу и меню по долгому нажатию */
+function quickOrder(){
+  sheet('Новый заказ',`<div class="fld"><label for="qo-name">Клиент</label><input id="qo-name" autocomplete="off" placeholder="Имя или компания" list="qo-cl"></div>
+    <datalist id="qo-cl">${[...new Set(orders.map(o=>o.client).filter(Boolean))].slice(0,300).map(n=>`<option value="${esc(n)}">`).join('')}</datalist>
+    <div class="fld"><label for="qo-phone">Телефон</label><input id="qo-phone" type="tel" placeholder="+7 7__ ___ __ __"></div>
+    <div id="qo-rep"></div>
+    <div class="fld"><label for="qo-svc">Услуга</label><select id="qo-svc">${SERVICES.filter(x=>x.id!=='kaspi').map(x=>`<option value="${x.id}"${x.id===(view.svc!=='all'?view.svc:'')?' selected':''}>${esc(x.label)}</option>`).join('')}</select></div>
+    <div class="fld"><label for="qo-price">Сумма, ₸</label><input id="qo-price" type="number" min="0" inputmode="numeric" placeholder="можно потом"></div>
+    <div class="sk-f qo-f"><button class="btn white sm" type="button" data-qofull>Полная форма</button><button class="btn primary sm" type="button" data-qosave>Создать</button></div>`,'Срок поставится через 3 дня, его можно поменять в заказе.');
+  const upd=()=>{const nm=$('qo-name').value.trim().toLowerCase(),ph=$('qo-phone').value.replace(/\D/g,'').slice(-10);
+    const last=(nm||ph.length>=10)?orders.filter(o=>!isKaspiLedger(o)&&((ph.length>=10&&String(o.phone||'').replace(/\D/g,'').slice(-10)===ph)||(nm&&String(o.client||'').trim().toLowerCase()===nm))).sort((a,b)=>(b.createdAt||0)-(a.createdAt||0))[0]:null;
+    if(last&&!$('qo-phone').value&&last.phone)$('qo-phone').placeholder=last.phone;
+    $('qo-rep').innerHTML=last?`<button type="button" class="btn soft qo-rep" data-qorep="${esc(last.id)}">↻ Повторить прошлый заказ: ${esc(svcLabel(last.service,last))}${last.price?', '+esc(money(last.price)):''}</button>`:''};
+  $('qo-name').addEventListener('input',upd);$('qo-phone').addEventListener('input',upd);setTimeout(()=>$('qo-name').focus(),50);
+}
+function qoGo(save){
+  const nm=$('qo-name').value.trim();if(save&&!nm){toast('Впишите клиента');$('qo-name').focus();return}
+  const ph=$('qo-phone').value.trim()||$('qo-phone').placeholder.replace(/^\+7 7_.*$/,''),pr=$('qo-price').value;
+  const o={client:nm,phone:ph,service:$('qo-svc').value,deadline:dayOffset(3),...(pr!==''?{price:+pr}:{})};closeSheet();
+  openEditor('new',{o});if(!save)return;$('ed').hidden=true;$('ed-form').requestSubmit();
+  setTimeout(()=>{if(editing==='new')$('ed').hidden=false},1500);
+}
+function qoRepeat(id){
+  const p=orders.find(o=>o.id===id);if(!p)return;closeSheet();
+  const items=(p.items||[]).map(({made,id:_i,...i})=>({...i,id:'i'+Math.random().toString(36).slice(2,9)}));
+  openEditor('new',{o:{client:p.client,phone:p.phone,service:p.service,customService:p.customService,items,price:p.price,desc:p.desc,owner:p.owner,legal:p.legal,buyer:p.buyer,deadline:dayOffset(3)}});
+  toast('Скопировал прошлый заказ: проверьте и сохраните');
+}
+function fabTask(){go('home');setTimeout(()=>{const f=$('boss-form');if(f&&f.hidden)$('boss-add-btn').click();if(selDay&&$('b-from'))setDM($('b-from'),selDay)},250)}
+function fabPick(k){closeSheet();if(k==='order')openEditor('new');else if(k==='quick')quickOrder();else if(k==='task')fabTask();else if(k==='office'||k==='supplies'){go(k);setTimeout(()=>openX(k,'new'),200)}}
+{let lp=null;document.addEventListener('pointerdown',e=>{const f=e.target.closest('.fab');if(!f||!canWrite)return;lp=setTimeout(()=>{lp='done';
+  sheet('Добавить',`<div class="fab-menu">${[['quick','Быстрый заказ'],['order','Заказ (полная форма)'],['task','Задача'],['office','Расход'],['supplies','Закупка']].map(([k,l])=>`<button type="button" class="mrow" data-fabpick="${k}">${l}</button>`).join('')}</div>`)},550)});
+ const stop=()=>{if(lp&&lp!=='done')clearTimeout(lp)};document.addEventListener('pointerup',stop);document.addEventListener('pointercancel',stop);
+ document.addEventListener('click',e=>{if(lp==='done'&&e.target.closest('.fab')){e.stopImmediatePropagation();e.preventDefault()}lp=null},true)}
 function closeEditor(){dpClose();$('ed').hidden=true;editing=null;edReq=null;$('ed-save').textContent='Сохранить'}
 function addExpense(){
   const title=$('e-title').value.trim(),amount=+$('e-amount').value;
@@ -5900,7 +5934,11 @@ document.addEventListener('click',e=>{
   if(t.closest('[data-nvmore]')){openMore();return}
   const g=t.closest('[data-go]');
   if(g){if(g.dataset.f){view={f:g.dataset.f,svc:'all',q:'',day:''};$('q').value=''}go(g.dataset.go);return}
-  if(t.closest('[data-new]')){if(t.closest('.fab')&&mgrLimited()&&MGR_LOCKED.includes(page))return;if(t.closest('.fab')&&page==='prices'){openQ('new');return}if(t.closest('.fab')&&page==='projects'){openP('new');return}if(t.closest('.fab')&&page==='equip'&&window.openEq){openEq('new');return}if(t.closest('.fab')&&page==='docs'){openIv('new');return}if(t.closest('.fab')&&(page==='office'||page==='supplies')){openX(page,'new');return}openEditor('new');return}
+  if(t.closest('[data-new]')){if(t.closest('.fab')&&mgrLimited()&&MGR_LOCKED.includes(page))return;if(t.closest('.fab')&&page==='prices'){openQ('new');return}if(t.closest('.fab')&&page==='projects'){openP('new');return}if(t.closest('.fab')&&page==='equip'&&window.openEq){openEq('new');return}if(t.closest('.fab')&&page==='docs'){openIv('new');return}if(t.closest('.fab')&&(page==='office'||page==='supplies')){openX(page,'new');return}if(t.closest('.fab')&&page==='calendar'){fabTask();return}if(t.closest('.fab')&&isPhone()){quickOrder();return}openEditor('new');return}
+  const fp=t.closest('[data-fabpick]');if(fp){fabPick(fp.dataset.fabpick);return}
+  if(t.closest('[data-qofull]')){qoGo(false);return}
+  if(t.closest('[data-qosave]')){qoGo(true);return}
+  const qr=t.closest('[data-qorep]');if(qr){qoRepeat(qr.dataset.qorep);return}
   const op=t.closest('[data-open]');if(op){openEditor(op.dataset.open);return}
   const dn=t.closest('[data-tdone]');if(dn){toggleTask(dn.dataset.tdone);return}
   const td=t.closest('[data-tdel]');if(td&&mgrLimited()&&(x=>x&&x.kind==='boss'&&!isMgrTask(x))(tasks.find(x=>x.id===td.dataset.tdel))){toast('Удалять эту задачу может только руководитель');return}
@@ -7769,6 +7807,11 @@ body>.shell{transition-duration:.25s!important}
 .es-r b.late{color:var(--danger)}.es-r b.ok{color:#1f9d45}.es-r b.soon{color:#ff9500}
 .es-a{display:flex;flex-direction:column;gap:8px}.es-a .btn{width:100%;justify-content:center;min-height:46px;text-decoration:none;display:inline-flex;align-items:center}
 .es-a2{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:8px}
+/* задача 13: быстрый заказ и меню «+» */
+.qo-f{display:flex;justify-content:space-between;gap:8px}
+.qo-rep{width:100%;justify-content:flex-start;text-align:left;white-space:normal;min-height:42px}
+.fab-menu{display:flex;flex-direction:column;gap:6px}.fab-menu .mrow{min-height:46px;font:600 16px var(--f);justify-content:flex-start;padding:0 14px}
+.fab{-webkit-touch-callout:none;user-select:none}
 /* задача 9: переключатель «Кто получает» */
 .own-seg{align-self:flex-start;background:var(--fill,var(--paper))}
 .own-seg button{min-height:34px;padding:0 18px}
