@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#e6edff">
 <script>try{if(localStorage.getItem('raz.theme')==='dark'){document.documentElement.classList.add('dark');document.querySelector('meta[name=theme-color]').content='#0a0f25'}}catch(_){}</script>
 <meta name="robots" content="noindex,nofollow">
-<meta name="app-build" content="20261211152000">
+<meta name="app-build" content="20261213173000">
 <link rel="icon" href="favicon.ico?v=3" sizes="48x48">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=3">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=3">
@@ -819,6 +819,9 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
 .blegend i.now{width:14px;height:10px;border-radius:3px;background:color-mix(in srgb,var(--blue) 16%,var(--paper));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--blue) 35%,transparent)}
 .task.boss.now{background:color-mix(in srgb,var(--blue) 12%,var(--paper))}
 .btask{background:var(--paper);border-radius:14px;box-shadow:inset 3px 0 0 var(--sc);display:flex;flex-direction:column;min-width:0}
+.eqg .bt-row{display:flex;align-items:center}.eqg-i{width:30px;height:30px;margin-left:12px;border-radius:9px;display:grid;place-items:center;flex:none;color:#fff;background:var(--sc)}.eqg-i svg{width:16px;height:16px}.eqg .bt-h{flex:1;padding-left:10px}.eqg .bt-t small .late{color:var(--danger);font-weight:600}
+.eqg-b{display:flex;flex-direction:column;gap:6px;padding:0 10px 10px}.eqg-b .btask{background:var(--tile)}.eqg.open .eqg-b .btask:not(.open) .bt-x .chev{transform:none}
+.bday .ev.eq{font-weight:600}
 .btask.now{background:color-mix(in srgb,var(--blue) 12%,var(--paper))}
 .btask.done .bt-t b{text-decoration:line-through;color:var(--muted)}
 .bt-h{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:8px;width:100%;text-align:left;padding:8px 6px 8px 14px;min-height:50px;font:inherit;color:inherit;cursor:pointer}
@@ -3212,6 +3215,17 @@ function bossRow(t){const b=bossParts(t),id=esc(t.id),open=openBoss.has(t.id)||e
     ${open?`<div class="bt-b">${b.meta.length?`<small class="bt-m${b.late?' late':''}">${esc(b.meta.join(', '))}</small>`:''}
       <div class="bt-acts">${b.sel}<span style="flex:1"></span>${b.att}${b.del}</div>${b.ted}${nf?b.files:''}${b.cmBox}</div>`:''}</div>`;
 }
+/* обслуживание оборудования (задачи с t.equip) не засоряет списки: одна строка «Обслуживание: N работ», по нажатию раскрывается */
+const isEqT=t=>!!(t&&t.equip);const openEqG=new Set();
+const WRENCH='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.8-3.8a6 6 0 0 1-7.9 7.9l-6.9 6.9a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 7.9-7.9z"/></svg>';
+function eqGroup(list,key){if(!list.length)return '';
+  const open=openEqG.has(key),left=list.filter(t=>!t.done),late=left.filter(taskLate).length,n=left.length;
+  const sub=n?(late?`<span class="late">просрочено ${late}</span>`:'не сделано '+n)+(list.length>n?' · сделано '+(list.length-n):''):'всё сделано';
+  return `<div class="btask eqg${open?' open':''}${n?'':' done'}" style="--sc:var(${late?'--danger':'--st-design'})">
+    <div class="bt-row"><span class="eqg-i" aria-hidden="true">${WRENCH}</span><button type="button" class="bt-h" data-eqg="${esc(key)}" aria-expanded="${open}">
+      <span class="bt-t"><b>Обслуживание: ${n||list.length} ${plural(n||list.length,'работа','работы','работ')}</b><small>${sub}</small></span><span class="bt-x">${CHEV}</span></button></div>
+    ${open?`<div class="eqg-b">${list.map(bossRow).join('')}</div>`:''}</div>`;
+}
 /* задача в виджете «Сегодня»: компактная строка своего цвета, раскрывается по нажатию */
 const openToday=new Set();let todayAllOrders=false;
 const CHEV='<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>';
@@ -3257,7 +3271,7 @@ function renderNav(){
   const act=orders.filter(o=>!CLOSED.has(o.status)).length;
   $('n-all').textContent=act;
   {const kn=(typeof kaspiOrders!=='undefined'&&kaspiOrders||[]).filter(x=>kStage(x)==='packing').length,ke=$('n-kaspi');if(ke){ke.hidden=!kn;ke.textContent=kn}}
-  const late=orders.filter(isOverdue).length+tasks.filter(taskLate).length;const nl=$('n-late');nl.hidden=!late;nl.textContent=late;
+  const late=orders.filter(isOverdue).length+tasks.filter(x=>taskLate(x)&&!isEqT(x)).length;const nl=$('n-late');nl.hidden=!late;nl.textContent=late;
   const owners=[...new Set([...orders.map(x=>x.owner),...tasks.map(t=>t.who),...ledger.office.map(x=>x.who),...ledger.supplies.map(x=>x.who)].filter(Boolean))];
   $('owners-dl').innerHTML=owners.map(n=>`<option value="${esc(n)}">`).join('');
 }
@@ -3292,11 +3306,13 @@ function renderHome(){
   const open=boss.filter(t=>!t.done).sort((a,b)=>(isNow(b)-isNow(a))||(a.date||'9999').localeCompare(b.date||'9999'));
   const done=boss.filter(t=>t.done).sort((a,b)=>(b.doneAt||0)-(a.doneAt||0));
   const acc=open.filter(t=>bossStatus(t)==='accepted').length;
-  $('w-boss-c').textContent=open.length?open.length+' '+plural(open.length,'открыта','открыты','открыто')+(acc?', в работе '+acc:''):'открытых нет';
+  {const nR=open.filter(t=>!isEqT(t)).length,nE=open.length-nR;
+  $('w-boss-c').textContent=(nR?nR+' '+plural(nR,'открыта','открыты','открыто')+(acc?', в работе '+acc:''):'открытых нет')+(nE?', обслуживание '+nE:'');}
   if(planned)$('w-boss-c').textContent+=', ещё '+planned+' по графику в календаре';
-  const late=open.filter(t=>t.date&&t.date<tdy).length;
-  rkFill('w-boss-k',[[open.length,'открыто'],[acc,'в работе'],[late,'просрочено',late>0]]);
-  $('boss-list').innerHTML=!tasksLoaded?'':open.length?open.map(taskRow).join(''):`<div class="w-empty">Открытых задач нет.${canWrite?' Новую можно поставить кнопкой «+ Задача».':''}</div>`;
+  const openR=open.filter(t=>!isEqT(t)),openEq=open.filter(isEqT);
+  const late=openR.filter(t=>t.date&&t.date<tdy).length;
+  rkFill('w-boss-k',[[openR.length,'открыто'],[acc,'в работе'],[late,'просрочено',late>0]]);
+  $('boss-list').innerHTML=!tasksLoaded?'':open.length?openR.map(taskRow).join('')+eqGroup(openEq,'home'):`<div class="w-empty">Открытых задач нет.${canWrite?' Новую можно поставить кнопкой «+ Задача».':''}</div>`;
   const tog=$('boss-done-tog');tog.hidden=!done.length;tog.textContent=(showBossDone?'Скрыть выполненные':'Показать выполненные')+' ('+done.length+')';
   $('boss-done').hidden=!showBossDone||!done.length;$('boss-done').innerHTML=showBossDone?done.slice(0,20).map(taskRow).join(''):'';
   $('boss-add-btn').hidden=!canWrite;
@@ -3380,14 +3396,16 @@ function renderCalendar(){
   for(let i=0;i<42;i++){
     const d=new Date(start);d.setDate(start.getDate()+i);const k=ds(d);if(i===35&&d.getMonth()!==calM)break;
     const {os,ts}=itemsOn(k);
-    const ev=[...ts.map(x=>({t:(tmTxt(x)?tmTxt(x)+' ':'')+x.title,c:taskLate(x)?'--danger':isBossBlock(x)?'--boss':'--task',done:x.done,due:x.date===k})),
+    const eqs=ts.filter(isEqT),eqLeft=eqs.filter(x=>!x.done);
+    const eqEv=eqs.length?{t:'🔧 Станки: '+(eqLeft.length||eqs.length),c:eqLeft.some(taskLate)?'--danger':'--st-design',done:!eqLeft.length,due:true,eq:true}:null;
+    const ev=[...ts.filter(x=>!isEqT(x)).map(x=>({t:(tmTxt(x)?tmTxt(x)+' ':'')+x.title,c:taskLate(x)?'--danger':isBossBlock(x)?'--boss':'--task',done:x.done,due:x.date===k})),
               ...os.map(o=>({t:o.client,c:isOverdue(o)?'--danger':'--blue',due:o.deadline===k})),
               ...kPaysOn(k).map(x=>({t:'Kaspi +'+money(kNet(x)),c:'--st-ready',due:true})),
               ...(cnMap.get(k)||[]).map(p=>{const f=cnInfo(p);return {t:(f.i===4?'Забрать: ':'Китай: ')+(p.title||'посылка'),c:f.late?'--danger':f.i===4?'--ok':'--st-design',due:true}})];
     const mk=dayMarks(k);
     h+=`<button type="button" class="bday${d.getMonth()!==calM?' out':''}${k===t?' today':''}${k===selDay?' sel':''}" data-bday="${k}" aria-label="${d.getDate()} ${MONTHS_GEN[d.getMonth()]}${ev.length?', записей: '+ev.length:''}">
       <span class="dn">${d.getDate()}</span>
-      ${ev.slice(0,3).map(e=>`<span class="ev${e.done?' done':''}${e.due?' due':''}" style="--sc:var(${e.c})">${esc(e.t)}</span>`).join('')}${ev.length>3?`<span class="more">ещё ${ev.length-3}</span>`:''}
+      ${(()=>{const lim=eqEv?2:3,all=eqEv?[...ev.slice(0,lim),eqEv]:ev.slice(0,3),more=ev.length-lim;return all.map(e=>`<span class="ev${e.done?' done':''}${e.due?' due':''}${e.eq?' eq':''}" style="--sc:var(${e.c})">${esc(e.t)}</span>`).join('')+(more>0?`<span class="more">ещё ${more}</span>`:'')})()}
       ${mk.length?`<span class="mk">${mk.slice(0,3).map(c=>`<i style="--sc:var(${c})"></i>`).join('')}</span>`:''}</button>`;
   }
   $('big-grid').innerHTML=h;
@@ -3396,7 +3414,8 @@ function renderCalendar(){
   const n=dayDiff(selDay);
   $('dp-sub').textContent=WD_FULL[dd.getDay()]+(n===0?', сегодня':n===1?', завтра':n===-1?', вчера':'');
   const {os,ts}=itemsOn(selDay);
-  $('dp-tasks').innerHTML=ts.length?ts.map(taskRow).join(''):`<div class="w-empty">Задач на этот день нет.</div>`;
+  {const real=ts.filter(x=>!isEqT(x)),eq=ts.filter(isEqT);
+  $('dp-tasks').innerHTML=ts.length?real.map(taskRow).join('')+eqGroup(eq,'cal:'+selDay):`<div class="w-empty">Задач на этот день нет.</div>`;}
   const kps=kPaysOn(selDay),cns=cnMap.get(selDay)||[];
   $('dp-orders').innerHTML=cns.map(cnDayRow).join('')+(kps.length?kps.map(kPayRow).join(''):'')+(os.length?os.map(orderMini).join(''):kps.length||cns.length?'':`<div class="w-empty">Заказов в работе на этот день нет.</div>`);
   $('task-form').hidden=!canWrite;
@@ -3629,8 +3648,8 @@ function hmRender(){
   const today=`<button type="button" class="hm-c hm-today" data-hmgo="today"><span class="hm-l">Сегодня</span><span class="hm-n"><b>${os.length}</b><small>${plural(os.length,'заказ сдать','заказа сдать','заказов сдать')}</small></span><span class="hm-f">${lateO.length?`<span class="hm-late">просрочено ${lateO.length}</span>`:''}${os.slice(0,2).map(o=>`<span>${esc(o.client||'')} · ${esc((ST[o.status]||ST.new).label)}</span>`).join('')||'<span>на сегодня сроков нет</span>'}</span></button>`;
   const byS=STATUSES.filter(x=>!CLOSED.has(x.id)).map(x=>({l:x.label,c:`var(${x.c})`,v:act.filter(o=>o.status===x.id).length})).filter(x=>x.v);
   const work=`<button type="button" class="hm-c" data-go="orders"><span class="hm-l" style="--c:var(--indigo,#5856d6)">В работе</span><span class="hm-n"><b>${act.length}</b><small>${plural(act.length,'заказ','заказа','заказов')}</small></span><span class="hm-bar">${byS.map(x=>`<i style="flex:${x.v};background:${x.c}"></i>`).join('')}</span><span class="hm-lg">${byS.map(x=>`<span><i style="background:${x.c}"></i>${esc(x.l)} ${x.v}</span>`).join('')}</span></button>`;
-  const later=x=>!x.done&&x.showFrom&&x.showFrom>t,bo=tasks.filter(x=>isBossBlock(x)&&!x.done&&!later(x)),bl=bo.filter(x=>x.date&&x.date<t).length,tsOpen=ts.filter(x=>!x.done&&!isBossBlock(x)).length;
-  const task=`<button type="button" class="hm-c" data-hmgo="tasks"><span class="hm-l" style="--c:var(--boss,#ff9500)">Задачи</span><span class="hm-n"><b>${bo.length}</b><small>${bo.length?plural(bo.length,'открыта','открыты','открыто'):'открытых нет'}</small></span><span class="hm-f">${bl?`<span class="hm-late">просрочено ${bl}</span>`:''}${tsOpen?`<span>дел на сегодня: ${tsOpen}</span>`:''}${canWrite?'<span class="hm-add" data-hmtask>+ Задача</span>':''}</span></button>`;
+  const later=x=>!x.done&&x.showFrom&&x.showFrom>t,boAll=tasks.filter(x=>isBossBlock(x)&&!x.done&&!later(x)),bo=boAll.filter(x=>!isEqT(x)),boEq=boAll.length-bo.length,bl=bo.filter(x=>x.date&&x.date<t).length,tsOpen=ts.filter(x=>!x.done&&!isBossBlock(x)).length;
+  const task=`<button type="button" class="hm-c" data-hmgo="tasks"><span class="hm-l" style="--c:var(--boss,#ff9500)">Задачи</span><span class="hm-n"><b>${bo.length}</b><small>${bo.length?plural(bo.length,'открыта','открыты','открыто'):'открытых нет'}</small></span><span class="hm-f">${bl?`<span class="hm-late">просрочено ${bl}</span>`:''}${boEq?`<span>обслуживание: ${boEq}</span>`:''}${tsOpen?`<span>дел на сегодня: ${tsOpen}</span>`:''}${canWrite?'<span class="hm-add" data-hmtask>+ Задача</span>':''}</span></button>`;
   hmEls.w.innerHTML=plan+today+work+task;
   /* вместо денег: погода на неделю, загрузка недели, готовые заказы */
   hmEls.m.innerHTML=`<div class="hq-c hq-wx" id="hq-wx">${hxWxHtml()}</div>${hxLoadHtml()}${hxReadyHtml()}`;
@@ -5839,6 +5858,7 @@ document.addEventListener('click',e=>{
   const tcl=t.closest('[data-ttclear]');if(tcl){saveTaskTime(tcl.dataset.ttclear,'','');return}
   const tsv=t.closest('[data-ttsave]');if(tsv){const w=tsv.closest('[data-tted]');saveTaskTime(tsv.dataset.ttsave,w.querySelector('[data-ttf]').value||'',w.querySelector('[data-ttt]').value||'');return}
   if(t.closest('[data-convundo]')&&edConvFrom){const prev=edAutoTotal();edItems=edConvFrom;edConvFrom=null;oiClear();kSyncPrice(prev);renderItems();toast('Позиции вернули как было');return}
+  const eqg=t.closest('[data-eqg]');if(eqg){const k=eqg.dataset.eqg;openEqG.has(k)?openEqG.delete(k):openEqG.add(k);render();return}
   const btg=t.closest('[data-btog]');if(btg){const id=btg.dataset.btog;if(openBoss.has(id)||editTime===id){openBoss.delete(id);if(editTime===id){editTime=null;ttDraft=null}}else openBoss.add(id);render();return}
   const cmr=t.closest('[data-cmreply]');if(cmr){const id=cmr.dataset.cmreply;cmReply.add(id);render();setTimeout(()=>document.querySelector('[data-cmtext="'+CSS.escape(id)+'"]')?.focus(),0);return}
   const tg=t.closest('[data-ttog]');if(tg){const id=tg.dataset.ttog;openToday.has(id)?openToday.delete(id):openToday.add(id);render();return}
