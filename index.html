@@ -2322,11 +2322,12 @@ details.dsec[open]>summary::after{transform:rotate(-135deg);margin-top:4px}
       <div><h1>Календарь</h1><p>Заказы и задачи видны в каждый день своего срока. Яркая плашка: день сдачи.</p></div>
     </div>
     <div id="load-box"></div>
+    <div class="cal-feed" id="cal-feed"></div>
     <div class="cal-page">
       <div class="big">
         <div class="big-h">
           <h2 id="big-title"></h2>
-          <div class="mnav"><button type="button" id="cal-today" class="btn white sm" style="width:auto;border-radius:999px">Сегодня</button><button type="button" id="cal-prev" aria-label="Предыдущий месяц">‹</button><button type="button" id="cal-next" aria-label="Следующий месяц">›</button></div>
+          <div class="mnav"><button type="button" class="btn white sm cw-feedb" data-cwfeed style="width:auto;border-radius:999px">Лента</button><button type="button" id="cal-today" class="btn white sm" style="width:auto;border-radius:999px">Сегодня</button><button type="button" id="cal-prev" aria-label="Предыдущий месяц">‹</button><button type="button" id="cal-next" aria-label="Следующий месяц">›</button></div>
         </div>
         <div class="bg" id="big-grid"></div>
         <div class="legend"><span style="--sc:var(--blue)"><i></i>сдать заказ</span><span style="--sc:var(--boss)"><i></i>задача</span><span style="--sc:var(--task)"><i></i>дело дня</span><span style="--sc:var(--st-ready)"><i></i>оплата Kaspi</span><span style="--sc:var(--danger)"><i></i>просрочено</span></div>
@@ -3460,6 +3461,7 @@ function renderCalendar(){
   const kps=kPaysOn(selDay),cns=cnMap.get(selDay)||[];
   $('dp-orders').innerHTML=cns.map(cnDayRow).join('')+(kps.length?kps.map(kPayRow).join(''):'')+(os.length?os.map(orderMini).join(''):kps.length||cns.length?'':`<div class="w-empty">Заказов в работе на этот день нет.</div>`);
   $('task-form').hidden=!canWrite;
+  calFeed();
 }
 function render(){
   const keep=[...document.querySelectorAll('textarea[data-cmtext]')].map(x=>[x.dataset.cmtext,x.value,document.activeElement===x]);
@@ -4077,6 +4079,28 @@ function fabPick(k){closeSheet();if(k==='order')openEditor('new');else if(k==='q
   sheet('Добавить',`<div class="fab-menu">${[['quick','Быстрый заказ'],['order','Заказ (полная форма)'],['task','Задача'],['office','Расход'],['supplies','Закупка']].map(([k,l])=>`<button type="button" class="mrow" data-fabpick="${k}">${l}</button>`).join('')}</div>`)},550)});
  const stop=()=>{if(lp&&lp!=='done')clearTimeout(lp)};document.addEventListener('pointerup',stop);document.addEventListener('pointercancel',stop);
  document.addEventListener('click',e=>{if(lp==='done'&&e.target.closest('.fab')){e.stopImmediatePropagation();e.preventDefault()}lp=null},true)}
+/* задача 15: календарь на телефоне лентой — полоска недели, дни подряд (Сегодня, Завтра…), сетка месяца по кнопке */
+let calMonth=false;
+function calFeed(){
+  const box=$('cal-feed');if(!box)return;const pg=document.querySelector('#p-calendar .cal-page');pg.classList.toggle('month',calMonth);box.classList.toggle('off',calMonth);
+  const sd=new Date(selDay+'T12:00'),mon=new Date(sd);mon.setDate(sd.getDate()-((sd.getDay()+6)%7));const t=todayStr(),WDs=['Пн','Вт','Ср','Чт','Пт','Сб','Вс'];
+  const week=[...Array(7)].map((_,i)=>{const d=new Date(mon);d.setDate(mon.getDate()+i);const k=ds(d);const {os,ts}=itemsOn(k);const due=os.filter(o=>o.deadline===k).length,tk=ts.filter(x=>!x.done&&!isEqT(x)).length;
+    return `<button type="button" class="cw-d${k===t?' today':''}${k===selDay?' sel':''}" data-cwday="${k}"><small>${WDs[i]}</small><b>${d.getDate()}</b><span class="cw-m">${due?'<i style="--sc:var(--blue)"></i>':''}${tk?'<i style="--sc:var(--boss)"></i>':''}</span></button>`}).join('');
+  const days=[...Array(7)].map((_,i)=>{const d=new Date(sd);d.setDate(sd.getDate()+i);const k=ds(d);const n=dayDiff(k);
+    const {os,ts:ts0}=itemsOn(k);const ts=k===t?ts0:ts0.filter(x=>x.date===k&&!x.done);const due=os.filter(o=>o.deadline===k&&!CLOSED.has(o.status));const real=ts.filter(x=>!isEqT(x)),eq=ts.filter(isEqT);const kps=kPaysOn(k);
+    const nm=(n===0?'Сегодня':n===1?'Завтра':n===-1?'Вчера':WD_FULL[d.getDay()][0].toUpperCase()+WD_FULL[d.getDay()].slice(1))+', '+d.getDate()+' '+MONTHS_GEN[d.getMonth()];
+    const body=(due.length?`<p class="cf-s">Сдать</p><div class="mini">${due.map(orderMini).join('')}</div>`:'')+(real.length||eq.length?`<p class="cf-s">Задачи</p><div class="tasks">${real.map(taskRow).join('')}${eqGroup(eq,'feed:'+k)}</div>`:'')+(kps.length?`<div class="mini">${kps.map(kPayRow).join('')}</div>`:'');
+    return `<section class="cf-day${n===0?' today':''}"><h3>${esc(nm)}</h3>${body||'<p class="cf-free">Свободно</p>'}</section>`}).join('');
+  box.innerHTML=`<div class="cw"><button type="button" class="cw-n" data-cwshift="-7" aria-label="Прошлая неделя">‹</button><div class="cw-g">${week}</div><button type="button" class="cw-n" data-cwshift="7" aria-label="Следующая неделя">›</button></div>
+    <div class="cw-b"><button type="button" class="btn white sm" data-cwtoday>Сегодня</button><button type="button" class="btn white sm" data-cwmonth>Месяц</button></div>${days}`;
+}
+document.addEventListener('click',e=>{const t=e.target;
+  const d=t.closest('[data-cwday]');if(d){selDay=d.dataset.cwday;render();return}
+  const sh=t.closest('[data-cwshift]');if(sh){const x=new Date(selDay+'T12:00');x.setDate(x.getDate()+(+sh.dataset.cwshift));selDay=ds(x);calY=x.getFullYear();calM=x.getMonth();render();return}
+  if(t.closest('[data-cwtoday]')){selDay=todayStr();render();return}
+  if(t.closest('[data-cwmonth]')){calMonth=true;render();return}
+  if(t.closest('[data-cwfeed]')){calMonth=false;render();return}
+  const lh=t.closest('#load-box .ld .w-h h2');if(lh&&isPhone()){lh.closest('.ld').classList.toggle('open');return}});
 function closeEditor(){dpClose();$('ed').hidden=true;editing=null;edReq=null;$('ed-save').textContent='Сохранить'}
 function addExpense(){
   const title=$('e-title').value.trim(),amount=+$('e-amount').value;
@@ -5979,7 +6003,7 @@ document.addEventListener('click',e=>{
   const xcl=t.closest('[data-xcolor]');if(xcl&&canWrite){$('x-color').value=xcl.dataset.xcolor;renderXCats();return}
   const xc=t.closest('[data-xcat]');if(xc&&canWrite){xCat=xc.dataset.xcat;if(xCat==='plastic'&&xKind==='supplies'&&$('x-unit').value==='шт')$('x-unit').value='кг';if(xCat==='kaspi')$('x-unit').value='шт';renderXCats();return}
   const wl=t.closest('[data-wl]');if(wl){go(wl.dataset.wl);return}
-  const bd=t.closest('[data-bday]');if(bd){selDay=bd.dataset.bday;const [y,m]=selDay.split('-').map(Number);if(m-1!==calM){calY=y;calM=m-1}render();setTimeout(()=>{if(matchMedia('(max-width:1060px)').matches)$('dp-title').scrollIntoView({block:'start',behavior:'auto'})},0);return}
+  const bd=t.closest('[data-bday]');if(bd){selDay=bd.dataset.bday;if(isPhone())calMonth=false;const [y,m]=selDay.split('-').map(Number);if(m-1!==calM){calY=y;calM=m-1}render();setTimeout(()=>{if(matchMedia('(max-width:1060px)').matches)$('dp-title').scrollIntoView({block:'start',behavior:'auto'})},0);return}
   const pk=t.closest('[data-pick]');if(pk&&canWrite){edSvc=pk.dataset.pick;renderSvcPick();return}
 });
 ['w-cal','w-office','w-supplies','w-projects'].forEach(id=>$(id).addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.id===id){e.preventDefault();$(id).click()}}));
@@ -7807,6 +7831,28 @@ body>.shell{transition-duration:.25s!important}
 .es-r b.late{color:var(--danger)}.es-r b.ok{color:#1f9d45}.es-r b.soon{color:#ff9500}
 .es-a{display:flex;flex-direction:column;gap:8px}.es-a .btn{width:100%;justify-content:center;min-height:46px;text-decoration:none;display:inline-flex;align-items:center}
 .es-a2{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:8px}
+/* задача 15: календарь лентой на телефоне */
+.cal-feed,.cw-feedb{display:none}
+@media(max-width:600px){
+  .cal-feed:not(.off){display:flex;flex-direction:column;gap:10px}
+  .cal-page:not(.month){display:none!important}
+  .cal-page.month .cw-feedb{display:inline-flex}
+  .cw{display:flex;align-items:center;gap:4px;background:var(--tile);border-radius:16px;padding:6px}
+  .cw-g{flex:1;display:grid;grid-template-columns:repeat(7,1fr);gap:2px}
+  .cw-n{width:28px;height:44px;font-size:22px;color:var(--blue);background:none;border:0}
+  .cw-d{display:flex;flex-direction:column;align-items:center;gap:1px;padding:5px 0;border-radius:12px;background:none;border:0;color:var(--ink)}
+  .cw-d small{font-size:11px;color:var(--muted)}.cw-d b{font:600 17px var(--f)}
+  .cw-d.today b{color:var(--danger)}.cw-d.sel{background:var(--blue)}.cw-d.sel b,.cw-d.sel small{color:#fff}
+  .cw-m{display:flex;gap:2px;height:5px}.cw-m i{width:5px;height:5px;border-radius:50%;background:var(--sc)}.cw-d.sel .cw-m i{background:#fff}
+  .cw-b{display:flex;gap:6px;justify-content:flex-end}
+  .cf-day{background:var(--tile);border-radius:16px;padding:10px 12px;display:flex;flex-direction:column;gap:6px}
+  .cf-day h3{margin:0;font:700 16px var(--f)}.cf-day.today h3{color:var(--danger)}
+  .cf-s{margin:2px 0 0;font:600 11.5px var(--f);text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+  .cf-free{margin:0;color:var(--muted);font-size:13px}
+  /* «Загрузка на неделю» свёрнута, раскрывается нажатием на заголовок */
+  #load-box .ld:not(.open) .ld-g,#load-box .ld:not(.open) [data-capedit],#load-box .ld:not(.open) .w-h h2 .c{display:none}
+  #load-box .ld .w-h h2{cursor:pointer}#load-box .ld .w-h h2::after{content:" ›";color:var(--muted)}#load-box .ld.open .w-h h2::after{content:" ⌄"}
+}
 /* задача 14: настройка нижнего меню */
 .bn-ed{display:flex;flex-direction:column;gap:4px;margin-top:12px;padding-top:12px;border-top:.5px solid var(--sep,rgba(0,0,0,.1))}
 .bn-ed small{color:var(--muted);font-size:12.5px}
