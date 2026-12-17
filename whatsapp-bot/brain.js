@@ -43,8 +43,9 @@ const GREET_GAP = 3 * 24 * 3600e3;
 const ORDER_DAYS = { embroidery: 5 };
 const ORDER_DAYS_DEFAULT = 3;
 export const SERVICE_NAMES = {
-  vinyl: 'Винил на авто', dtf: 'DTF-печать', print3d: '3D-печать', sign3d: '3D-вывеска',
-  embroidery: 'Вышивка', printing: 'Распечатка', polygraphy: 'Полиграфия', other: 'Другое',
+  vinyl: 'Виниловая наклейка', dtf: 'DTF-печать', subl: 'Сублимация', print3d: '3D-печать', sign3d: '3D-вывеска',
+  embroidery: 'Вышивка', printing: 'Распечатка', polygraphy: 'Полиграфия', base: 'Базовые вещи',
+  design: 'Дизайн и макет', delivery: 'Доставка', other: 'Другое',
 };
 
 // Что ИИ-консультант знает о студии. Адрес, график и оплату — дописать.

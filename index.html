@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#e6edff">
 <script>try{if(localStorage.getItem('raz.theme')==='dark'){document.documentElement.classList.add('dark');document.querySelector('meta[name=theme-color]').content='#0a0f25'}}catch(_){}</script>
 <meta name="robots" content="noindex,nofollow">
-<meta name="app-build" content="20261217140000">
+<meta name="app-build" content="20261217160000">
 <link rel="icon" href="favicon.ico?v=3" sizes="48x48">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=3">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=3">
@@ -168,6 +168,10 @@
 .sk-n{border:0;background:none;text-align:left;padding:0;display:flex;flex-direction:column;gap:2px;cursor:pointer;min-width:0;color:var(--ink)}.sk-n b{font:700 15px var(--f)}.sk-n small,.sk-q small{color:var(--muted);font-size:12.5px}
 .sk-q{display:flex;flex-direction:column;align-items:flex-end;text-align:right}.sk-q b{font:700 15px var(--f);white-space:nowrap}.sk-r.low .sk-q b{color:var(--danger)}
 .sk-b{display:flex;gap:6px}.sk-b .btn{background:var(--tile)}
+.sk-seg{display:flex;gap:6px;flex-wrap:wrap;margin:2px 0 10px}.sk-seg button{min-height:36px;padding:0 14px;border-radius:999px;background:var(--tile);font:600 13.5px var(--f);color:var(--ink);border:0;cursor:pointer}.sk-seg button[aria-pressed="true"]{background:var(--blue);color:#fff}.sk-seg em{font-style:normal;opacity:.7;margin-left:3px}
+.sk-szp{margin:0}.sk-n small.warn{color:var(--warn-o,#d97706)}
+.sk-sz{display:flex;gap:5px;flex-wrap:wrap;margin-top:5px}.sk-sz span{display:inline-flex;gap:4px;align-items:center;min-height:24px;padding:0 8px;border-radius:999px;background:var(--tile);font:600 12px var(--f);color:var(--ink)}.sk-sz span i{font-style:normal;color:var(--muted);font-weight:500}.sk-sz span.z{color:var(--danger)}
+.sk-szg{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}.sk-szg label{display:flex;flex-direction:column;gap:4px;font:600 12.5px var(--f);color:var(--muted);text-align:center}.sk-szg input{text-align:center;font:600 15px var(--f);min-width:0;width:100%}
 .sk-2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.sk-f{display:flex;justify-content:space-between;gap:10px;margin-top:4px}
 .ed-x{display:flex;gap:8px;flex-wrap:wrap}.ed-x:empty{display:none}
 .tp-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px}.tp-i{position:relative;display:block;border-radius:14px;overflow:hidden;background:var(--tile);aspect-ratio:1;cursor:pointer}
@@ -630,6 +634,42 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
 .oi-conv{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;background:color-mix(in srgb,var(--ok) 10%,var(--paper));border-radius:12px;padding:9px 12px;font-size:12.5px;color:var(--ink)}
 @media(max-width:600px){.oi-pr{display:grid;grid-template-columns:auto 56px auto auto;justify-content:start;gap:5px 6px}.oi-pr input{min-height:30px;height:30px;width:56px}.oi-pr .bar{grid-column:1/-1;max-width:none;order:9}}
 .oi-add{display:grid;grid-template-columns:minmax(0,1fr) 112px 112px auto;gap:6px;align-items:center}
+.oi-form{display:flex;flex-direction:column;gap:8px;background:var(--tile);border-radius:16px;padding:12px}
+.oi-form[hidden]{display:none}
+.oi-step{font:600 12.5px var(--f);color:var(--muted);margin:2px 2px 0}
+.oi-form .svc-pick button{background:var(--paper)}
+.oi-form .svc-pick button[aria-pressed="true"]{background:var(--blue);color:#fff}
+.oi-pos button small{font:500 11.5px var(--fb);opacity:.7;margin-left:6px}
+.oi-form .oi-add input{background:var(--paper)}
+.oi-form .oi-add{grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto}.oi-form .oi-add .oi-n{grid-column:1/-1}
+.oi-sub select{background:var(--tile)!important;min-height:36px;border:0;border-radius:10px}
+#q-rec-w{background:var(--tile)}#q-rec-w input,#q-rec-w select{background:var(--paper)!important}
+@media(max-width:700px){.pr-rec{display:none}}
+.exp.ic .ic-why{text-align:left;font-weight:500;white-space:normal}
+.oi-form .oi-calc{background:var(--paper)}
+.oi-form .oi-calc input,.oi-form .p3d-in input,.oi-form .p3d-pl button,.oi-form .oc-ch button{background:var(--tile)}
+.oi-form .oc-ch button[aria-pressed="true"],.oi-form .p3d-pl button[aria-pressed="true"]{background:var(--blue)}
+.oi-sub{background:var(--paper);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:7px;font-size:13px}
+.oi-sub[hidden]{display:none}
+.oi-sub h4{margin:0;font:700 13px var(--f);display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.oi-sub .seg2{display:flex;gap:6px;flex-wrap:wrap}
+.oi-sub .seg2 button{min-height:34px;padding:0 12px;border-radius:999px;background:var(--tile);font:600 13px var(--f);color:var(--ink)}
+.oi-sub .seg2 button[aria-pressed="true"]{background:var(--blue);color:#fff}
+.oi-sub .seg2 button small{font:500 11px var(--fb);opacity:.75;margin-left:4px}
+.oi-sub .seg2 button.no{opacity:.45}
+.oiu-r{display:grid;grid-template-columns:minmax(0,1fr) 78px 44px 64px 28px;gap:6px;align-items:center}
+.oiu-r b{font-weight:600;min-width:0;overflow-wrap:anywhere}
+.oiu-r input,.oi-sub select{border:0;background:var(--tile);border-radius:10px;min-height:36px;padding:0 10px;width:100%;min-width:0;font:inherit;color:var(--ink)}
+.oiu-r span{color:var(--muted)}.oiu-r em{font-style:normal;text-align:right;white-space:nowrap}
+.oiu-tot{display:flex;justify-content:space-between;gap:10px;border-top:1px solid var(--line);padding-top:7px;font-weight:600}
+.oi-warn{color:var(--warn-o,#d97706);font-size:12.5px}
+.oi-ct{display:inline-flex;align-items:center;min-height:20px;padding:0 7px;border-radius:999px;font:700 10.5px/1 var(--f);background:color-mix(in srgb,var(--blue) 12%,var(--paper));color:var(--blue);margin:0 5px 2px 0;vertical-align:1px;white-space:nowrap}
+.oi .ot .oi-on{display:block;font-size:12px;color:var(--muted);margin-top:2px}
+.ic-why{display:block;font:500 12px var(--fb);color:var(--muted)}
+.st-box{border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:6px;font-size:13.5px;background:var(--tile)}
+.st-box.done{background:color-mix(in srgb,var(--ok) 9%,var(--paper))}
+.st-box h4{margin:0;font:700 14px var(--f)}.st-box .l{display:flex;justify-content:space-between;gap:10px}.st-box .l span:last-child{font-weight:600;white-space:nowrap}
+.st-box small{color:var(--muted)}
 .oi-add .oi-q span{font-size:11.5px}
 .oi-add input{border:0;background:var(--tile);border-radius:12px;min-height:44px;padding:0 12px;width:100%;min-width:0}
 .oi-add .combo input{padding-right:44px!important}
@@ -667,6 +707,11 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
 .climenu .oi-src{font:600 11px var(--f);padding:2px 7px;border-radius:999px;background:var(--tile);color:var(--muted);margin-left:6px;white-space:nowrap}
 @media(max-width:600px){
   .oi-add{grid-template-columns:minmax(0,1fr) 112px;gap:6px}
+  .oi-form{padding:10px}
+  .oi-form #svc-pick{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -10px;padding:0 10px 2px}
+  .oi-form #svc-pick::-webkit-scrollbar{display:none}
+  .oi-form #svc-pick button{flex:none}
+  .oiu-r{grid-template-columns:minmax(0,1fr) 64px 40px 26px}.oiu-r em{display:none}
   .oi-add .oi-n{grid-column:1/-1}
   .oi-add .btn{grid-column:1/-1;min-height:36px}
   .oi-add input{min-height:40px;border-radius:10px;padding:0 10px}
@@ -2239,10 +2284,10 @@ details.dsec[open]>summary::after{transform:rotate(-135deg);margin-top:4px}
     <div class="w an-hero"><div class="an-ht" id="an-ht"></div><div class="cols" id="an-dyn"></div><p class="an-note" id="an-dyn-n"></p><span hidden><span id="an-dyn-h"></span><span id="an-dyn-c"></span></span></div>
     <div class="an-sum" id="an-sum"></div>
     <div class="an-hl-w"><h2 class="an-sh">Основное</h2><div class="an-hl" id="an-hl"></div></div>
-    <button type="button" class="btn white an-more-b" data-anmore>Подробнее: услуги, клиенты, расходы</button>
+    <button type="button" class="btn white an-more-b" data-anmore>Подробнее: категории, клиенты, расходы</button>
     <div class="an-grid">
       <div class="w an-box"><div class="w-h"><h2>Деньги</h2></div><div class="an-kpis" id="an-kpis"></div></div>
-      <div class="w an-box"><div class="w-h"><h2>Что продаём</h2></div><div class="an-tabs" data-antabs="sell"><button type="button" data-antab="sell:0" aria-selected="true">Услуги</button><button type="button" data-antab="sell:1" aria-selected="false">Позиции</button><button type="button" data-antab="sell:2" aria-selected="false">Kaspi</button><button type="button" data-antab="sell:3" aria-selected="false">Топперы</button></div>
+      <div class="w an-box"><div class="w-h"><h2>Что продаём</h2></div><div class="an-tabs" data-antabs="sell"><button type="button" data-antab="sell:0" aria-selected="true">Категории</button><button type="button" data-antab="sell:1" aria-selected="false">Позиции</button><button type="button" data-antab="sell:2" aria-selected="false">Kaspi</button><button type="button" data-antab="sell:3" aria-selected="false">Топперы</button></div>
         <div data-anpane="sell:0"><div class="hbars" id="an-svc"></div></div>
         <div data-anpane="sell:1" hidden><div class="hbars" id="an-items"></div></div>
         <div data-anpane="sell:2" hidden><div class="hbars" id="an-kaspi"></div><p class="an-note">продано, шт</p></div>
@@ -2428,7 +2473,6 @@ details.dsec[open]>summary::after{transform:rotate(-135deg);margin-top:4px}
         <div class="fld"><label for="f-phone">Телефон</label><input id="f-phone" type="tel" placeholder="+7 7__ ___ __ __"><a class="wa" id="wa" target="_blank" rel="noopener" hidden>Написать в WhatsApp ↗</a></div>
       </div>
       <label class="chk-row legal-row"><input type="checkbox" id="f-legal"> Юрлицо: нужны документы (счёт на оплату)</label>
-      <div class="fld"><span class="lb" id="svc-lb">Услуга</span><div class="svc-pick" id="svc-pick" role="group" aria-labelledby="svc-lb"></div></div>
       <div class="fld" id="custom-wrap" hidden><label for="f-custom">Название услуги *</label><input id="f-custom" autocomplete="off" placeholder="Например: лазерная гравировка"></div>
       <div class="grid2">
         <div class="fld"><label for="f-status">Статус</label><select id="f-status"></select></div>
@@ -2441,6 +2485,9 @@ details.dsec[open]>summary::after{transform:rotate(-135deg);margin-top:4px}
       <div class="fld oi-box"><span class="lb" id="oi-lb">Что сделать: позиции заказа</span>
         <div class="oi-conv" id="oi-conv" hidden></div>
         <div class="oitems" id="oi-list" aria-labelledby="oi-lb"></div>
+        <div class="oi-form" id="oi-form">
+        <span class="oi-step" id="svc-lb">1. Категория</span><div class="svc-pick" id="svc-pick" role="group" aria-labelledby="svc-lb"></div>
+        <span class="oi-step" id="oi-pos-lb">2. Позиция</span><div class="svc-pick oi-pos" id="oi-pos" role="group" aria-labelledby="oi-pos-lb"></div>
         <div class="oi-add" id="oi-add">
           <div class="combo oi-n"><input id="oi-name" autocomplete="off" placeholder="Позиция: футболка, DTF-лист, доставка" aria-label="Название позиции"><button class="combo-btn" type="button" id="oi-name-btn" aria-label="Выбрать из прайса и прошлых заказов" aria-haspopup="listbox" data-x="1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button></div>
           <div class="oi-calc" id="oi-calc" hidden></div>
@@ -2448,6 +2495,9 @@ details.dsec[open]>summary::after{transform:rotate(-135deg);margin-top:4px}
           <div class="suffix oi-p"><input id="oi-price" type="number" step="1" inputmode="numeric" placeholder="Цена" aria-label="Цена за единицу"><span>₸</span></div>
           <div class="suffix oi-q"><input id="oi-qty" type="number" min="0" step="any" inputmode="decimal" placeholder="1" aria-label="Количество"><span id="oi-unit">шт</span></div>
           <button class="btn primary sm" type="button" id="oi-addbtn">Добавить</button>
+        </div>
+        <div class="oi-sub" id="oi-on" hidden></div>
+        <div class="oi-sub" id="oi-use" hidden></div>
         </div>
         <span class="hint" id="oi-hint" hidden></span>
         <div class="oi-tot" id="oi-tot" hidden></div>
@@ -2725,7 +2775,7 @@ details.dsec[open]>summary::after{transform:rotate(-135deg);margin-top:4px}
   <form class="ed-panel wide" id="qed-form" novalidate>
     <div class="ed-head"><h2 id="q-h">Новая позиция</h2><button class="x" type="button" id="qed-close" aria-label="Закрыть">×</button></div>
     <div class="ed-body">
-      <div class="fld"><span class="lb" id="q-svc-lb">Услуга</span><div class="svc-pick" id="q-svc" role="group" aria-labelledby="q-svc-lb"></div></div>
+      <div class="fld"><span class="lb" id="q-svc-lb">Категория</span><div class="svc-pick" id="q-svc" role="group" aria-labelledby="q-svc-lb"></div></div>
       <div class="fld"><label for="q-name">Название *</label><input id="q-name" autocomplete="off" placeholder="Например: наклейка на заднее стекло"></div>
       <div class="fld"><label for="q-desc">Что входит</label><input id="q-desc" autocomplete="off" placeholder="Материал, размер, сроки: плёнка Oracal, до 60×40 см, 1 день"></div>
       <div class="grid2">
@@ -2734,6 +2784,7 @@ details.dsec[open]>summary::after{transform:rotate(-135deg);margin-top:4px}
       </div>
       <div class="fld" id="q-cost-w"><label for="q-cost">Себестоимость за единицу</label><div class="suffix"><input id="q-cost" type="number" min="0" step="any" inputmode="decimal" placeholder="Сколько тратим на 1 шт"><span>₸</span></div>
         <span class="hint">Подставится в заказ во вкладку «Сколько мы потратили».</span></div>
+      <div class="oi-sub" id="q-rec-w" hidden></div>
       <datalist id="units-dl"><option value="шт"><option value="м²"><option value="пог. м"><option value="см²"><option value="лист A4"><option value="лист A3"><option value="принт"><option value="1000 стежков"><option value="заказ"><option value="час"></datalist>
       <div class="calc" id="q-calc" hidden>
         <b style="font:700 14px var(--f)">Расчёт цены за погонный метр</b>
@@ -2795,13 +2846,17 @@ const STATUSES=[
 const ST=Object.fromEntries(STATUSES.map(s=>[s.id,s]));
 const CLOSED=new Set(['done','cancel']);
 const SERVICES=[
-  {id:'vinyl',label:'Винил на авто',unit:'м²'},
+  {id:'vinyl',label:'Виниловая наклейка',unit:'м²'},
   {id:'dtf',label:'DTF-печать',unit:'шт'},
+  {id:'subl',label:'Сублимация',unit:'шт'},
+  {id:'embroidery',label:'Вышивка',unit:'шт'},
   {id:'print3d',label:'3D-печать',unit:'шт'},
   {id:'sign3d',label:'3D-вывеска',unit:'шт'},
-  {id:'embroidery',label:'Вышивка',unit:'шт'},
   {id:'printing',label:'Распечатка',unit:'листов'},
   {id:'polygraphy',label:'Полиграфия',unit:'шт'},
+  {id:'base',label:'Базовые вещи',unit:'шт'},
+  {id:'design',label:'Дизайн и макет',unit:'шт'},
+  {id:'delivery',label:'Доставка',unit:'шт'},
   {id:'kaspi',label:'Kaspi',unit:'шт'},
   {id:'other',label:'Другое',unit:'шт'}
 ];
@@ -2848,11 +2903,48 @@ const LEDGERS={
 let prices=[],pricesLoaded=false,prMode='studio',prSvc='all',prQ='',qEditing=null,qSvc='vinyl',qTiers=[];
 const KASPI_FEE=0.30;
 const qCost=x=>(+x.mat||0)+(+x.work||0)+(+x.extra||0);
+/* ===== категории позиций и состав (16.12): у каждой позиции своя категория, у позиции прайса — состав из расходников склада ===== */
+const ON_CATS=new Set(['dtf','embroidery','subl']); /* нанесение: спрашиваем, на чём нанесли */
+const SIZES=['S','M','L','XL','XXL'];
+const CAT_WORDS=[['subl',/сублимац|кружк/],['delivery',/доставк/],['design',/макет|логотип|дизайн/],['dtf',/dtf|дтф/],['embroidery',/вышив/],
+  ['vinyl',/винил|наклейк|пленк|оракал/],['sign3d',/вывеск|светов[а-я]* короб|лайтбокс/],['polygraphy',/визитк|листовк|флаер|буклет|вкладыш|подарочн[а-я]* карт|полиграф/],
+  ['printing',/распечат|копия|копии|фотобумаг|бумага|^файл|сканир|самоклейк|ламинир|накладн/],
+  ['base',/футболк|худи|свитшот|кепк|поло\b|шоппер|бейсболк|толстовк|лонгслив|халат|фартук|панам/],['print3d',/топпер|3d|3д|своя модель/]];
+/* категория по словам — для старых позиций без категории */
+function guessCat(n,o){const t=String(n||'').toLowerCase().replace(/ё/g,'е');if(!t)return '';
+  /* «футболка с принтом/логотипом» — это нанесение, а не просто вещь */
+  if(/футболк|худи|свитшот|кепк|поло\b|шоппер|бейсболк|толстовк|лонгслив|халат|фартук|панам/.test(t)&&/принт|нанес|печат|логотип|вышив|dtf|дтф|надпис|рисун/.test(t))return /вышив/.test(t)?'embroidery':o&&ON_CATS.has(o.service)?o.service:'dtf';const w=CAT_WORDS.find(([,r])=>r.test(t));return w?w[0]:''}
+function itemCat(i,o){if(!i)return 'other';if(i.cat&&SV[i.cat])return i.cat;
+  const px=i.pid&&prices.find(x=>x.id===i.pid);if(px&&SV[px.svc]&&px.svc!=='other')return px.svc;
+  return guessCat(i.name,o)||(o&&SV[o.service]?o.service:'other')}
+/* доли выручки заказа по категориям позиций (для аналитики и окупаемости станков) */
+function catShares(o){const m=new Map();
+  (o.items||[]).forEach(i=>{const c=itemCat(i,o);m.set(c,(m.get(c)||0)+(+i.price||0)*(+i.qty||0))});
+  const ks=(o.kaspi||[]).reduce((t,l)=>t+(+l.price||0)*(+l.qty||0),0);if(ks||(o.kaspi||[]).length)m.set('kaspi',(m.get('kaspi')||0)+ks);
+  const tot=[...m.values()].reduce((a,b)=>a+b,0);
+  if(!m.size)return new Map([[SV[o.service]?o.service:'other',1]]);
+  if(!tot){const r=new Map();m.forEach((v,k)=>r.set(k,1/m.size));return r}
+  m.forEach((v,k)=>m.set(k,v/tot));return m}
+function orderCats(o){const c=[];(o.items||[]).forEach(i=>{const k=itemCat(i,o);if(!c.includes(k))c.push(k)});if((o.kaspi||[]).length&&!c.includes('kaspi'))c.push('kaspi');
+  if(!c.length)c.push(SV[o.service]?o.service:'other');return c}
+const orderHasCat=(o,c)=>o.service===c||orderCats(o).includes(c);
+/* главная категория заказа — по самой большой сумме; пишется в service, чтобы бот, экран цеха и страница заказа работали как раньше */
+function mainCat(items){const m=new Map();(items||[]).forEach(i=>{const c=itemCat(i);m.set(c,(m.get(c)||0)+(+i.price||0)*(+i.qty||0)+1e-6)});let b=null,v=-1;m.forEach((x,k)=>{if(x>v){v=x;b=k}});return b}
+const oCatLabel=(c,o)=>c==='other'&&o&&o.customService&&!(o.items||[]).length?o.customService:(SV[c]||SV.other).label;
+const catTags=o=>orderCats(o).map(c=>`<span class="oi-ct">${esc(oCatLabel(c,o))}</span>`).join('');
+/* склад: расходники и базовые вещи */
+const stItems=()=>{try{return (fx.stock||{}).items||[]}catch(_){return []}};
+const stItem=id=>stItems().find(x=>x.id===id);
+const sumSizes=z=>Math.round(Object.values(z||{}).reduce((a,b)=>a+(+b||0),0)*1000)/1000;
+/* себестоимость состава на 1 шт: сумма «сколько уходит × цена на складе» */
+function useCost(use){let sum=0;const miss=[];(use||[]).forEach(u=>{const st=stItem(u.sid);if(!st)return;const c=+st.cost||0;if(!c&&+u.per>0)miss.push(st.name);sum+=c*(+u.per||0)});return {sum:Math.round(sum*100)/100,miss}}
+const recipeCost=x=>x&&x.recipe&&x.recipe.length?useCost(x.recipe).sum:0;
+const useTxt=use=>(use||[]).map(u=>{const st=stItem(u.sid);return st?st.name.split(' ')[0].toLowerCase()+(u.size?' '+u.size:'')+' '+money(Math.round((+st.cost||0)*(+u.per||0))):''}).filter(Boolean).join(' + ');
 /* себестоимость единицы по прайсу: поле cost, расчёт винила или старые поля mat/work/extra */
-const unitCostOf=x=>!x?0:x.calc?calcCost(x.calc):x.t3d&&(+x.t3d.g>0||+x.t3d.min>0)?(t3dCost(x.t3d)||{cost:0}).cost:x.cost!=null&&x.cost!==''?+x.cost:qCost(x);
+const unitCostOf=x=>!x?0:recipeCost(x)?recipeCost(x):x.calc?calcCost(x.calc):x.t3d&&(+x.t3d.g>0||+x.t3d.min>0)?(t3dCost(x.t3d)||{cost:0}).cost:x.cost!=null&&x.cost!==''?+x.cost:qCost(x);
 const mkPct=(price,cost)=>cost>0?Math.round((price-cost)/cost*100):null;
 const mkColor=m=>m===null?'--muted':m<50?'--danger':m<100?'--st-prod':'--ok';
-const priceTxt=x=>+x.price===0?'Бесплатно':(x.from?'от ':'')+money(x.price);
+const priceTxt=x=>x.noPrice&&!+x.price?'цена не указана':+x.price===0?'Бесплатно':(x.from?'от ':'')+money(x.price);
 const tiersOf=x=>(x&&x.tiers||[]).filter(t=>t.qty&&t.price!=null&&t.price!=='').map(t=>({qty:+t.qty,price:+t.price})).sort((a,b)=>a.qty-b.qty);
 function tierPrice(x,qty){if(x&&x.calc)return calcPrice(x.calc);let pr=+x.price||0;tiersOf(x).forEach(t=>{if((+qty||1)>=t.qty)pr=t.price});return pr}
 /* винил: себестоимость плёнки + монтажной плёнки за пог. м, плюс наценка */
@@ -3175,7 +3267,7 @@ function dayMarks(day){
 
 /* ---------- фильтры ведомости ---------- */
 function matches(o){
-  if(view.svc!=='all'&&o.service!==view.svc)return false;
+  if(view.svc!=='all'&&!orderHasCat(o,view.svc))return false;
   if(view.day&&!orderOn(o,view.day))return false;
   const f=view.f;
   if(f==='active'&&CLOSED.has(o.status))return false;
@@ -3187,7 +3279,7 @@ function matches(o){
   if(ST[f]&&o.status!==f)return false;
   if(view.q){
     const q=view.q.toLowerCase();
-    const hay=[o.client,o.phone,o.desc,itemsText(o),o.owner,o.notes,'№'+o.num,String(o.num),svcLabel(o.service,o)].join(' ').toLowerCase();
+    const hay=[o.client,o.phone,o.desc,itemsText(o),o.owner,o.notes,'№'+o.num,String(o.num),svcLabel(o.service,o),orderCats(o).map(c=>oCatLabel(c,o)).join(' ')].join(' ').toLowerCase();
     if(!hay.includes(q))return false;
   }
   return true;
@@ -3392,10 +3484,10 @@ function renderHome(){
 function renderOrders(){
   const base=orders.filter(o=>(!view.day||o.deadline===view.day));
   const sel=$('svc-sel');
-  sel.innerHTML=[{id:'all',label:'Все услуги',n:base.filter(o=>!CLOSED.has(o.status)).length},...SERVICES.filter(s=>s.id!=='kaspi').map(s=>({id:s.id,label:s.label,n:base.filter(o=>o.service===s.id&&!CLOSED.has(o.status)).length}))]
+  sel.innerHTML=[{id:'all',label:'Все категории',n:base.filter(o=>!CLOSED.has(o.status)).length},...SERVICES.filter(s=>s.id!=='kaspi').map(s=>({id:s.id,label:s.label,n:base.filter(o=>orderHasCat(o,s.id)&&!CLOSED.has(o.status)).length}))]
     .map(i=>`<option value="${i.id}"${view.svc===i.id?' selected':''}>${esc(i.label)}${i.n?' ('+i.n+')':''}</option>`).join('');
   sel.classList.toggle('on',view.svc!=='all');
-  const b2=base.filter(o=>view.svc==='all'||o.service===view.svc);
+  const b2=base.filter(o=>view.svc==='all'||orderHasCat(o,view.svc));
   const items=[{id:'active',label:'Активные',n:b2.filter(o=>!CLOSED.has(o.status)).length},{id:'all',label:'Все',n:b2.length},
     {id:'overdue',label:'Просрочено',n:b2.filter(isOverdue).length,c:'--danger'},{id:'stuck',label:'Застряли',n:b2.filter(isStuck).length,c:'--warn-o'},{id:'debt',label:'С долгом',n:b2.filter(o=>debtOf(o)).length,c:'--sky'},
     ...STATUSES.map(s=>({id:s.id,label:s.label,n:b2.filter(o=>o.status===s.id).length,c:s.c}))];
@@ -3426,7 +3518,7 @@ function renderOrders(){
     return `<div class="row item${CLOSED.has(o.status)?' closed':''}${urg?' urg-'+urg:''}" data-id="${esc(o.id)}" tabindex="0">
       <div class="cell num">${numTxt(o)}${receivedOf(o)?`<small>получен ${fmtDate(receivedOf(o))}</small>`:''}</div>
       <div class="cell c-client"><span class="cc-h"><b>${esc(o.client)}</b>${canWrite&&waLink(o.phone)&&!isKaspiLedger(o)?sendLinkBtn(o.id):''}</span><small>${esc(sub)}</small></div>
-      <div class="cell c-svc"><b>${esc(svcLabel(o.service,o))}${esc(qty)}</b><small>${esc(itemsText(o)||o.desc||'')}</small></div>
+      <div class="cell c-svc"><b>${catTags(o)}${esc(qty.replace(/^ · /,''))}</b><small>${esc(itemsText(o)||o.desc||'')}</small></div>
       <div class="cell due"><b class="${due.cls}">${o.deadline?fmtRange(o.deadlineFrom,o.deadline):'—'}</b><small class="${due.cls}">${due.txt}</small></div>
       <div class="c-status"><span class="st-w" style="--sc:var(${s.c})"><select class="st" data-id="${esc(o.id)}" aria-label="Статус заказа №${o.num}" ${canWrite?'':'disabled'}>${STATUSES.map(x=>`<option value="${x.id}" data-c="${x.c}"${x.id===s.id?' selected':''}>${x.label}</option>`).join('')}</select></span>${stuckWhy(o)?`<span class="stuck" title="Заказ застрял: передвиньте статус">${esc(stuckWhy(o))}</span>`:''}${stCmBtn(o)}</div>
       <div class="cell money"><b>${o.price?money(o.price):'—'}</b>${pay}${(o.expenses||[]).length||(o.kaspi||[]).length||itemsCost(o.items)?`<small>прибыль ${money((+o.price||0)-costOf(o))}</small>`:''}</div>
@@ -3759,14 +3851,14 @@ function renderPrices(){
   const svcN=new Set(prices.map(x=>x.svc)).size,hidN=prices.filter(x=>x.hidden).length;
   const last=prices.reduce((m,x)=>Math.max(m,x.updatedAt||0),0);
   $('pr-kpi').innerHTML=`<div class="kpi"><span>Позиций в прайсе</span><b>${prices.length}</b><small>${hidN?hidN+' скрыто от клиентов':'все видны клиентам'}</small></div>
-    <div class="kpi"><span>Услуг с ценами</span><b>${svcN} из ${SERVICES.length}</b><small>${SERVICES.filter(sv=>!prices.some(x=>x.svc===sv.id)).map(sv=>sv.label).slice(0,3).join(', ')||'все услуги заполнены'}${SERVICES.filter(sv=>!prices.some(x=>x.svc===sv.id)).length?' ещё без цен':''}</small></div>
+    <div class="kpi"><span>Категорий с ценами</span><b>${svcN} из ${SERVICES.length}</b><small>${SERVICES.filter(sv=>!prices.some(x=>x.svc===sv.id)).map(sv=>sv.label).slice(0,3).join(', ')||'все категории заполнены'}${SERVICES.filter(sv=>!prices.some(x=>x.svc===sv.id)).length?' ещё без цен':''}</small></div>
     <div class="kpi"><span>Прайс обновлён</span><b>${last?new Date(last).toLocaleDateString('ru-RU',{day:'numeric',month:'short'}):'—'}</b><small>последнее изменение цены</small></div>`;
   /* задача 8: напоминание — услуги без цен и давно не обновлявшийся прайс */
-  {const miss=SERVICES.filter(sv=>sv.id!=='other'&&!prices.some(x=>x.svc===sv.id)).map(sv=>sv.label),old=last?Math.floor((Date.now()-last)/864e5):0;
+  {const miss=SERVICES.filter(sv=>!['other','base'].includes(sv.id)&&!prices.some(x=>x.svc===sv.id)).map(sv=>sv.label),old=last?Math.floor((Date.now()-last)/864e5):0;
    const w=[miss.length?'Нет цен: '+miss.join(', ')+'. Аня не сможет назвать клиенту цену, а КП соберётся без них.':'',old>=30?'Прайс не обновлялся '+old+' '+plural(old,'день','дня','дней')+': проверьте, не подорожали ли материалы.':''].filter(Boolean);
    if(w.length&&pricesLoaded)$('pr-kpi').insertAdjacentHTML('beforeend',`<div class="data-warn" style="grid-column:1/-1">${w.map(esc).join('<br>')}</div>`)}
   $('pr-kpi').hidden=client;
-  $('pr-chips').innerHTML=[['all','Все услуги',vis.length],...SERVICES.map(s=>[s.id,s.label,vis.filter(x=>x.svc===s.id).length])].map(([id,l,n])=>`<button type="button" class="chip${prSvc===id?' on':''}${!n&&prSvc!==id?' zero':''}" data-prsvc="${id}">${esc(l)} <em>${n}</em></button>`).join('');
+  $('pr-chips').innerHTML=[['all','Все категории',vis.length],...SERVICES.map(s=>[s.id,s.label,vis.filter(x=>x.svc===s.id).length])].map(([id,l,n])=>`<button type="button" class="chip${prSvc===id?' on':''}${!n&&prSvc!==id?' zero':''}" data-prsvc="${id}">${esc(l)} <em>${n}</em></button>`).join('');
   const rows=vis.filter(x=>(prSvc==='all'||x.svc===prSvc)&&(!q||[x.name,x.desc,svcLabel(x.svc),x.notes].join(' ').toLowerCase().includes(q)));
   const list=$('pr-list');list.className='prices'+(client?' client':'');
   if(!pricesLoaded){list.innerHTML='<div class="empty"><h3>Подключаемся к базе…</h3></div>';return}
@@ -3778,7 +3870,7 @@ function renderPrices(){
       return `<button type="button" class="prow item" data-qopen="${esc(x.id)}">
         <div class="cell c-n"><b>${esc(x.name)}${x.hidden&&!client?'<span class="hid">скрыто</span>':''}</b>${x.desc?`<small style="white-space:normal">${esc(x.desc)}</small>`:''}</div>
         <div class="unit">${esc(x.unit||'шт')}</div>
-        <div class="pr"><b>${x.calc?'от '+money(calcMin(x.calc)):priceTxt(x)}</b>${!client&&x.t3d&&!x.calc3d?((+x.t3d.g>0||+x.t3d.min>0)?`<small>себестоимость ≈ ${money(Math.round(unitCostOf(x)*10)/10)}: ${fmtQty(+x.t3d.g||0)} г, ${fmtQty(+x.t3d.min||0)} мин</small>`:x.cost!=null&&x.cost!==''?`<small>себестоимость ${money(+x.cost)}</small>`:'<small class="warn">себестоимость: впишите сумму или граммы и минуты на 1 шт</small>'):''}${x.calc3d?`<small>по расчёту: пластик из закупок + принтер ${money(x.calc3d.hour)}/ч, наценка ${x.calc3d.markup}%</small>`:''}${!client&&!x.calc&&!x.calc3d&&!x.t3d&&unitCostOf(x)?`<small>себестоимость ${money(unitCostOf(x))}</small>`:''}${x.calc?`<small>плёнка ${x.calc.vinyl.map(money).join(' / ')} + монтажная ${x.calc.mount.map(money).join(' / ')}, наценка ${x.calc.markup}%</small>`:''}${tiers.map(t=>`<small>при заказе от ${t.qty} шт: ${money(t.price)}</small>`).join('')}</div>
+        <div class="pr"><b>${x.calc?'от '+money(calcMin(x.calc)):priceTxt(x)}</b>${!client&&x.t3d&&!x.calc3d?((+x.t3d.g>0||+x.t3d.min>0)?`<small>себестоимость ≈ ${money(Math.round(unitCostOf(x)*10)/10)}: ${fmtQty(+x.t3d.g||0)} г, ${fmtQty(+x.t3d.min||0)} мин</small>`:x.cost!=null&&x.cost!==''?`<small>себестоимость ${money(+x.cost)}</small>`:'<small class="warn">себестоимость: впишите сумму или граммы и минуты на 1 шт</small>'):''}${x.calc3d?`<small>по расчёту: пластик из закупок + принтер ${money(x.calc3d.hour)}/ч, наценка ${x.calc3d.markup}%</small>`:''}${!client&&!x.calc&&!x.calc3d&&!x.t3d&&unitCostOf(x)?`<small>себестоимость ${money2(unitCostOf(x))}${(x.recipe||[]).length?'<span class="pr-rec">: '+esc(useTxt(x.recipe))+'</span>':''}</small>`:''}${x.calc?`<small>плёнка ${x.calc.vinyl.map(money).join(' / ')} + монтажная ${x.calc.mount.map(money).join(' / ')}, наценка ${x.calc.markup}%</small>`:''}${tiers.map(t=>`<small>при заказе от ${t.qty} шт: ${money(t.price)}</small>`).join('')}</div>
       </button>`}).join('')}</section>`).join('');
 }
 function prText(){
@@ -3788,7 +3880,13 @@ function prText(){
       (x.tiers||[]).filter(r=>r.qty&&r.price).sort((a,b)=>a.qty-b.qty).forEach(r=>{t+='   при заказе от '+r.qty+' шт: '+money(r.price)+'\n'})})});
   return t+'\nInstagram: @raz.brandstudio';
 }
-function renderQSvc(){$('q-svc').innerHTML=SERVICES.map(s=>`<button type="button" data-qsvc="${s.id}" aria-pressed="${qSvc===s.id}" ${canWrite?'':'disabled'}>${esc(s.label)}</button>`).join('');if($('q-t3d'))qtShow()}
+function renderQSvc(){$('q-svc').innerHTML=SERVICES.map(s=>`<button type="button" data-qsvc="${s.id}" aria-pressed="${qSvc===s.id}" ${canWrite?'':'disabled'}>${esc(s.label)}</button>`).join('');if($('q-t3d'))qtShow();renderQRec()}
+/* состав позиции прайса: из каких расходников склада она состоит (на 1 шт) */
+let qRec=[];
+const qRecOn=()=>!NO_USE.has(qSvc)&&!qCalc&&!qCalc3d;
+function renderQRec(){const w=$('q-rec-w');if(!w)return;const on=qRecOn()&&(qRec.length||stCons().length);w.hidden=!on;
+  if(on)w.innerHTML=useBlock(qRec,esc($('q-unit').value.trim()||'шт'),'qr','','считается сама по ценам склада, подставится в заказ');
+  if($('q-cost-w')&&qRecOn()&&qRec.length)$('q-cost-w').hidden=true}
 function openQ(id){
   qEditing=id;applyRoleWrite();const x=id==='new'?{svc:prSvc!=='all'?prSvc:'vinyl',unit:'шт',cost:{}}:prices.find(r=>r.id===id);if(!x)return;
   $('q-h').textContent=id==='new'?'Новая позиция':x.name;
@@ -3796,10 +3894,10 @@ function openQ(id){
   $('q-name').value=x.name||'';$('q-desc').value=x.desc||'';$('q-price').value=x.price??'';$('q-unit').value=x.unit||'шт';$('q-from').checked=!!x.from;
 
   $('q-hidden').checked=!!x.hidden;$('q-notes').value=x.notes||'';
-  qTiers=(x.tiers||[]).filter(t=>t.qty&&t.price!=null).map(t=>({qty:t.qty,price:t.price}));renderQTiers();
+  qTiers=(x.tiers||[]).filter(t=>t.qty&&t.price!=null).map(t=>({qty:t.qty,price:t.price}));renderQTiers();qRec=(x.recipe||[]).map(r=>({...r}));
   qCalc=x.calc?{...x.calc}:null;$('q-calc').hidden=!qCalc;qCalc3d=x.calc3d?{...x.calc3d}:null;$('q-calc3d').hidden=!qCalc3d;$('q-cost-w').hidden=!!qCalc||!!qCalc3d;
   if(qCalc3d){$('q3-mk').value=qCalc3d.markup??250;$('q3-hr').value=qCalc3d.hour??PRINTER_HOUR;q3Res()}
-  $('qt-g').value=x.t3d&&x.t3d.g!=null?x.t3d.g:'';$('qt-min').value=x.t3d&&x.t3d.min!=null?x.t3d.min:'';qtShow();
+  $('qt-g').value=x.t3d&&x.t3d.g!=null?x.t3d.g:'';$('qt-min').value=x.t3d&&x.t3d.min!=null?x.t3d.min:'';qtShow();renderQRec();
   $('q-cost').value=x.calc?'':(x.cost!=null&&x.cost!==''?x.cost:(qCost(x)||''));
   if(qCalc){$('qc-v').value=qCalc.vinyl.join(', ');$('qc-m').value=qCalc.mount.join(', ');$('qc-mk').value=qCalc.markup;$('qc-roll').value=qCalc.roll||126;qcRes()}
   $('q-meta').textContent=x.updatedAt?'Цена обновлена '+new Date(x.updatedAt).toLocaleDateString('ru-RU',{day:'numeric',month:'long',year:'numeric'}):'';
@@ -3811,7 +3909,7 @@ let qCalc=null,qCalc3d=null;
 /* граммы и минуты печати на 1 шт — для 3D-позиций (топперы, брелоки…), кроме «3D-печати своей модели» */
 const qtOn=()=>P3D_SVC.has(qSvc)&&!qCalc3d;
 const readQt=()=>({g:$('qt-g').value===''?null:Math.max(0,+$('qt-g').value),min:$('qt-min').value===''?null:Math.max(0,+$('qt-min').value)});
-function qtShow(){const on=qtOn();$('q-t3d').hidden=!on;const t=readQt(),has=on&&(+t.g>0||+t.min>0);$('q-cost-w').hidden=!!qCalc||!!qCalc3d||has;if(on)qtRes()}
+function qtShow(){const on=qtOn();$('q-t3d').hidden=!on;const t=readQt(),has=on&&(+t.g>0||+t.min>0);$('q-cost-w').hidden=!!qCalc||!!qCalc3d||has||qRecOn()&&qRec.length>0;if(on)qtRes()}
 function qtRes(){const t=readQt(),c=t3dCost(t);
   $('qt-res').textContent=c?`≈ ${money(Math.round(c.cost*100)/100)} за 1 шт: ${fmtQty(+t.g||0)} г × ${ppgTxt(c.ppg)} ₸ (${c.noPl?'закупок пластика пока нет':c.pl}) + ${fmtQty(+t.min||0)} мин работы принтера по ${money(c.hr)}/ч. В заказе пластик берётся по цвету.`
     :'Необязательно. Можно вписать готовую себестоимость за 1 шт ниже. Или граммы и минуты печати (время стола ÷ штук на столе), тогда она будет считаться сама.'}
@@ -3840,8 +3938,9 @@ async function saveQ(e){
     ...(qCalc&&readQCalc()?{calc:readQCalc(),price:calcMin(readQCalc())}:{cost:$('q-cost').value===''?null:Math.max(0,+$('q-cost').value)}),
     ...(qCalc3d?{calc3d:readQ3(),cost:null}:{}),
     ...(qtOn()?{t3d:readQt()}:{}),
+    recipe:qRecOn()?qRec.filter(r=>r.sid&&stItem(r.sid)).map(r=>({sid:r.sid,per:Math.max(0,+r.per||0)})):[],
     tiers:qTiers.filter(t=>+t.qty>1&&$('q-tiers')&&t.price!==''&&+t.price>=0).map(t=>({qty:+t.qty,price:+t.price})).sort((a,b)=>a.qty-b.qty),
-    hidden:$('q-hidden').checked,notes:$('q-notes').value.trim(),updatedAt:Date.now()};
+    hidden:$('q-hidden').checked,notes:$('q-notes').value.trim(),noPrice:false,updatedAt:Date.now()};
   const btn=$('q-save');btn.disabled=true;
   try{
     if(qEditing==='new')await db.collection('prices').doc().set({...d,createdAt:Date.now(),order:Date.now()});else await db.doc('prices/'+qEditing).update(d);
@@ -3954,10 +4053,67 @@ async function saveP(e){
 async function delP(){try{await db.doc('projects/'+pEditing).delete();closeP();toast('Проект удалён')}catch(er){showErr('p-err',handleWriteError(er))}}
 
 /* ---------- редактор заказа ---------- */
+/* форма позиции: 1. категория → 2. позиция из прайса этой категории → состав и «на чём нанесли» */
+let oiUse=null,oiOn=null,oiBase=null;
+const NO_USE=new Set(['design','delivery','kaspi','base']);
+const money2=n=>(Math.round((+n||0)*100)/100).toLocaleString('ru-RU')+' ₸';
+const stBase=()=>stItems().filter(x=>x.kind==='base');
+const stCons=()=>stItems().filter(x=>x.kind!=='base');
+const prCand=(x,src)=>({name:x.name,price:x.calc?calcMin(x.calc):+x.price||0,unit:x.unit||'шт',src,pid:x.id,tiers:tiersOf(x),from:!!x.from||!!x.calc||!!x.calc3d,calc:x.calc||null,calc3d:x.calc3d||null});
+/* категория заказа для совместимости (бот, экран цеха, старые отчёты): главная по сумме позиций */
+function edService(){return edItems.length?mainCat(edItems):edK.length?'kaspi':(edOrig&&SV[edOrig.service]?edOrig.service:'other')}
 function renderSvcPick(){
   $('svc-pick').innerHTML=SERVICES.filter(s=>s.id!=='kaspi').map(s=>`<button type="button" data-pick="${s.id}" aria-pressed="${edSvc===s.id}" ${canWrite?'':'disabled'}>${esc(s.label)}</button>`).join('');
-  $('custom-wrap').hidden=edSvc!=='other';
+  $('custom-wrap').hidden=!(edOrig&&edOrig.customService&&!edItems.length);
+  $('oi-form').hidden=!canWrite;
+  renderOiPos();renderOiOn();renderOiUse();
   if($('oi-p3d'))renderOiP3d();
+}
+const szBtns=(st,cur,attr)=>SIZES.map(z=>{const n=+((st.sizes||{})[z])||0;return `<button type="button" ${attr}="${z}" aria-pressed="${cur===z}"${n>0?'':' class="no"'}>${z}<small>${fmtQty(n)}</small></button>`}).join('');
+function renderOiPos(){
+  const w=$('oi-pos');if(!w)return;
+  const list=prSorted().filter(x=>x.svc===edSvc);
+  const pr=list.map(x=>`<button type="button" data-oipos="${esc(x.id)}" aria-pressed="${!!oiPick&&oiPick.pid===x.id}">${esc(x.name)}<small>${+x.price?esc(priceTxt(x)):x.calc||x.calc3d?'расчёт':''}</small></button>`).join('');
+  const bs=edSvc==='base'?stBase().map(x=>`<button type="button" data-oibase="${esc(x.id)}" aria-pressed="${!!oiBase&&oiBase.sid===x.id}">${esc(x.name)}<small>${fmtQty(sumSizes(x.sizes))} шт</small></button>`).join(''):'';
+  w.innerHTML=pr+bs+`<button type="button" data-oipos="" aria-pressed="${!oiPick&&!oiBase&&!!$('oi-name').value.trim()}">+ своё название</button>`;
+}
+function renderOiOn(){
+  const w=$('oi-on');if(!w)return;
+  if(edSvc==='base'&&oiBase){const st=stItem(oiBase.sid);if(!st){w.hidden=true;w.innerHTML='';return}
+    w.hidden=false;w.innerHTML=`<h4>Размер: ${esc(st.name)}</h4><div class="seg2">${szBtns(st,oiBase.size,'data-oibsz')}</div>`;return}
+  /* у кружки сама вещь уже в составе — спрашивать «на чём» не нужно */
+  const blank=(oiUse||[]).some(r=>{const st=stItem(r.sid);return st&&/^шт/.test(st.unit||'шт')&&+r.per>=1});
+  const show=ON_CATS.has(edSvc)&&!blank&&!(oiEditId&&edItems.some(i=>i.id===oiEditId&&i.link));
+  w.hidden=!show;if(!show){w.innerHTML='';return}
+  const t=oiOn&&oiOn.t,b=stBase();
+  let h=`<h4>На чём нанесли</h4><div class="seg2"><button type="button" data-oion="client" aria-pressed="${t==='client'}">Вещь клиента</button><button type="button" data-oion="ours" aria-pressed="${t==='ours'}">Наша вещь со склада</button></div>`;
+  if(t==='ours'){
+    if(!b.length)h+=`<span class="hint">На складе пока нет базовых вещей. Добавьте их: «Закупки» → «Склад» → «Базовые вещи».</span>`;
+    else{h+=`<div class="seg2">${b.map(x=>`<button type="button" data-oionsid="${esc(x.id)}" aria-pressed="${oiOn.sid===x.id}">${esc(x.name)}<small>${fmtQty(sumSizes(x.sizes))}</small></button>`).join('')}</div>`;
+      const st=oiOn.sid&&stItem(oiOn.sid);
+      if(st)h+=`<div class="seg2">${szBtns(st,oiOn.size,'data-oionsz')}</div><span class="hint">Вещь добавится отдельной строкой «Базовые вещи»${+st.sell?' по '+esc(money(st.sell)):''} и спишется со склада.</span>`}
+  }
+  w.innerHTML=h;
+}
+/* редактор состава (в заказе и в прайсе): строки «расходник — сколько на 1 шт — цена», выбор нового со склада, итог */
+function useBlock(u,un,pre,sub,totNote){
+  const cons=stCons(),c=useCost(u);
+  const rows=u.map((r,k)=>{const st=stItem(r.sid);
+    if(!st)return `<div class="oiu-r"><b>Расходник убран со склада</b><span></span><span></span><em></em><button class="tdel" type="button" data-${pre}rm="${k}" aria-label="Убрать">×</button></div>`;
+    return `<div class="oiu-r"><b>${esc(st.name)}</b><input type="number" min="0" step="any" inputmode="decimal" data-${pre}per="${k}" value="${esc(r.per??'')}" aria-label="Сколько ${esc(st.name)} на 1 ${un}"><span>${esc(st.unit||'шт')}</span><em>${+st.cost?money2(+st.cost*(+r.per||0)):'нет цены'}</em><button class="tdel" type="button" data-${pre}rm="${k}" aria-label="Убрать ${esc(st.name)}">×</button></div>`}).join('');
+  const free=cons.filter(x=>!u.some(r=>r.sid===x.id));
+  return `<h4><span>Состав на 1 ${un}</span>${sub?`<span style="font-weight:500;color:var(--muted)">${sub}</span>`:''}</h4>${rows||'<span class="hint">Состава нет. Добавьте расходники со склада, и себестоимость посчитается сама.</span>'}
+    ${free.length?`<select data-${pre}add aria-label="Добавить расходник"><option value="">+ расходник со склада</option>${free.map(x=>`<option value="${esc(x.id)}">${esc(x.name)}${+x.cost?' · '+esc(money2(x.cost))+' за '+esc(x.unit||'шт'):' · без цены'}</option>`).join('')}</select>`:cons.length?'':'<span class="hint">На складе пока нет расходников: добавьте их в «Закупки» → «Склад».</span>'}
+    ${u.length?`<div class="oiu-tot"><span>Себестоимость 1 ${un}${totNote?`<small class="ic-why">${totNote}</small>`:''}</span><span>${money2(c.sum)}</span></div>`:''}
+    ${c.miss.length?`<span class="oi-warn">Нет цены на складе: ${esc(c.miss.join(', '))}. Впишите её в «Закупки» → «Склад», иначе себестоимость будет занижена.</span>`:''}`;
+}
+function renderOiUse(){
+  const w=$('oi-use');if(!w)return;
+  const u=oiUse||[];
+  const show=!NO_USE.has(edSvc)&&!oiCalc&&(u.length||stCons().length);
+  w.hidden=!show;if(!show){w.innerHTML='';return}
+  const fromPr=oiPick&&prices.some(x=>x.id===oiPick.pid&&(x.recipe||[]).length);
+  w.innerHTML=useBlock(u,esc($('oi-unit').textContent||'шт'),'oiu',fromPr?'из прайса, можно поправить':'расход со склада','');
 }
 let edScrollReset=new Set();
 function setTab(t){
@@ -3992,7 +4148,14 @@ function renderItemCosts(){
   if(keep&&L.contains(ae)){L.querySelectorAll('[data-icsum]').forEach(el=>{const i=edItems.find(x=>x.id===el.dataset.icsum);if(i)el.textContent=money((+i.cost||0)*(+i.qty||0))});return}
   L.innerHTML=edItems.map(i=>`<div class="exp ic"><b>${esc(i.name)}<small>${i.p3d?(i.p3d.u?'3D на 1 '+esc(i.unit||'шт')+': ':'3D: ')+fmtQty(i.p3d.g)+' г'+(i.p3d.pl?' '+esc(i.p3d.pl):'')+', '+(+i.p3d.h<1?fmtQty(Math.round(i.p3d.h*600)/10)+' мин':fmtQty(i.p3d.h)+' ч')+' печати · ':''}${fmtQty(i.qty)} ${esc(i.unit||'шт')} ×</small></b>
     <div class="suffix ic-in"><input type="number" min="0" step="any" inputmode="decimal" data-icost="${esc(i.id)}" value="${i.cost!=null&&i.cost!==''?esc(i.cost):''}" placeholder="0" aria-label="Себестоимость за единицу: ${esc(i.name)}" ${canWrite?'':'disabled'}><span>₸</span></div>
-    <span data-icsum="${esc(i.id)}">${money((+i.cost||0)*(+i.qty||0))}</span></div>`).join('');
+    <span data-icsum="${esc(i.id)}">${money((+i.cost||0)*(+i.qty||0))}</span>${(i.use||[]).length?`<span class="ic-why" style="grid-column:1/-1">${i.link?'вещь со склада: ':'состав: '}${esc(useTxt(i.use))}${useCost(i.use).miss.length?` · <span class="oi-warn">нет цены: ${esc(useCost(i.use).miss.join(', '))}</span>`:''}</span>`:''}</div>`).join('')+stBoxHtml();
+}
+/* блок «Списано со склада» / «Спишется при «Производство»» на вкладке расходов */
+function stBoxHtml(){
+  const o=edOrig||{},used=editing!=='new'&&o.stockUsed||{},done=Object.keys(used).length>0;
+  const m=done?used:orderNeed({items:edItems,status:'prod'});const keys=Object.keys(m);if(!keys.length)return '';
+  const rows=keys.map(k=>{const [sid,size]=k.split('|'),st=stItem(sid);return `<div class="l"><span>${esc(st?st.name:'убрано со склада')}${size?', '+esc(size):''}</span><span>${fxN(m[k])} ${esc(st?st.unit||'шт':'')}</span></div>`}).join('');
+  return `<div class="st-box${done?' done':''}" style="margin-top:8px"><h4>${done?'Списано со склада':'Спишется со склада'}</h4>${rows}<small>${done?(o.stockAt?'Обновлено '+esc(new Date(o.stockAt).toLocaleString('ru-RU',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}))+'. ':'')+'Если заказ отменить или удалить, всё вернётся на склад; при правке позиций спишется разница.':'Когда заказ перейдёт в «Производство». При отмене вернётся на склад.'}</small></div>`;
 }
 function updateRest(){
   const price=+$('f-price').value||0,paid=+$('f-paid').value||0,rest=Math.max(0,price-paid);
@@ -4006,7 +4169,7 @@ function openEditor(id,preset={}){
   $('ed-save').textContent='Сохранить';edReq=id==='new'&&preset.req?preset.req:null;reqAskReject=false;renderReqBox();
   if(!o)return;
   $('ed-title').textContent=id==='new'?'Новый заказ':o.num?'Заказ № '+String(o.num).padStart(3,'0'):'Заказ из таблицы';
-  $('f-client').value=o.client||'';$('f-phone').value=o.phone||'';edSvc=SV[o.service]?o.service:'other';
+  $('f-client').value=o.client||'';$('f-phone').value=o.phone||'';edSvc=(o.items||[]).length?mainCat(o.items):SV[o.service]&&o.service!=='kaspi'?o.service:'other';if(edSvc==='kaspi')edSvc='other';
   $('f-custom').value=o.customService||'';
   edExp=(o.expenses||[]).map(e=>({...e}));edFiles=(o.files||[]).map(f=>({...f}));edFilesOrig=edFiles.map(f=>f.id);askFile=null;
   $('e-title').value='';$('e-amount').value='';
@@ -4055,7 +4218,7 @@ function quickOrder(){
     <datalist id="qo-cl">${[...new Set(orders.map(o=>o.client).filter(Boolean))].slice(0,300).map(n=>`<option value="${esc(n)}">`).join('')}</datalist>
     <div class="fld"><label for="qo-phone">Телефон</label><input id="qo-phone" type="tel" placeholder="+7 7__ ___ __ __"></div>
     <div id="qo-rep"></div>
-    <div class="fld"><label for="qo-svc">Услуга</label><select id="qo-svc">${SERVICES.filter(x=>x.id!=='kaspi').map(x=>`<option value="${x.id}"${x.id===(view.svc!=='all'?view.svc:'')?' selected':''}>${esc(x.label)}</option>`).join('')}</select></div>
+    <div class="fld"><label for="qo-svc">Категория</label><select id="qo-svc">${SERVICES.filter(x=>x.id!=='kaspi').map(x=>`<option value="${x.id}"${x.id===(view.svc!=='all'?view.svc:'')?' selected':''}>${esc(x.label)}</option>`).join('')}</select></div>
     <div class="fld"><label for="qo-price">Сумма, ₸</label><input id="qo-price" type="number" min="0" inputmode="numeric" placeholder="можно потом"></div>
     <div class="sk-f qo-f"><button class="btn white sm" type="button" data-qofull>Полная форма</button><button class="btn primary sm" type="button" data-qosave>Создать</button></div>`,'Срок поставится через 3 дня, его можно поменять в заказе.');
   const upd=()=>{const nm=$('qo-name').value.trim().toLowerCase(),ph=$('qo-phone').value.replace(/\D/g,'').slice(-10);
@@ -4192,7 +4355,7 @@ function orderLines(o){
   const nm=svcLabel(o.service,o),d=String(o.desc||'').trim();
   return [{name:(d?nm+': '+d:nm).slice(0,240),qty:1,unit:'усл.',price:p}];
 }
-const invLines=()=>orderLines({items:edItems,price:$('f-price').value,service:edSvc,customService:$('f-custom').value.trim(),desc:$('f-desc').value});
+const invLines=()=>orderLines({items:edItems,price:$('f-price').value,service:edService(),customService:edItems.length?'':$('f-custom').value.trim(),desc:$('f-desc').value});
 const r2=n=>Math.round((+n||0)*100)/100;
 const lineSum=l=>r2(l.price*l.qty);
 const linesTot=L=>r2(L.reduce((s,l)=>s+lineSum(l),0));
@@ -4854,7 +5017,7 @@ function renderAnalytics(){
     const bw=[...rows].sort((a,b)=>b.v-a.v)[0];$('an-wk-n').textContent=bw&&bw.v?'Лучшая неделя: '+bw.l+', '+money(bw.v)+'.':'';
   }
   /* услуги */
-  const svc=new Map();os.forEach(o=>bump(svc,svcLabel(o.service,o),+o.price||0));
+  const svc=new Map();os.forEach(o=>catShares(o).forEach((sh,c)=>bump(svc,oCatLabel(c,o),(+o.price||0)*sh))); /* сумма заказа делится по категориям его позиций */
   $('an-svc').innerHTML=hbars(topN(svc,8).map(r=>({...r,s:r.n?r.n+' '+plural(r.n,'заказ','заказа','заказов'):'',tip:`${r.l}: ${money(r.v)}${r.n?', '+r.n+' '+plural(r.n,'заказ','заказа','заказов'):''}`})));
   /* позиции заказов */
   const itm=new Map();os.forEach(o=>(o.items||[]).forEach(i=>{const sh=o.__share??1,q=(+i.qty||0)*sh,sum=(+i.price||0)*q;const e=bump(itm,(i.name||'').trim()||'Без названия',sum,q);e.u=i.unit||'шт'}));
@@ -4926,7 +5089,7 @@ function anHero({os,rev,prof,net,from,to,ym0,perTxt,svc,wd}){
     const ac=nOrd(os)?rev/nOrd(os):0,pa=nOrd(po)?prev/nOrd(po):0,ga=pct(ac,pa);
     if(ga!=null&&os.length)H.push({c:'#34c759',t:'Средний чек',x:ga>=0?`Средний чек вырос на ${ga}%: сейчас ${money(ac)} на заказ.`:`Средний чек снизился на ${Math.abs(ga)}%: сейчас ${money(ac)} на заказ.`,v:bars(ac,pa,money(ac),money(pa),'#34c759')});}
   const top=[...svc.entries()].sort((a,b)=>b[1].v-a[1].v)[0];
-  if(top&&rev)H.push({c:'#007aff',t:'Главная услуга',x:`Больше всего приносит «${top[0]}»: ${Math.round(top[1].v/rev*100)}% выручки.`});
+  if(top&&rev)H.push({c:'#007aff',t:'Главная категория',x:`Больше всего приносит «${top[0]}»: ${Math.round(top[1].v/rev*100)}% выручки.`});
   const WDF=['понедельник','вторник','среду','четверг','пятницу','субботу','воскресенье'],wm=wd.indexOf(Math.max(...wd));
   if(wd.some(Boolean))H.push({c:'#af52de',t:'Активный день',x:`Чаще всего заказывают в ${WDF[wm]}.`});
   if(rev&&prof)H.push({c:net>=0?'#30b0c7':'#ff3b30',t:'Остаётся',x:`С каждых 100 ₸ выручки остаётся ${Math.round(prof/rev*100)} ₸ чистыми${net<0?', но офис и закупки пока съедают больше':''}.`});
@@ -5234,6 +5397,18 @@ const PENDING_PRICES_4=[{"id": "delivery", "svc": "other", "name": "Достав
 const PENDING_PRICES_2=[{"id": "emb-base", "svc": "embroidery", "name": "Вышивка", "desc": "Цена зависит от сложности и размера, в заказе вписывается вручную", "price": 4000, "unit": "шт", "from": true, "hidden": false, "notes": "", "tiers": [], "order": 1100}, {"id": "p3d-hour", "svc": "print3d", "name": "3D-печать своей модели", "desc": "Пластик по граммам и работа принтера по часам, плюс наценка", "price": 1000, "unit": "шт", "from": true, "hidden": false, "notes": "", "tiers": [], "order": 1110, "calc3d": {"markup": 250, "hour": 100}}, {"id": "vinyl-calc", "svc": "vinyl", "name": "Винил с монтажной плёнкой", "desc": "Плёнка винил + монтажная плёнка, цена за погонный метр", "price": 11200, "unit": "пог. м", "from": true, "hidden": false, "notes": "Себестоимость: винил 1 600 или 3 400 ₸, монтажная 1 600 или 2 400 ₸ за пог. м; наценка 250%", "tiers": [], "order": 1120, "calc": {"vinyl": [1600, 3400], "mount": [1600, 2400], "markup": 250, "roll": 126}}];
 const PENDING_PRICES=[{"id": "dtf-a3", "svc": "dtf", "name": "DTF-печать A3", "desc": "27×37 см. Нанесение 2 частей макета входит в цену", "price": 4500, "unit": "шт", "from": false, "hidden": false, "notes": "Прайс DTF от 13.10: от 1 до 10 шт и от 10 до 30 шт", "tiers": [{"qty": 10, "price": 3500}], "order": 1000}, {"id": "dtf-a4", "svc": "dtf", "name": "DTF-печать A4", "desc": "21×27 см. Нанесение 2 частей макета входит в цену", "price": 3500, "unit": "шт", "from": false, "hidden": false, "notes": "Прайс DTF от 13.10: от 1 до 10 шт и от 10 до 30 шт", "tiers": [{"qty": 10, "price": 2500}], "order": 1001}, {"id": "dtf-a5", "svc": "dtf", "name": "DTF-печать A5", "desc": "21×15 см. Нанесение 2 частей макета входит в цену", "price": 2500, "unit": "шт", "from": false, "hidden": false, "notes": "Прайс DTF от 13.10: от 1 до 10 шт и от 10 до 30 шт", "tiers": [{"qty": 10, "price": 1500}], "order": 1002}, {"id": "dtf-a6", "svc": "dtf", "name": "DTF-печать A6", "desc": "10×14 см. Нанесение 2 частей макета входит в цену", "price": 1500, "unit": "шт", "from": false, "hidden": false, "notes": "Прайс DTF от 13.10: от 1 до 10 шт и от 10 до 30 шт", "tiers": [{"qty": 10, "price": 900}], "order": 1003}, {"id": "dtf-transfer", "svc": "dtf", "name": "Перенос DTF-наклейки", "desc": "Нанесение готовой наклейки на изделие", "price": 500, "unit": "шт", "from": false, "hidden": false, "notes": "Прайс DTF от 13.10: от 1 до 10 шт и от 10 до 30 шт", "tiers": [{"qty": 10, "price": 250}], "order": 1004}, {"id": "dtf-prep", "svc": "dtf", "name": "Подготовка макета", "desc": "Удаление фона, изменение размера, раскладка изображений на печатный лист", "price": 0, "unit": "шт", "from": false, "hidden": false, "notes": "Прайс DTF от 13.10: от 1 до 10 шт и от 10 до 30 шт", "tiers": [], "order": 1005}, {"id": "dtf-fix", "svc": "dtf", "name": "Корректировка макета", "desc": "Цвет букв, трассировка, добавление текста и т.д.", "price": 2500, "unit": "шт", "from": false, "hidden": false, "notes": "Прайс DTF от 13.10: от 1 до 10 шт и от 10 до 30 шт", "tiers": [{"qty": 10, "price": 1000}], "order": 1006}, {"id": "dtf-logo", "svc": "dtf", "name": "Разработка логотипа", "desc": "Разработка логотипа и фирменных элементов", "price": 10000, "unit": "шт", "from": true, "hidden": false, "notes": "Прайс DTF от 13.10: от 1 до 10 шт и от 10 до 30 шт", "tiers": [], "order": 1007}];
 let pendingPricesDone=false;
+/* стартовые данные сублимации (16.12): цены за единицу по «Закупкам» (Фотомаркет), расход — средний, правится в прайсе */
+const SUBL_STOCK=[
+  {id:'subl-mug-box',name:'Кружка в коробке для сублимации',unit:'шт',cost:420},
+  {id:'subl-mug-white',name:'Кружка белая для сублимации',unit:'шт',cost:345},
+  {id:'subl-mug-beer',name:'Кружка пивная для сублимации',unit:'шт',cost:1570},
+  {id:'subl-paper',name:'Бумага для сублимации А4',unit:'лист',cost:22.4},
+  {id:'subl-ink',name:'Чернила сублимационные',unit:'мл',cost:12}];
+const SUBL_PRICES=[
+  {id:'subl-p-mug-box',svc:'subl',name:'Кружка в коробке',unit:'шт',price:0,noPrice:true,hidden:true,desc:'Кружка с принтом в подарочной коробке',recipe:[{sid:'subl-mug-box',per:1},{sid:'subl-paper',per:1},{sid:'subl-ink',per:0.25}]},
+  {id:'subl-p-mug-white',svc:'subl',name:'Кружка белая',unit:'шт',price:0,noPrice:true,hidden:true,desc:'Белая кружка с принтом',recipe:[{sid:'subl-mug-white',per:1},{sid:'subl-paper',per:1},{sid:'subl-ink',per:0.25}]},
+  {id:'subl-p-mug-beer',svc:'subl',name:'Кружка пивная',unit:'шт',price:0,noPrice:true,hidden:true,desc:'Пивная кружка с принтом',recipe:[{sid:'subl-mug-beer',per:1},{sid:'subl-paper',per:1},{sid:'subl-ink',per:0.25}]},
+  {id:'subl-p-fabric',svc:'subl',name:'Принт на ткани до 20×20 см',unit:'шт',price:0,noPrice:true,hidden:true,desc:'Сублимация на светлой синтетике, вещь отдельно',recipe:[{sid:'subl-paper',per:1},{sid:'subl-ink',per:0.5}]}];
 async function importPendingPrices(){
   if(pendingPricesDone||!pricesLoaded||!db||!canWrite||mgrLimited())return;pendingPricesDone=true;
   for(const [marker,list] of [['_import_dtf_prices_v1',PENDING_PRICES],['_import_prices_v2',PENDING_PRICES_2],['_import_prices_v4',PENDING_PRICES_4],['_import_toppers_v6',PENDING_PRICES_6]]){
@@ -5253,6 +5428,18 @@ async function importPendingPrices(){
     for(const it of PENDING_PRICES_6){const ref=db.doc('prices/'+it.id),cur=await ref.get();if(!cur.exists)continue;const d=cur.data()||{};
       if(d.cost!=null&&d.cost!=='')continue;await ref.update({cost:(+d.price||+it.price)>=35?8:6,updatedAt:Date.now()})}
     await db.doc('blobs/_import_topper_costs_v7').set({done:true,at:Date.now()})}}catch(_){}
+  /* 16.12: категории позиций — сублимация (расходники на склад с ценами, 4 позиции прайса с составом), дизайн и доставка в свои категории */
+  try{const mk=await db.doc('blobs/_import_subl_v8').get();if(!mk.exists){const now=Date.now();
+    await fxSave('stock',cur=>{const items=[...(cur.items||[])],moves=[...(cur.moves||[])];
+      SUBL_STOCK.forEach(it=>{const ex=items.find(x=>x.id===it.id||String(x.name||'').trim().toLowerCase()===it.name.toLowerCase());if(ex){if(ex.cost==null||ex.cost==='')ex.cost=it.cost;return}items.push({...it,qty:0,min:null});moves.push({at:now,id:it.id,d:0,set:0,by:'учёт',why:'добавлен'})});
+      return {...cur,items,moves:moves.slice(-500),updatedAt:now}});
+    const st=(fx.stock||{}).items||[],sid=id=>(st.find(x=>x.id===id)||st.find(x=>x.name.toLowerCase()===SUBL_STOCK.find(y=>y.id===id).name.toLowerCase())||{id}).id;
+    for(const it of SUBL_PRICES){const {id,...d}=it;if(prices.some(x=>x.id===id||(x.svc==='subl'&&String(x.name||'').trim().toLowerCase()===d.name.toLowerCase())))continue;
+      try{await db.doc('prices/'+id).set({...d,recipe:d.recipe.map(r=>({...r,sid:sid(r.sid)})),createdAt:now,updatedAt:now,order:now})}catch(e){try{console.warn('price import',id,e)}catch(_){}}}
+    for(const x of prices){const n=String(x.name||'').trim().toLowerCase();
+      const to=/^(подготовка|корректировка) макета|разработка логотипа/.test(n)?'design':x.id==='delivery'||/^доставка/.test(n)?'delivery':'';
+      if(to&&x.svc!==to){try{await db.doc('prices/'+x.id).update({svc:to,updatedAt:now})}catch(_){}}}
+    await db.doc('blobs/_import_subl_v8').set({done:true,at:now})}}catch(e){try{console.warn('subl import',e)}catch(_){}}
   try{const mk=await db.doc('blobs/_import_p3d_calc_v5').get();if(!mk.exists){
     const ref=db.doc('prices/p3d-hour'),cur=await ref.get(),now=Date.now();
     if(cur.exists&&!(cur.data()||{}).calc3d)await ref.update({unit:'шт',from:true,desc:'Пластик по граммам и работа принтера по часам, плюс наценка',calc3d:{markup:250,hour:PRINTER_HOUR},updatedAt:now});
@@ -5273,7 +5460,7 @@ function madeOf(o){let m=0,q=0;(o.items||[]).forEach(i=>{if(tracked(i)){m+=Math.
 function oiProg(i){const q=+i.qty||0,m=Math.min(+i.made||0,q),pc=q?Math.round(m/q*100):0;
   return `<span class="oi-pr${m>=q&&q?' full':''}"><label>сделано</label><input type="number" min="0" max="${q}" step="1" inputmode="numeric" data-oimade="${esc(i.id)}" value="${m}" aria-label="Сколько сделано: ${esc(i.name)}" ${canWrite?'':'disabled'}><span>из ${fmtQty(q)}</span><span class="bar"><span class="fill" style="width:${pc}%"></span></span>${canWrite?`<button type="button" class="oi-all" data-oiall="${esc(i.id)}" title="Отметить всё сделанным"${m>=q?' hidden':''}>всё</button>`:''}</span>`}
 function renderItems(){
-  $('oi-list').innerHTML=edItems.map(i=>`<div class="oi${oiEditId===i.id?' edit':''}" role="button" tabindex="0" data-oiedit="${esc(i.id)}"><span class="ot"><b>${esc(i.name)}</b><small>${fmtQty(i.qty)} ${esc(i.unit||'шт')} × ${money(i.price)}</small>${tracked(i)?oiProg(i):''}${oiHist(i)}</span><span class="os">${money((+i.price||0)*(+i.qty||0))}</span>${canWrite?`<button class="tdel" type="button" data-oirm="${esc(i.id)}" aria-label="Убрать позицию ${esc(i.name)}">×</button>`:'<span></span>'}</div>`).join('');
+  $('oi-list').innerHTML=edItems.map(i=>`<div class="oi${oiEditId===i.id?' edit':''}" role="button" tabindex="0" data-oiedit="${esc(i.id)}"><span class="ot"><b>${esc(i.name)}</b><small><span class="oi-ct">${esc((SV[itemCat(i,edOrig)]||SV.other).label)}</span>${fmtQty(i.qty)} ${esc(i.unit||'шт')} × ${money(i.price)}</small>${i.on?`<span class="oi-on">${i.on.t==='client'?'на вещи клиента':'на нашей вещи: '+esc(i.on.name||'')+', '+esc(i.on.size||'')}</span>`:i.link?'<span class="oi-on">вещь со склада для нанесения выше</span>':''}${tracked(i)?oiProg(i):''}${oiHist(i)}</span><span class="os">${money((+i.price||0)*(+i.qty||0))}</span>${canWrite?`<button class="tdel" type="button" data-oirm="${esc(i.id)}" aria-label="Убрать позицию ${esc(i.name)}">×</button>`:'<span></span>'}</div>`).join('');
   const cv=$('oi-conv');cv.hidden=!edConvFrom;if(edConvFrom)cv.innerHTML=`<span>Позиции из заявки разложены по моделям и цветам: можно отмечать, сколько сделано, удалять и добавлять позиции. Нажмите «Сохранить», чтобы оставить так.</span><button class="linkbtn" type="button" data-convundo>Вернуть как было</button>`;
   const t=$('oi-tot');t.hidden=!edItems.length;
   if(edItems.length)t.innerHTML=`<span>${edItems.length} ${plural(edItems.length,'позиция','позиции','позиций')}</span><span>Итого: <b>${money(itemsTotal(edItems))}</b></span>`;
@@ -5281,14 +5468,16 @@ function renderItems(){
   const dv=delivPrice(),db=$('oi-deliv');db.hidden=!canWrite||!dv||edItems.some(i=>i.pid===dv.id||/^доставка/i.test(i.name));if(dv)db.textContent='+ Доставка '+money(dv.price);
 }
 const delivPrice=()=>prices.find(x=>x.id==='delivery')||prices.find(x=>/^доставка$/i.test(String(x.name||'').trim()));
-function addDelivery(){const dv=delivPrice();if(!dv)return;const prev=edAutoTotal();edItems.push({id:uid(),name:dv.name,price:+dv.price||0,qty:1,unit:dv.unit||'шт',pid:dv.id,...(unitCostOf(dv)?{cost:unitCostOf(dv)}:{})});kSyncPrice(prev);renderItems();if(edTab==='cost')renderCost()}
-function oiClear(){oiPick=null;oiPriceTouched=false;oiCalc=null;oiP3d=null;renderOiCalc();renderOiP3d();if($('oi-hint'))$('oi-hint').hidden=true;oiEditId=null;$('oi-name').value='';$('oi-price').value='';$('oi-qty').value='';$('oi-unit').textContent='шт';oiUnitPad();$('oi-addbtn').textContent='Добавить'}
+function addDelivery(){const dv=delivPrice();if(!dv)return;const prev=edAutoTotal();edItems.push({id:uid(),name:dv.name,price:+dv.price||0,qty:1,unit:dv.unit||'шт',pid:dv.id,cat:'delivery',...(unitCostOf(dv)?{cost:unitCostOf(dv)}:{})});kSyncPrice(prev);renderItems();if(edTab==='cost')renderCost()}
+function oiClear(){oiPick=null;oiPriceTouched=false;oiCalc=null;oiP3d=null;oiUse=null;oiOn=null;oiBase=null;renderOiCalc();renderOiP3d();if($('oi-hint'))$('oi-hint').hidden=true;oiEditId=null;$('oi-name').value='';$('oi-price').value='';$('oi-qty').value='';$('oi-unit').textContent='шт';oiUnitPad();$('oi-addbtn').textContent='Добавить';if($('oi-pos')){renderOiPos();renderOiOn();renderOiUse()}}
 function addItem(){
   const name=$('oi-name').value.trim(),price=$('oi-price').value===''?NaN:+$('oi-price').value,qty=$('oi-qty').value===''?1:+$('oi-qty').value;
   if(!name){showErr('f-err','Впишите название позиции.');$('oi-name').focus();return false}
   if(!isFinite(price)&&oiPick&&oiPick.calc3d&&!$('oi-p3d').hidden){showErr('f-err','Впишите граммы и часы печати — цена посчитается сама.');document.querySelector('#oi-p3d [data-p3d="g"]')?.focus();return false}
   if(!isFinite(price)){showErr('f-err','Впишите цену позиции.');$('oi-price').focus();return false}
   if(!(qty>0)){showErr('f-err','Впишите количество.');$('oi-qty').focus();return false}
+  if(edSvc==='base'&&oiBase&&!oiBase.size){showErr('f-err','Выберите размер вещи.');return false}
+  if(ON_CATS.has(edSvc)&&oiOn&&oiOn.t==='ours'&&!(oiOn.sid&&oiOn.size)){showErr('f-err','Выберите нашу вещь и размер в блоке «На чём нанесли».');return false}
   $('f-err').hidden=true;const prev=edAutoTotal();
   const sz=oiCalc&&+oiCalc.L&&+oiCalc.H?', '+fmtQty(oiCalc.L)+'×'+fmtQty(oiCalc.H)+' см'+((+oiCalc.N||1)>1?' × '+(+oiCalc.N)+' шт':''):'';
   const nm=oiCalc&&!/плёнка \d/.test(name)?name+' (плёнка '+money(oiCalc.v)+' + монтажная '+money(oiCalc.m)+sz+')':name;
@@ -5296,11 +5485,27 @@ function addItem(){
   const pickPx=oiPick&&prices.find(x=>x.id===oiPick.pid);
   const pxCost=oiCalc?calcCost(oiCalc):oiPick?(pickPx&&pickPx.calc3d?null:unitCostOf(pickPx||oiPick)):null;
   const p3dOn=oiP3d&&!$('oi-p3d').hidden&&p3dHas(oiP3d);
-  const cost=p3dOn?Math.round(p3dCost(oiP3d)*100)/100:pxCost!=null?pxCost:prevIt&&prevIt.cost!=null?+prevIt.cost:null;
+  const lkd=prevIt&&prevIt.link?prevIt:null; /* строка «наша вещь», привязанная к нанесению */
+  const bSt=edSvc==='base'&&oiBase&&stItem(oiBase.sid);
+  const use=lkd?lkd.use:bSt?[{sid:oiBase.sid,per:1,size:oiBase.size}]:!oiCalc&&!p3dOn&&!NO_USE.has(edSvc)&&oiUse&&oiUse.length?oiUse.filter(r=>stItem(r.sid)).map(r=>({sid:r.sid,per:Math.max(0,+r.per||0),...(r.size?{size:r.size}:{})})):null;
+  const useC=use&&use.length&&!lkd?useCost(use).sum:null;
+  const cost=lkd&&prevIt.cost!=null?+prevIt.cost:useC!=null&&!p3dOn?useC:p3dOn?Math.round(p3dCost(oiP3d)*100)/100:pxCost!=null?pxCost:prevIt&&prevIt.cost!=null?+prevIt.cost:null;
   const keep={...(prevIt&&prevIt.made!=null?{made:Math.min(+prevIt.made||0,qty)}:{}),...(prevIt&&prevIt.top?{top:prevIt.top}:{})};
-  const it={id:oiEditId||uid(),...keep,name:nm,price,qty,unit:$('oi-unit').textContent||'шт',...(cost!=null?{cost}:{}),...(oiPick?{pid:oiPick.pid}:{}),...(p3dOn?{p3d:{g:+oiP3d.g||0,h:+oiP3d.h||0,ppg:Math.round((+oiP3d.ppg||0)*100)/100,pl:oiP3d.pl||'',mk:+oiP3d.mk||0,hr:+oiP3d.hr||0,u:1}}:{}),...(oiCalc?{calc:{v:+oiCalc.v,m:+oiCalc.m,markup:+oiCalc.markup,...(+oiCalc.L&&+oiCalc.H?{L:+oiCalc.L,H:+oiCalc.H,N:+oiCalc.N||1}:{})}}:{})};
+  const on=ON_CATS.has(edSvc)&&!lkd&&oiOn&&oiOn.t&&!$('oi-on').hidden?(oiOn.t==='client'?{t:'client'}:{t:'ours',sid:oiOn.sid,size:oiOn.size,name:(stItem(oiOn.sid)||{}).name||oiOn.name||''}):null;
+  const it={id:oiEditId||uid(),...keep,name:nm,price,qty,unit:$('oi-unit').textContent||'шт',cat:lkd?'base':edSvc==='kaspi'?'other':edSvc,...(use&&use.length?{use}:{}),...(on?{on}:{}),...(lkd?{link:lkd.link}:{}),...(cost!=null?{cost}:{}),...(oiPick?{pid:oiPick.pid}:{}),...(p3dOn?{p3d:{g:+oiP3d.g||0,h:+oiP3d.h||0,ppg:Math.round((+oiP3d.ppg||0)*100)/100,pl:oiP3d.pl||'',mk:+oiP3d.mk||0,hr:+oiP3d.hr||0,u:1}}:{}),...(oiCalc?{calc:{v:+oiCalc.v,m:+oiCalc.m,markup:+oiCalc.markup,...(+oiCalc.L&&+oiCalc.H?{L:+oiCalc.L,H:+oiCalc.H,N:+oiCalc.N||1}:{})}}:{})};
   const k=edItems.findIndex(x=>x.id===it.id);if(k>=0)edItems[k]=it;else edItems.push(it);
+  if(!lkd)syncLinked(it);
   oiClear();kSyncPrice(prev);renderItems();if(edTab==='cost')renderCost();$('oi-name').focus();return true;
+}
+/* нанесение на нашу вещь: рядом своя строка «Базовые вещи» с ценой вещи, она и списывается со склада */
+function syncLinked(it){
+  const lk=edItems.findIndex(x=>x.link===it.id);
+  if(it.on&&it.on.t==='ours'&&it.on.sid&&it.on.size){
+    const st=stItem(it.on.sid),old=lk>=0?edItems[lk]:null,same=old&&old.use&&old.use[0]&&old.use[0].sid===it.on.sid&&old.use[0].size===it.on.size;
+    const row={id:old?old.id:uid(),name:(st?st.name:it.on.name||'Вещь')+', '+it.on.size,price:same?+old.price||0:+(st&&st.sell)||0,qty:it.qty,unit:'шт',cat:'base',
+      ...(st&&+st.cost?{cost:+st.cost}:same&&old.cost!=null?{cost:old.cost}:{}),use:[{sid:it.on.sid,per:1,size:it.on.size}],link:it.id,...(old&&old.made!=null?{made:Math.min(+old.made||0,it.qty)}:{})};
+    if(lk>=0)edItems[lk]=row;else edItems.splice(edItems.findIndex(x=>x.id===it.id)+1,0,row);
+  }else if(lk>=0)edItems.splice(lk,1);
 }
 function priceHint(){
   const h=$('f-price-hint');if(!h)return;const auto=edAutoTotal(),cur=$('f-price').value;
@@ -5400,7 +5605,9 @@ function oiApply(c){$('oi-name').value=c.name;oiPick=c.pid?c:null;oiPriceTouched
   $('oi-price').value=oiCalc?calcPrice(oiCalc):oiPick?tierPrice(oiPick,$('oi-qty').value||1):c.price;$('oi-unit').textContent=c.unit||'шт';oiUnitPad();renderOiCalc();renderOiP3d();
   if(oiPick&&oiPick.calc3d){$('oi-price').value=p3dHas(oiP3d)?p3dPrice(oiP3d):'';p3dOut()}
   const tpx=oiPick&&prices.find(x=>x.id===oiPick.pid);if(tpx&&tpx.t3d&&(+tpx.t3d.g>0||+tpx.t3d.min>0)&&!oiPick.calc3d){const pl=plasticFor('');oiP3d={g:+tpx.t3d.g||null,h:(+tpx.t3d.min||0)/60||null,ppg:pl?pl.ppg:null,pl:pl?pl.name:''};renderOiP3d()}
-  oiTierHint()}
+  const cat=tpx?tpx.svc:guessCat(c.name);if(cat&&SV[cat]&&cat!=='kaspi')edSvc=cat;
+  oiUse=tpx&&(tpx.recipe||[]).length?tpx.recipe.map(r=>({...r})):null;oiBase=null;if(!ON_CATS.has(edSvc))oiOn=null;
+  renderSvcPick();oiTierHint()}
 function renderOiCalc(){
   const w=$('oi-calc');if(!w)return;w.hidden=!oiCalc;if(!oiCalc){w.innerHTML='';return}
   const opt=(k,arr,lbl)=>`<div class="oc-row"><span>${lbl}</span><div class="oc-ch">${arr.map(v=>`<button type="button" data-oc="${k}" data-v="${v}" aria-pressed="${+oiCalc[k]===+v}">${money(v)}</button>`).join('')}</div></div>`;
@@ -5461,7 +5668,6 @@ function addKaspi(){
   const prevRev=edAutoTotal();
   const line={id:kEditId||uid(),name,price,qty,date:date||todayStr(),cost:$('k-cost').value===''?0:Math.max(0,+$('k-cost').value),src:kSrcCost!=null&&+$('k-cost').value===kSrcCost?'auto':''};
   const i=edK.findIndex(l=>l.id===line.id);if(i>=0)edK[i]=line;else edK.push(line);
-  if(editing==='new'&&edSvc!=='kaspi'&&edK.length===1&&!$('f-desc').value.trim()){edSvc='kaspi';renderSvcPick()}
   kSyncPrice(prevRev);kClear();renderKaspi();return true;
 }
 /* сумма заказа следует за продажами Каспи, пока её не поменяли вручную */
@@ -5505,9 +5711,9 @@ function renderDelete(confirming){
 function formData(){
   const num=v=>v===''?null:Math.max(0,+v);
   return {
-    client:$('f-client').value.trim(),phone:$('f-phone').value.trim(),service:edSvc,
-    customService:edSvc==='other'?$('f-custom').value.trim():'',
-    items:edItems.map(i=>({id:i.id,name:i.name,price:+i.price||0,qty:+i.qty||0,unit:i.unit||'шт',...(i.made!=null&&i.made!==''?{made:Math.max(0,+i.made||0)}:{}),...(i.top?{top:i.top}:{}),...(i.p3d?{p3d:i.p3d}:{}),...(i.cost!=null&&i.cost!==''?{cost:+i.cost}:{}),...(i.pid?{pid:i.pid}:{}),...(i.calc?{calc:i.calc}:{})})),
+    client:$('f-client').value.trim(),phone:$('f-phone').value.trim(),service:edService(),
+    customService:edItems.length||edK.length?'':$('f-custom').value.trim(),
+    items:edItems.map(i=>({id:i.id,name:i.name,price:+i.price||0,qty:+i.qty||0,unit:i.unit||'шт',...(i.made!=null&&i.made!==''?{made:Math.max(0,+i.made||0)}:{}),...(i.top?{top:i.top}:{}),...(i.p3d?{p3d:i.p3d}:{}),...(i.cost!=null&&i.cost!==''?{cost:+i.cost}:{}),...(i.pid?{pid:i.pid}:{}),...(i.calc?{calc:i.calc}:{}),...(i.cat?{cat:i.cat}:{}),...(i.use&&i.use.length?{use:i.use}:{}),...(i.on?{on:i.on}:{}),...(i.link?{link:i.link}:{})})),
     unit:edItems.length?(edItems[0].unit||'шт'):(edOrig&&edOrig.unit||'шт'),
     expenses:edExp.map(e=>({id:e.id,title:e.title,amount:+e.amount||0})),files:edFiles,
     kaspi:edK.map(l=>({id:l.id,name:l.name,price:+l.price||0,qty:+l.qty||0,date:l.date||'',cost:+l.cost||0,src:l.src||''})),kaspiFee:kFee(),
@@ -5553,7 +5759,6 @@ async function saveOrder(ev){
   if(dFrom&&!dTo){setTab('main');showErr('f-err','Укажите, по какое число сдать заказ.');$('f-deadline').focus();return}
   d.receivedAt=rec||todayStr();d.deadlineFrom=dFrom&&dFrom!==dTo?dFrom:'';d.deadline=dTo||'';
   if(d.invoice){const iv=valIso($('d-date'));if(iv===null){setTab('docs');showErr('f-err','Дата счёта не распознана. Пишите день и месяц, например 19.10.');$('d-date').focus();return}d.invoice.date=iv}
-  if(d.service==='other'&&!d.customService){setTab('main');showErr('f-err','Впишите название услуги.');$('f-custom').focus();return}
   if(($('e-title').value.trim()||$('e-amount').value)&&!confirmPendingExp()){return}
 
   const now=Date.now();const btn=$('ed-save');btn.disabled=true;
@@ -5570,6 +5775,7 @@ async function saveOrder(ev){
       if(rq){try{await db.doc('requests/'+rq.id).update({status:'accepted',orderId:ref.id,orderNum:nextNum,handledBy:ROLE().name||'',handledAt:now})}catch(_){}}
       toast(rq?'Заявка подтверждена: заказ № '+String(nextNum).padStart(3,'0'):'Заказ № '+String(nextNum).padStart(3,'0')+' добавлен');
       waNotify(ref.id); // ссылку на страницу заказа Аня шлёт только по кнопке в ведомости
+      stockSync(ref.id);
     }else{
       const id=editing,prev=edOrig;
       if(prev&&prev.status!==d.status&&d.stNote===(prev.stNote||''))d.stNote='';
@@ -5577,7 +5783,7 @@ async function saveOrder(ev){
       await db.doc('orders/'+id).update({...d,...histPatch(prev,d,now),updatedAt:now});
       if(lr&&(lr.status||'new')==='new'){try{await db.doc('requests/'+lr.id).update({status:'accepted',orderId:id,orderNum:prev.num||null,handledBy:ROLE().name||'',handledAt:now})}catch(_){}}
       const kn=kidNumsRead('d-kids');if(kn.length)await legalMut(c=>kidNumsApply(c,kn));
-      toast('Сохранено');
+      toast('Сохранено');stockSync(id);
       if(prev&&prev.status!==d.status)waNotify(id);
       else if(prev&&prev.deadline&&d.deadline>prev.deadline&&!CLOSED.has(d.status))waNotify(id,'delay');
     }
@@ -5617,7 +5823,7 @@ async function stepStatus(id){
 }
 async function quickStatus(id,status,quiet){
   const now=Date.now(),prev=orders.find(o=>o.id===id);
-  try{await db.doc('orders/'+id).update({status,stNote:'',statusAt:{...((prev&&prev.statusAt)||{}),[status]:now},...(prev?histPatch(prev,{...prev,status,stNote:''},now):{}),updatedAt:now});if(!quiet)toast('Статус: '+ST[status].label);waNotify(id)}
+  try{await db.doc('orders/'+id).update({status,stNote:'',statusAt:{...((prev&&prev.statusAt)||{}),[status]:now},...(prev?histPatch(prev,{...prev,status,stNote:''},now):{}),updatedAt:now});if(!quiet)toast('Статус: '+ST[status].label);waNotify(id);stockSync(id)}
   catch(e){toast(handleWriteError(e));render()}
 }
 /* уведомление клиенту в WhatsApp: учёт кладёт задание в wa_outbox, бот на рабочем компьютере (папка whatsapp-bot)
@@ -5686,7 +5892,7 @@ async function pubLink(){
 }
 async function delOrder(){
   const o=orders.find(x=>x.id===editing),now=Date.now(),who=ROLE().name||'';
-  try{await db.doc('orders/'+editing).update({deletedAt:now,deletedBy:who,updatedAt:now,history:[...((o&&o.history)||[]),{at:now,by:who,t:'Заказ удалён в корзину'}].slice(-60)});closeEditor();toast('Заказ в корзине: его можно вернуть 30 дней')}
+  const sid=editing;try{await db.doc('orders/'+sid).update({deletedAt:now,deletedBy:who,updatedAt:now,history:[...((o&&o.history)||[]),{at:now,by:who,t:'Заказ удалён в корзину'}].slice(-60)});closeEditor();toast('Заказ в корзине: его можно вернуть 30 дней');stockSync(sid)}
   catch(e){showErr('f-err',handleWriteError(e))}
 }
 
@@ -5906,8 +6112,27 @@ $('oi-price').addEventListener('input',()=>{oiPriceTouched=true;if(oiPick)oiTier
 $('oi-price').addEventListener('focus',()=>{const el=$('oi-price');if(!oiPick||oiPriceTouched||el.value==='')return;try{el.select()}catch(_){};setTimeout(()=>{if(document.activeElement===el&&!oiPriceTouched)try{el.select()}catch(_){}},0)});
 $('oi-name').addEventListener('input',()=>{if(oiPick&&!$('oi-name').value.trim().startsWith(oiPick.name)){oiPick=null;oiCalc=null;renderOiCalc();oiTierHint()}});
 ['oi-name','oi-price','oi-qty'].forEach(i=>$(i).addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();addItem()}}));
+$('oi-form').addEventListener('click',e=>{
+  if(!canWrite)return;const t=e.target;
+  const ps=t.closest('[data-oipos]');if(ps){const id=ps.dataset.oipos,px=id&&prices.find(x=>x.id===id);
+    if(px){oiApply(prCand(px,'Прайс'));$('oi-qty').focus()}else{const keep=oiEditId;oiPick=null;oiCalc=null;oiUse=null;oiBase=null;renderOiCalc();if(!keep){$('oi-name').value='';$('oi-price').value=''}oiTierHint();renderSvcPick();$('oi-name').focus()}return}
+  const bb=t.closest('[data-oibase]');if(bb){const st=stItem(bb.dataset.oibase);if(!st)return;oiPick=null;oiCalc=null;oiUse=null;renderOiCalc();oiBase={sid:st.id,size:null};$('oi-name').value=st.name;$('oi-price').value=+st.sell||'';$('oi-unit').textContent='шт';oiUnitPad();renderSvcPick();return}
+  const bz=t.closest('[data-oibsz]');if(bz&&oiBase){const st=stItem(oiBase.sid);oiBase.size=bz.dataset.oibsz;if(st)$('oi-name').value=st.name+', '+oiBase.size;renderOiOn();$('oi-qty').focus();return}
+  const on=t.closest('[data-oion]');if(on){if(on.dataset.oion==='client')oiOn={t:'client'};else{const b=stBase();oiOn={t:'ours',sid:b.length===1?b[0].id:(oiOn&&oiOn.sid)||null,size:(oiOn&&oiOn.size)||null}}renderOiOn();return}
+  const os=t.closest('[data-oionsid]');if(os&&oiOn){oiOn.sid=os.dataset.oionsid;oiOn.size=null;renderOiOn();return}
+  const oz=t.closest('[data-oionsz]');if(oz&&oiOn){oiOn.size=oz.dataset.oionsz;renderOiOn();return}
+  const ur=t.closest('[data-oiurm]');if(ur&&oiUse){oiUse.splice(+ur.dataset.oiurm,1);renderOiUse();renderOiOn();return}
+});
+$('oi-form').addEventListener('change',e=>{
+  const a=e.target.closest('[data-oiuadd]');if(a&&a.value){(oiUse||(oiUse=[])).push({sid:a.value,per:1});renderOiUse();renderOiOn();return}
+  const p=e.target.closest('[data-oiuper]');if(p&&oiUse&&oiUse[+p.dataset.oiuper]){oiUse[+p.dataset.oiuper].per=Math.max(0,fxNum(p.value)||0);renderOiUse()}
+});
+$('q-rec-w').addEventListener('click',e=>{const r=e.target.closest('[data-qrrm]');if(r&&canWrite){qRec.splice(+r.dataset.qrrm,1);qtShow();renderQRec()}});
+$('q-rec-w').addEventListener('change',e=>{if(!canWrite)return;const a=e.target.closest('[data-qradd]');if(a&&a.value){qRec.push({sid:a.value,per:1});qtShow();renderQRec();return}
+  const p=e.target.closest('[data-qrper]');if(p&&qRec[+p.dataset.qrper]){qRec[+p.dataset.qrper].per=Math.max(0,fxNum(p.value)||0);renderQRec()}});
+$('q-unit').addEventListener('change',()=>renderQRec());
 $('oi-list').addEventListener('click',e=>{
-  const rm=e.target.closest('[data-oirm]');if(rm){const prev=edAutoTotal();edItems=edItems.filter(i=>i.id!==rm.dataset.oirm);if(oiEditId===rm.dataset.oirm)oiClear();kSyncPrice(prev);renderItems();return}
+  const rm=e.target.closest('[data-oirm]');if(rm){const prev=edAutoTotal();edItems=edItems.filter(i=>i.id!==rm.dataset.oirm&&i.link!==rm.dataset.oirm);if(oiEditId===rm.dataset.oirm)oiClear();kSyncPrice(prev);renderItems();return}
   const hb=e.target.closest('[data-oihist]');if(hb){const k=hb.dataset.oihist;oiHistOpen.has(k)?oiHistOpen.delete(k):oiHistOpen.add(k);renderItems();return}
   if(e.target.closest('.oi-hl'))return;
   if(e.target.closest('.oi-pr')){const a=e.target.closest('[data-oiall]');if(a){const i=edItems.find(x=>x.id===a.dataset.oiall);if(i){i.made=+i.qty||0;renderItems()}}return}
@@ -5918,6 +6143,11 @@ $('oi-list').addEventListener('click',e=>{
     oiPriceTouched=!!(px&&!px.calc3d&&(oiCalc?calcPrice(oiCalc):tierPrice(px,i.qty))!==+i.price);
     oiP3d=i.p3d?{...i.p3d}:null;if(oiP3d&&!oiP3d.u&&+i.qty>1){const r=v=>Math.round((+v||0)/i.qty*100)/100;oiP3d.g=r(oiP3d.g);oiP3d.h=r(oiP3d.h)}/* старые записи: граммы и часы были на всю позицию */
     renderOiP3d();if(p3dHas(oiP3d)&&p3dAuto())oiPriceTouched=p3dPrice(oiP3d)!==+i.price;oiTierHint();p3dOut();
+    edSvc=itemCat(i,edOrig);if(edSvc==='kaspi')edSvc='other';
+    const bu=!i.link&&edSvc==='base'&&i.use&&i.use[0]&&stItem(i.use[0].sid);
+    oiBase=bu?{sid:i.use[0].sid,size:i.use[0].size||null}:null;
+    oiUse=bu||i.link?null:i.use?i.use.map(r=>({...r})):px&&(px.recipe||[]).length&&i.cost==null?px.recipe.map(r=>({...r})):null;
+    oiOn=i.on?{...i.on}:null;renderSvcPick();
     renderItems();$('oi-qty').focus()}
 });
 $('oi-list').addEventListener('input',e=>{const el=e.target.closest('[data-oimade]');if(!el)return;const i=edItems.find(x=>x.id===el.dataset.oimade);if(!i)return;
@@ -6026,7 +6256,7 @@ document.addEventListener('click',e=>{
   const xc=t.closest('[data-xcat]');if(xc&&canWrite){xCat=xc.dataset.xcat;if(xCat==='plastic'&&xKind==='supplies'&&$('x-unit').value==='шт')$('x-unit').value='кг';if(xCat==='kaspi')$('x-unit').value='шт';renderXCats();return}
   const wl=t.closest('[data-wl]');if(wl){go(wl.dataset.wl);return}
   const bd=t.closest('[data-bday]');if(bd){selDay=bd.dataset.bday;if(isPhone())calMonth=false;const [y,m]=selDay.split('-').map(Number);if(m-1!==calM){calY=y;calM=m-1}render();setTimeout(()=>{if(matchMedia('(max-width:1060px)').matches)$('dp-title').scrollIntoView({block:'start',behavior:'auto'})},0);return}
-  const pk=t.closest('[data-pick]');if(pk&&canWrite){edSvc=pk.dataset.pick;renderSvcPick();return}
+  const pk=t.closest('[data-pick]');if(pk&&canWrite){edSvc=pk.dataset.pick;oiBase=null;if(!ON_CATS.has(edSvc))oiOn=null;const px=oiPick&&prices.find(x=>x.id===oiPick.pid);if(px&&px.svc!==edSvc){oiPick=null;oiUse=null;oiCalc=null;$('oi-name').value='';$('oi-price').value='';renderOiCalc();oiTierHint()}renderSvcPick();return}
 });
 ['w-cal','w-office','w-supplies','w-projects'].forEach(id=>$(id).addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.id===id){e.preventDefault();$(id).click()}}));
 $('ed-close').onclick=$('ed-cancel').onclick=$('ed-back').onclick=closeEditor;
@@ -8025,7 +8255,7 @@ function openTrash(){
 }
 async function trashBack(id){
   const o=trashOrders.find(x=>x.id===id),now=Date.now(),by=ROLE().name||'';
-  try{await db.doc('orders/'+id).update({deletedAt:firebase.firestore.FieldValue.delete(),deletedBy:firebase.firestore.FieldValue.delete(),updatedAt:now,history:[...((o&&o.history)||[]),{at:now,by,t:'Заказ возвращён из корзины'}].slice(-60)});toast('Заказ вернулся в ведомость')}
+  try{await db.doc('orders/'+id).update({deletedAt:firebase.firestore.FieldValue.delete(),deletedBy:firebase.firestore.FieldValue.delete(),updatedAt:now,history:[...((o&&o.history)||[]),{at:now,by,t:'Заказ возвращён из корзины'}].slice(-60)});toast('Заказ вернулся в ведомость');stockSync(id)}
   catch(e){toast(handleWriteError(e))}
   setTimeout(()=>trashOrders.length?openTrash():closeSheet(),300);
 }
@@ -8507,87 +8737,126 @@ const workDaysLeft=()=>{const d=new Date(),m=d.getMonth();let n=0;for(;d.getMont
 
 /* ===== склад расходников (раздел «Закупки») ===== */
 const SK_DAYS=30,SK_WARN=7;
+let skTab='cons'; /* вкладка склада: расходники или базовые вещи */
 function skItems(){
   const st=fx.stock||{},items=st.items||[],moves=st.moves||[],now=Date.now();
   return items.map(it=>{
+    const base=it.kind==='base',qty=base?sumSizes(it.sizes):+it.qty||0;
     const used=moves.filter(m=>m.id===it.id&&m.d<0&&now-m.at<SK_DAYS*864e5).reduce((s,m)=>s-m.d,0);
     const first=moves.filter(m=>m.id===it.id).reduce((a,m)=>Math.min(a,m.at),now);
     const span=Math.max(7,Math.min(SK_DAYS,(now-first)/864e5)); /* меньше недели истории — считаем как неделю */
-    const rate=used?used/span:0,left=rate?Math.floor((+it.qty||0)/rate):null;
-    const low=(it.min!=null&&it.min!==''&&(+it.qty||0)<=+it.min)||(left!=null&&left<=SK_WARN);
-    return {...it,rate,left,low};
+    const rate=used?used/span:0,left=rate?Math.floor(Math.max(0,qty)/rate):null;
+    const hasMin=it.min!=null&&it.min!=='';
+    const low=base?hasMin&&(qty<=+it.min||Object.values(it.sizes||{}).some(v=>+v>0&&+v<=+it.min)):(hasMin&&qty<=+it.min)||(left!=null&&left<=SK_WARN);
+    return {...it,qty,rate,left,low};
   }).sort((a,b)=>(b.low-a.low)||String(a.name).localeCompare(String(b.name),'ru'));
 }
 const skLow=()=>skItems().filter(x=>x.low);
+/* в каких позициях прайса расходник стоит в составе */
+function skInRec(id){const p=prices.filter(x=>(x.recipe||[]).some(r=>r.sid===id));if(!p.length)return '';return p.length<=2?p.map(x=>x.name).join(', '):p.length+' '+plural(p.length,'позиция','позиции','позиций')+' прайса'}
+const skSzChips=x=>`<span class="sk-sz">${SIZES.map(z=>{const n=+((x.sizes||{})[z])||0;return `<span class="${n>0?'':'z'}">${z} <i>${fxN(n)}</i></span>`}).join('')}</span>`;
 function renderStock(){
   const box=$('stock-box');if(!box)return;
   if(fx.stock===null){box.innerHTML='';return}
-  const list=skItems(),low=list.filter(x=>x.low);
-  box.innerHTML=`<div class="w sk"><div class="w-h"><h2>Склад расходников <span class="c">${list.length?list.length+' '+plural(list.length,'позиция','позиции','позиций')+(low.length?', заканчивается '+low.length:''):''}</span></h2>
-    ${canWrite?'<button class="btn primary sm" type="button" data-skedit="">Добавить</button>':''}</div>
-    ${list.length?`<div class="sk-l">${list.map(x=>`<div class="sk-r${x.low?' low':''}">
-      <button type="button" class="sk-n" data-skedit="${esc(x.id)}"><b>${esc(x.name)}</b><small>${x.svc&&x.per?'списывается сам: '+fxN(x.per)+' '+esc(x.unit||'')+' на 1 шт «'+esc((SV[x.svc]||{}).label||x.svc)+'»':'списание вручную'}</small></button>
-      <div class="sk-q"><b>${fxN(+x.qty||0)} ${esc(x.unit||'шт')}</b><small>${x.left!=null?'хватит на '+x.left+' дн.':x.min?'минимум '+fxN(+x.min):'расход пока не известен'}</small></div>
+  const all=skItems(),base=skTab==='base',list=all.filter(x=>(x.kind==='base')===base),low=list.filter(x=>x.low);
+  const nB=all.filter(x=>x.kind==='base'),nC=all.length-nB.length,nBq=nB.reduce((s,x)=>s+x.qty,0);
+  const cnt=base?(list.length?list.length+' '+plural(list.length,'вещь','вещи','вещей')+', '+fxN(nBq)+' шт':''):(list.length?list.length+' '+plural(list.length,'расходник','расходника','расходников'):'');
+  box.innerHTML=`<div class="w sk"><div class="w-h"><h2>Склад <span class="c">${cnt}${low.length?', заканчивается '+low.length:''}</span></h2>
+    ${canWrite?`<button class="btn primary sm" type="button" data-skedit="" data-kind="${base?'base':''}">Добавить</button>`:''}</div>
+    <div class="sk-seg" role="group" aria-label="Что на складе"><button type="button" data-sktab="cons" aria-pressed="${!base}">Расходники <em>${nC||''}</em></button><button type="button" data-sktab="base" aria-pressed="${base}">Базовые вещи <em>${nB.length||''}</em></button></div>
+    ${list.length?`<div class="sk-l">${list.map(x=>{const rec=base?'':skInRec(x.id),u=esc(x.unit||'шт');
+      const sub=base?[+x.cost?money2(x.cost)+' за шт':'цена закупки не указана',+x.sell?'продаём по '+money(x.sell):''].filter(Boolean).join(' · ')
+        :(+x.cost?money2(x.cost)+' за '+u:'цена не указана · впишите, чтобы считалась себестоимость')+(rec?' · в составе: '+esc(rec):'');
+      return `<div class="sk-r${x.low?' low':''}">
+      <button type="button" class="sk-n" data-skedit="${esc(x.id)}"><b>${esc(x.name)}</b><small${!+x.cost?' class="warn"':''}>${sub}</small>${base?skSzChips(x):''}</button>
+      <div class="sk-q"><b>${fxN(x.qty)} ${base?'шт':u}</b><small>${x.qty<0?'ушло в минус: впишите приход':x.left!=null?'хватит на '+x.left+' дн.':x.min?'минимум '+fxN(+x.min):'расход пока не известен'}</small></div>
       ${canWrite?`<div class="sk-b"><button class="btn white sm" type="button" data-skmove="${esc(x.id)}" data-d="1">Пришло</button><button class="btn white sm" type="button" data-skmove="${esc(x.id)}" data-d="-1">Списать</button></div>`:''}
-    </div>`).join('')}</div>`
-    :`<div class="w-empty">Добавьте плёнку, порошок, нитки, винил, чистые футболки. Учёт будет считать, на сколько дней хватит, и предупредит заранее.</div>`}
+    </div>`}).join('')}</div>`
+    :`<div class="w-empty">${base?'Добавьте вещи, на которые наносим: модель и цвет (например «Футболка оверсайз чёрная»), внутри остаток по размерам S–XXL. В заказе выбирается размер, и он списывается сам.':'Добавьте плёнку, порошок, нитки, бумагу, чернила, кружки с ценой за единицу. Расходники входят в состав позиций прайса, по ним считается себестоимость и списание.'}</div>`}
   </div>`;
 }
-function skEdit(id){
-  const it=((fx.stock||{}).items||[]).find(x=>x.id===id)||{};
-  const svcs=SERVICES.filter(s=>s.id!=='kaspi');
-  sheet(id?'Расходник':'Новый расходник',`
+function skEdit(id,kind){
+  const it=((fx.stock||{}).items||[]).find(x=>x.id===id)||{};const base=(it.kind||kind)==='base';
+  if(base){const z=it.sizes||{};
+    sheet(id?it.name:'Новая базовая вещь',`
+    <div class="fld"><label for="sk-name">Название (модель и цвет)</label><input id="sk-name" value="${esc(it.name||'')}" placeholder="Например: футболка оверсайз чёрная" autocomplete="off"></div>
+    <div class="sk-2"><div class="fld"><label for="sk-cost">Цена закупки за 1 шт</label><div class="suffix"><input id="sk-cost" type="number" min="0" step="any" inputmode="decimal" value="${it.cost??''}"><span>₸</span></div></div>
+      <div class="fld"><label for="sk-sell">Цена продажи за 1 шт</label><div class="suffix"><input id="sk-sell" type="number" min="0" step="any" inputmode="decimal" value="${it.sell??''}" placeholder="необязательно"><span>₸</span></div></div></div>
+    <div class="fld"><span class="lb">Сейчас есть по размерам</span><div class="sk-szg">${SIZES.map(s=>`<label>${s}<input type="number" step="1" inputmode="numeric" data-sksz="${s}" value="${z[s]??''}"></label>`).join('')}</div></div>
+    <div class="fld"><label for="sk-min">Предупредить, когда любого размера останется</label><input id="sk-min" type="number" step="any" inputmode="decimal" value="${it.min??''}" placeholder="необязательно"></div>
+    <div class="err" id="sk-err" hidden></div>
+    <div class="sk-f">${id?'<button class="btn danger sm" type="button" data-skdel="'+esc(id)+'">Убрать</button>':'<span></span>'}<button class="btn primary sm" type="button" data-sksave="${esc(id||'')}" data-kind="base">Сохранить</button></div>`,
+    'В заказе выбирается размер, и списывается именно он, когда заказ переходит в «Производство». Цена продажи подставится в строку заказа.');
+  }else sheet(id?'Расходник':'Новый расходник',`
     <div class="fld"><label for="sk-name">Название</label><input id="sk-name" value="${esc(it.name||'')}" placeholder="Например: плёнка DTF" autocomplete="off"></div>
     <div class="sk-2"><div class="fld"><label for="sk-qty">Сейчас есть</label><input id="sk-qty" type="number" step="any" inputmode="decimal" value="${it.qty??''}"></div>
-      <div class="fld"><label for="sk-unit">Единица</label><input id="sk-unit" value="${esc(it.unit||'м')}" placeholder="м, кг, шт"></div></div>
-    <div class="fld"><label for="sk-min">Предупредить, когда останется</label><input id="sk-min" type="number" step="any" inputmode="decimal" value="${it.min??''}" placeholder="необязательно"></div>
-    <div class="sk-2"><div class="fld"><label for="sk-svc">Списывать с заказов</label><select id="sk-svc"><option value="">не списывать</option>${svcs.map(s=>`<option value="${s.id}"${it.svc===s.id?' selected':''}>${esc(s.label)}</option>`).join('')}</select></div>
-      <div class="fld"><label for="sk-per">Расход на 1 шт</label><input id="sk-per" type="number" step="any" inputmode="decimal" value="${it.per??''}" placeholder="например 0,3"></div></div>
+      <div class="fld"><label for="sk-unit">Единица</label><input id="sk-unit" value="${esc(it.unit||'шт')}" placeholder="м, мл, лист, шт"></div></div>
+    <div class="sk-2"><div class="fld"><label for="sk-cost">Цена за единицу</label><div class="suffix"><input id="sk-cost" type="number" min="0" step="any" inputmode="decimal" value="${it.cost??''}" placeholder="например 22,4"><span>₸</span></div></div>
+      <div class="fld"><label for="sk-min">Предупредить, когда останется</label><input id="sk-min" type="number" step="any" inputmode="decimal" value="${it.min??''}" placeholder="необязательно"></div></div>
+    ${id&&skInRec(id)?`<span class="hint">В составе: ${esc(skInRec(id))}</span>`:''}
     <div class="err" id="sk-err" hidden></div>
     <div class="sk-f">${id?'<button class="btn danger sm" type="button" data-skdel="'+esc(id)+'">Убрать</button>':'<span></span>'}<button class="btn primary sm" type="button" data-sksave="${esc(id||'')}">Сохранить</button></div>`,
-    'Когда заказ этой услуги становится «Готов», учёт сам спишет расход × количество штук в заказе.');
+    'Цену вписывайте за одну единицу (за мл, лист, штуку): по ней считается себестоимость позиций, где этот расходник в составе. Списывается сам, когда заказ переходит в «Производство».');
   setTimeout(()=>{const n=$('sk-name');if(n&&!id)n.focus()},50);
 }
-async function skSave(id){
-  const name=$('sk-name').value.trim(),qty=fxNum($('sk-qty').value||0),min=$('sk-min').value.trim()===''?null:fxNum($('sk-min').value),per=$('sk-per').value.trim()===''?null:fxNum($('sk-per').value);
+async function skSave(id,kind){
+  const base=kind==='base';
+  const name=$('sk-name').value.trim(),min=$('sk-min').value.trim()===''?null:fxNum($('sk-min').value),cost=$('sk-cost').value.trim()===''?null:fxNum($('sk-cost').value);
+  const sell=base&&$('sk-sell').value.trim()!==''?fxNum($('sk-sell').value):null;
+  const sizes={};if(base)document.querySelectorAll('[data-sksz]').forEach(el=>{if(el.value.trim()!=='')sizes[el.dataset.sksz]=fxNum(el.value)});
+  const qty=base?sumSizes(sizes):fxNum($('sk-qty').value||0);
   const err=m=>{const e=$('sk-err');e.textContent=m;e.hidden=false};
-  if(!name)return err('Впишите название.');if(isNaN(qty)||(min!=null&&isNaN(min))||(per!=null&&isNaN(per)))return err('Количество пишите числом.');
-  const svc=$('sk-svc').value,unit=$('sk-unit').value.trim()||'шт',now=Date.now(),by=ROLE().name||'';
+  if(!name)return err('Впишите название.');
+  if(isNaN(qty)||(min!=null&&isNaN(min))||(cost!=null&&isNaN(cost))||(sell!=null&&isNaN(sell))||Object.values(sizes).some(v=>isNaN(v)))return err('Цифры пишите числом.');
+  const unit=base?'шт':$('sk-unit').value.trim()||'шт',now=Date.now(),by=ROLE().name||'';
   try{await fxSave('stock',cur=>{const items=[...(cur.items||[])],moves=[...(cur.moves||[])];
     const i=items.findIndex(x=>x.id===id),old=i>=0?items[i]:null,nid=id||('s'+now.toString(36));
-    const rec={id:nid,name,unit,qty,min,svc:svc&&per?svc:'',per:svc&&per?per:null};
-    if(old){items[i]={...old,...rec};if(+old.qty!==qty)moves.push({at:now,id:nid,d:0,set:qty,by,why:'исправлен остаток'})}else{items.push(rec);moves.push({at:now,id:nid,d:0,set:qty,by,why:'добавлен'})}
+    const rec={id:nid,name,unit,qty,min,cost,...(base?{kind:'base',sell,sizes}:{})};
+    if(old){const {svc,per,...rest}=old;items[i]={...rest,...rec};const ch=base?JSON.stringify(old.sizes||{})!==JSON.stringify(sizes):+old.qty!==qty;if(ch)moves.push({at:now,id:nid,d:0,set:qty,by,why:'исправлен остаток'})}
+    else{items.push(rec);moves.push({at:now,id:nid,d:0,set:qty,by,why:'добавлен'})}
     return {...cur,items,moves:moves.slice(-500),updatedAt:now}});closeSheet();toast('Сохранено')}
   catch(e){err(handleWriteError(e))}
 }
 async function skDel(id){try{await fxSave('stock',cur=>({...cur,items:(cur.items||[]).filter(x=>x.id!==id),updatedAt:Date.now()}));closeSheet();toast('Убрано со склада')}catch(e){toast(handleWriteError(e))}}
 function skMoveAsk(id,sign){
-  const it=((fx.stock||{}).items||[]).find(x=>x.id===id);if(!it)return;
-  sheet(sign>0?'Пришло: '+it.name:'Списать: '+it.name,`<div class="fld"><label for="sk-d">Сколько, ${esc(it.unit||'шт')}</label><input id="sk-d" type="number" step="any" min="0" inputmode="decimal"></div>
+  const it=((fx.stock||{}).items||[]).find(x=>x.id===id);if(!it)return;const base=it.kind==='base';
+  sheet(sign>0?'Пришло: '+it.name:'Списать: '+it.name,`${base?`<div class="fld"><span class="lb">Размер</span><div class="sk-seg sk-szp">${SIZES.map((z,k)=>`<button type="button" data-skpz="${z}" aria-pressed="${k===1}">${z} <em>${fxN(+((it.sizes||{})[z])||0)}</em></button>`).join('')}</div></div>`:''}
+    <div class="fld"><label for="sk-d">Сколько, ${esc(base?'шт':it.unit||'шт')}</label><input id="sk-d" type="number" step="any" min="0" inputmode="decimal"></div>
     <div class="fld"><label for="sk-why">Комментарий</label><input id="sk-why" placeholder="${sign>0?'например, закупка у поставщика':'например, брак или пробная печать'}" autocomplete="off"></div>
     <div class="err" id="sk-err" hidden></div><div class="sk-f"><span></span><button class="btn primary sm" type="button" data-skgo="${esc(id)}" data-d="${sign}">${sign>0?'Добавить':'Списать'}</button></div>`,
-    'Сейчас: '+fxN(+it.qty||0)+' '+esc(it.unit||'шт'));
+    'Сейчас: '+fxN(base?sumSizes(it.sizes):+it.qty||0)+' '+esc(base?'шт':it.unit||'шт'));
   setTimeout(()=>{const n=$('sk-d');if(n)n.focus()},50);
 }
-async function skMove(id,d,why){
+async function skMove(id,d,why,size){
   const now=Date.now(),by=ROLE().name||'';
-  await fxSave('stock',cur=>{const items=(cur.items||[]).map(x=>x.id===id?{...x,qty:Math.max(0,Math.round(((+x.qty||0)+d)*1000)/1000)}:x);
-    return {...cur,items,moves:[...(cur.moves||[]),{at:now,id,d,by,why:why||''}].slice(-500),updatedAt:now}});
+  await fxSave('stock',cur=>{const items=(cur.items||[]).map(x=>{if(x.id!==id)return x;
+      if(x.kind==='base'&&size){const z={...(x.sizes||{})};z[size]=Math.max(0,Math.round(((+z[size]||0)+d)*1000)/1000);return {...x,sizes:z,qty:sumSizes(z)}}
+      return {...x,qty:Math.max(0,Math.round(((+x.qty||0)+d)*1000)/1000)}});
+    return {...cur,items,moves:[...(cur.moves||[]),{at:now,id,d,...(size?{size}:{}),by,why:why||''}].slice(-500),updatedAt:now}});
 }
-/* заказ стал «Готов» (или сразу «Выдан») — списываем расход по услуге один раз */
-async function skFromOrder(id){
+/* списание по составу позиций: заказ в «Производство», «Готов» или «Выдан» — списано; отмена, корзина или возврат статуса — вернули; правка — разница.
+   Что уже списано, хранится в заказе (stockUsed), поэтому повторные сохранения ничего не дублируют. Остаток может уйти в минус — это видно на складе. */
+const SK_ON=new Set(['prod','ready','done']);
+function orderNeed(o){const m={};if(!o||o.deletedAt||!SK_ON.has(o.status))return m;
+  (o.items||[]).forEach(i=>(i.use||[]).forEach(u=>{if(!u||!u.sid)return;const k=u.sid+(u.size?'|'+u.size:'');m[k]=(m[k]||0)+(+u.per||0)*(+i.qty||0)}));
+  Object.keys(m).forEach(k=>{m[k]=Math.round(m[k]*1000)/1000;if(!m[k])delete m[k]});return m}
+async function stockSync(id){
+  if(!db||!id)return;
   try{
-    const s=await db.doc('orders/'+id).get();if(!s.exists)return;const o=s.data();
-    if(!['ready','done'].includes(o.status)||o.stockOff)return;
-    const items=((fx.stock||(await db.doc(FX_DOCS.stock).get().then(x=>x.exists?x.data():{})))||{}).items||[];
-    const use=items.filter(x=>x.svc&&x.per&&x.svc===o.service);if(!use.length)return;
-    const q=orderQty(o),now=Date.now();
-    await fxSave('stock',cur=>({...cur,items:(cur.items||[]).map(x=>use.find(u=>u.id===x.id)?{...x,qty:Math.max(0,Math.round(((+x.qty||0)-x.per*q)*1000)/1000)}:x),
-      moves:[...(cur.moves||[]),...use.map(u=>({at:now,id:u.id,d:-u.per*q,by:'учёт',why:'заказ № '+String(o.num||'').padStart(3,'0')}))].slice(-500),updatedAt:now}));
-    await db.doc('orders/'+id).update({stockOff:now});
-  }catch(_){}
+    const ref=db.doc('orders/'+id),s=await ref.get();if(!s.exists)return;const o=s.data();
+    const need=orderNeed(o),had=o.stockUsed||{},delta={};
+    new Set([...Object.keys(need),...Object.keys(had)]).forEach(k=>{const d=Math.round(((need[k]||0)-(+had[k]||0))*1000)/1000;if(d)delta[k]=d});
+    if(!Object.keys(delta).length)return;
+    const now=Date.now(),num='заказ № '+String(o.num||'').padStart(3,'0');
+    await fxSave('stock',cur=>{const items=(cur.items||[]).map(x=>({...x})),mv=[];
+      Object.entries(delta).forEach(([k,d])=>{const [sid,size]=k.split('|');const it=items.find(x=>x.id===sid);if(!it)return;
+        if(size){it.sizes={...(it.sizes||{})};it.sizes[size]=Math.round(((+it.sizes[size]||0)-d)*1000)/1000;it.qty=sumSizes(it.sizes)}
+        else it.qty=Math.round(((+it.qty||0)-d)*1000)/1000;
+        mv.push({at:now,id:sid,d:-d,...(size?{size}:{}),by:'учёт',why:(d>0?'':'возврат: ')+num,oid:id})});
+      return {...cur,items,moves:[...(cur.moves||[]),...mv].slice(-500),updatedAt:now}});
+    await ref.update({stockUsed:need,stockAt:now});
+  }catch(e){try{console.warn('stockSync',e)}catch(_){}}
 }
-{const _wn=waNotify;waNotify=function(id,event){const r=_wn.apply(this,arguments);if(event!=='delay')setTimeout(()=>skFromOrder(id),800);return r}}
 
 /* ===== план на месяц и что заканчивается (главная) ===== */
 function kaspiMonthSum(ym){
@@ -8704,12 +8973,12 @@ async function paySave(name){try{const b=Math.max(0,+$('py-b').value||0),p=Math.
   await fxSave('pay',cur=>({...cur,people:{...(cur.people||{}),[name]:{base:b,pct:p}},updatedAt:Date.now()}));closeSheet();render();toast('Сохранено')}catch(e){toast(handleWriteError(e))}}
 
 /* ===== загрузка производства (календарь) ===== */
-const CAP_SVC=['dtf','embroidery','vinyl','print3d','sign3d','printing','polygraphy'];
+const CAP_SVC=['dtf','subl','embroidery','vinyl','print3d','sign3d','printing','polygraphy'];
 function loadDays(){
   const open=orders.filter(o=>!CLOSED.has(o.status)&&o.deadline&&o.service!=='kaspi'),cap=fx.cap||{},out=[];
   const d=new Date();for(let i=0;out.length<7&&i<14;i++,d.setDate(d.getDate()+1)){if(!(d.getDay()%6))continue;const k=ds(d);
     const os=open.filter(o=>(o.deadlineFrom||o.deadline)<=k&&o.deadline>=k);
-    const by={};os.forEach(o=>{const span=Math.max(1,Math.round((new Date(o.deadline)-new Date(o.deadlineFrom||o.deadline))/864e5)+1);by[o.service]=(by[o.service]||0)+orderQty(o)/span});
+    const by={};os.forEach(o=>{const span=Math.max(1,Math.round((new Date(o.deadline)-new Date(o.deadlineFrom||o.deadline))/864e5)+1);const its=(o.items||[]).filter(i=>!i.link);if(its.length)its.forEach(i=>{const c=itemCat(i,o);by[c]=(by[c]||0)+(+i.qty||0)/span});else by[o.service]=(by[o.service]||0)+orderQty(o)/span});
     const over=Object.entries(by).filter(([s,q])=>+cap[s]>0&&q>+cap[s]).map(([s])=>s);
     out.push({k,d:new Date(d),by,n:os.length,over})}
   return out;
@@ -8777,12 +9046,14 @@ function fxRender(){
 {const _er=extRender;extRender=function(){_er();fxRender()}}
 document.addEventListener('click',e=>{
   const t=e.target;if(!(t instanceof Element))return;
-  const se=t.closest('[data-skedit]');if(se){skEdit(se.dataset.skedit);return}
-  const ss=t.closest('[data-sksave]');if(ss){skSave(ss.dataset.sksave);return}
+  const se=t.closest('[data-skedit]');if(se){skEdit(se.dataset.skedit,se.dataset.kind||'');return}
+  const ss=t.closest('[data-sksave]');if(ss){skSave(ss.dataset.sksave,ss.dataset.kind||'');return}
+  const stb=t.closest('[data-sktab]');if(stb){skTab=stb.dataset.sktab;renderStock();return}
+  const spz=t.closest('[data-skpz]');if(spz){spz.parentNode.querySelectorAll('[data-skpz]').forEach(b=>b.setAttribute('aria-pressed',b===spz));return}
   const sd=t.closest('[data-skdel]');if(sd){if(sd.dataset.sure)skDel(sd.dataset.skdel);else{sd.dataset.sure=1;sd.textContent='Точно убрать?'}return}
   const sm=t.closest('[data-skmove]');if(sm){skMoveAsk(sm.dataset.skmove,+sm.dataset.d);return}
   const sg=t.closest('[data-skgo]');if(sg){const v=fxNum($('sk-d').value);if(!(v>0)){const er=$('sk-err');er.textContent='Впишите количество числом.';er.hidden=false;return}
-    skMove(sg.dataset.skgo,v*(+sg.dataset.d),$('sk-why').value.trim()).then(()=>{closeSheet();toast('Склад обновлён')}).catch(er=>toast(handleWriteError(er)));return}
+    skMove(sg.dataset.skgo,v*(+sg.dataset.d),$('sk-why').value.trim(),(document.querySelector('[data-skpz][aria-pressed="true"]')||{dataset:{}}).dataset.skpz).then(()=>{closeSheet();toast('Склад обновлён')}).catch(er=>toast(handleWriteError(er)));return}
   if(t.closest('[data-planedit]')){planEdit();return}
   if(t.closest('[data-plsave]')){planSave();return}
   const tg=t.closest('[data-tag]');if(tg){printTag(tg.dataset.tag);return}
@@ -8960,9 +9231,11 @@ function eqRing(v,s,w,fs){const r=(s-w)/2,C=2*Math.PI*r,f=Math.max(0,Math.min(v,
 /* сколько заработал станок */
 function eqShare(){const m={};equip.forEach(e=>(e.svcs||[]).forEach(s=>m[s]=(m[s]||0)+1));return m}
 function eqOrders(e){const sv=new Set(e.svcs||[]);if(!sv.size)return [];
-  return (sv.has('kaspi')?[...orders,...kVirtualOrders()]:orders).filter(o=>o.status!=='cancel'&&sv.has(o.service)&&(!e.bought||(receivedOf(o)||'9')>=e.bought))}
+  return (sv.has('kaspi')?[...orders,...kVirtualOrders()]:orders).filter(o=>o.status!=='cancel'&&orderCats(o).some(c=>sv.has(c))&&(!e.bought||(receivedOf(o)||'9')>=e.bought))}
+/* доля прибыли заказа, которая приходится на станок: по категориям позиций, деленная между станками одной категории */
+function eqPart(e,o,share){const sv=new Set(e.svcs||[]);let p=0;catShares(o).forEach((sh,c)=>{if(sv.has(c))p+=sh/(share[c]||1)});return p}
 function eqStat(e,share){share=share||eqShare();
-  const fromOrders=Math.round(eqOrders(e).reduce((s,o)=>s+Math.max(0,profitOf(o))/(share[o.service]||1),0));
+  const fromOrders=Math.round(eqOrders(e).reduce((s,o)=>s+Math.max(0,profitOf(o))*eqPart(e,o,share),0));
   const earned=fromOrders+(+e.base||0),price=+e.price||0;
   const pct=e.paidOff?100:price?Math.min(999,Math.floor(earned/price*100)):0;
   return {fromOrders,earned,price,pct,left:e.paidOff?0:Math.max(0,price-earned),over:Math.max(0,earned-price),ok:!!e.paidOff||(price>0&&earned>=price)}}
