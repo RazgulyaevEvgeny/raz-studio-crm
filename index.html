@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#e6edff">
 <script>try{if(localStorage.getItem('raz.theme')==='dark'){document.documentElement.classList.add('dark');document.querySelector('meta[name=theme-color]').content='#0a0f25'}}catch(_){}</script>
 <meta name="robots" content="noindex,nofollow">
-<meta name="app-build" content="20261216200000">
+<meta name="app-build" content="20261217160000">
 <link rel="icon" href="favicon.ico?v=3" sizes="48x48">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=3">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=3">
@@ -2424,6 +2424,7 @@ details.dsec[open]>summary::after{transform:rotate(-135deg);margin-top:4px}
         <div class="fld"><label for="iv-num" id="iv-numl">Номер счёта</label><input id="iv-num" inputmode="numeric" autocomplete="off"></div>
         <div class="fld"><label for="iv-date" id="iv-datel">Дата счёта</label><input id="iv-date" data-dm placeholder="дд.мм" inputmode="numeric" maxlength="5" autocomplete="off"></div>
       </div>
+      <div id="iv-kindw"><div class="fld"><span class="lb" id="iv-kind-lb">Что в счёте: товар или услуга? *</span><div class="seg kind-seg" id="iv-kind" role="group" aria-labelledby="iv-kind-lb"><button type="button" data-kind="goods" aria-pressed="false">📦 Товар</button><button type="button" data-kind="service" aria-pressed="false">🛠 Услуга</button></div><span class="hint kind-h"></span></div></div>
       <div id="iv-kids"></div>
       <div class="fld"><span class="lb">Что в счёте</span><div class="exps" id="iv-lines"></div></div>
       <div class="iv-add">
@@ -2577,6 +2578,7 @@ details.dsec[open]>summary::after{transform:rotate(-135deg);margin-top:4px}
           <div class="fld"><label for="d-num">Номер счёта</label><input id="d-num" inputmode="numeric" autocomplete="off"></div>
           <div class="fld"><label for="d-date">Дата счёта</label><input id="d-date" data-dm placeholder="дд.мм" inputmode="numeric" maxlength="5" autocomplete="off"></div>
         </div>
+        <div class="fld"><span class="lb" id="d-kind-lb">Что в счёте: товар или услуга? *</span><div class="seg kind-seg" id="d-kind" role="group" aria-labelledby="d-kind-lb"><button type="button" data-kind="goods" aria-pressed="false">📦 Товар</button><button type="button" data-kind="service" aria-pressed="false">🛠 Услуга</button></div><span class="hint kind-h"></span></div>
         <div id="d-kids"></div>
         <div class="inv-sum" id="d-sum"></div>
         <button class="btn primary" type="button" id="d-make">Сформировать счёт на оплату</button>
@@ -4280,8 +4282,15 @@ function addExpense(){
    invoices:[{id,num,date,buyer,lines:[{name,qty,unit,price}],createdAt,updatedAt,by}]} — отдельные счета без заказа.
    У заказа: legal (галочка «Юрлицо»), buyer {name,bin,addr,contract}, invoice {num,date}; такие заказы тоже попадают в список счетов.
    Счёт по типовой форме РК («Счет на оплату» с образцом платёжного поручения), печать или PDF прямо из браузера. */
-const REQ_F=[['name','Наименование (как в документах)','ИП Разгуляев Е. К.',1],['bin','БИН / ИИН','12 цифр'],['kbe','Кбе','19'],['addr','Адрес','г. Павлодар, ул. Абая, 115а',1],['bank','Банк','АО «Kaspi Bank»',1],['iik','ИИК (номер счёта)','KZ00 0000 0000 0000 0000',1],['bik','БИК','CASPKZKA'],['knp','Код назначения платежа','859'],['boss','Подпись: исполнитель (ФИО)','Рябиков Е. К.',1]];
+const REQ_F=[['name','Наименование (как в документах)','ИП Разгуляев Е. К.',1],['bin','БИН / ИИН','12 цифр'],['kbe','Кбе','19'],['addr','Адрес','г. Павлодар, ул. Абая, 115а',1],['bank','Банк','АО «Kaspi Bank»',1],['iik','ИИК (номер счёта)','KZ00 0000 0000 0000 0000',1],['bik','БИК','CASPKZKA'],['knp','КНП, если в счёте не выбрано «товар/услуга»','859'],['boss','Подпись: исполнитель (ФИО)','Рябиков Е. К.',1]];
 const INV_BOSS='Рябиков Е. К.';
+/* товар или услуга → код назначения платежа (КНП) в счёте */
+const KNP={goods:{l:'Товар',c:'710',t:'оплата за товары'},service:{l:'Услуга',c:'859',t:'оплата за услуги'}};
+const kindGet=id=>{const b=document.querySelector('#'+id+' [aria-pressed="true"]');return b?b.dataset.kind:''};
+function kindSet(id,k){document.querySelectorAll('#'+id+' [data-kind]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.kind===k)));
+  const seg=$(id);seg.classList.remove('need');const h=seg.parentNode.querySelector('.kind-h');
+  if(h)h.textContent=KNP[k]?'В счёте будет код назначения платежа '+KNP[k].c+' ('+KNP[k].t+').':'Выберите: от этого зависит код назначения платежа (КНП) в счёте.'}
+function kindNeed(id,errId){const seg=$(id);seg.classList.add('need');showErr(errId,'Выберите, что в счёте: товар или услуга.');seg.scrollIntoView({block:'center',behavior:'smooth'})}
 /* реквизиты студии по умолчанию: подставляются, пока в wa_anna/requisites ничего не сохранено */
 const REQ_DEF={name:'ИП РАЗГУЛЯЕВ',bin:'970223350159',addr:'г. Павлодар, ул. Академика Чокина, д. 25, кв/офис 167',bank:'АО «Kaspi Bank»',bik:'CASPKZKA',iik:'KZ85722S000046171476',kbe:'19',knp:'',boss:INV_BOSS};
 /* постоянные контрагенты, которые есть с самого начала */
@@ -4353,7 +4362,7 @@ const linesTot=L=>r2(L.reduce((s,l)=>s+lineSum(l),0));
 function allInvoices(){
   const A=legal.invoices.map(v=>({...v,src:'own',total:linesTot(v.lines||[])}));
   ordersRaw.filter(o=>o.legal&&o.buyer&&o.buyer.name).forEach(o=>{const L=orderLines(o);
-    A.push({id:'o:'+o.id,src:'order',orderId:o.id,orderNum:o.num,num:(o.invoice&&o.invoice.num)||String(o.num||''),date:(o.invoice&&o.invoice.date)||receivedOf(o),buyer:o.buyer,lines:L,total:linesTot(L),paid:+o.price>0&&!debtOf(o)})});
+    A.push({id:'o:'+o.id,src:'order',orderId:o.id,orderNum:o.num,num:(o.invoice&&o.invoice.num)||String(o.num||''),date:(o.invoice&&o.invoice.date)||receivedOf(o),kind:(o.invoice&&o.invoice.kind)||'',buyer:o.buyer,lines:L,total:linesTot(L),paid:+o.price>0&&!debtOf(o)})});
   return A.sort((a,b)=>(b.date||'').localeCompare(a.date||'')||(parseInt(b.num)||0)-(parseInt(a.num)||0));
 }
 const nextInvNum=()=>String(allInvoices().reduce((m,v)=>Math.max(m,parseInt(v.num)||0),0)+1);
@@ -4362,7 +4371,7 @@ function fillDocs(o,id){
   const b=o.buyer||{},iv=o.invoice||{};
   $('f-legal').checked=!!o.legal;$('tab-docs').hidden=!o.legal;
   $('d-name').value=b.name||'';$('d-bin').value=b.bin||'';$('d-addr').value=b.addr||'';$('d-contract').value=b.contract||'';
-  $('d-num').value=iv.num||'';setDM($('d-date'),iv.date||todayStr());$('d-kids').innerHTML='';delete $('d-kids').dataset.for;
+  $('d-num').value=iv.num||'';setDM($('d-date'),iv.date||todayStr());kindSet('d-kind',iv.kind||'');$('d-kids').innerHTML='';delete $('d-kids').dataset.for;
   if(o.legal&&db){loadStudioReq();loadLegal()}
 }
 const docBuyer=()=>({name:$('d-name').value.trim(),bin:$('d-bin').value.replace(/\s/g,''),addr:$('d-addr').value.trim(),contract:$('d-contract').value.trim()});
@@ -4388,8 +4397,9 @@ function makeInvoice(){
   if(!date){showErr('f-err','Укажите дату счёта, например 19.10.');$('d-date').focus();return}
   const num=$('d-num').value.trim();
   if(!num){showErr('f-err','Впишите номер счёта.');$('d-num').focus();return}
+  const kind=kindGet('d-kind');if(!kind){kindNeed('d-kind','f-err');return}
   const L=invLines();if(!L.length){renderDocs();return}
-  showInvoice({num,date,buyer:b,lines:L});
+  showInvoice({num,date,buyer:b,lines:L,kind});
 }
 /* ---- сам счёт ---- */
 /* сумма прописью: «Сто двадцать тысяч тенге 00 тиын» */
@@ -4408,7 +4418,7 @@ function sumWords(n){
 }
 const m2=n=>r2(n).toLocaleString('ru-RU',{minimumFractionDigits:2,maximumFractionDigits:2});
 const ivDate=iso=>{const [y,m,d]=iso.split('-').map(Number);return d+' '+MONTHS_GEN[m-1]+' '+y+' г.'};
-async function showInvoice({num,date,buyer:b,lines:L}){
+async function showInvoice({num,date,buyer:b,lines:L,kind}){
   if(db)await loadStudioReq();
   const R=reqNow();
   if(!reqOk(R)){toast('Сначала заполните реквизиты студии в разделе «Документы».');return}
@@ -4420,7 +4430,7 @@ async function showInvoice({num,date,buyer:b,lines:L}){
   <table class="iv-bank"><tr><td><b>Бенефициар:</b></td><td class="c"><b>ИИК</b></td><td class="c"><b>Кбе</b></td></tr>
   <tr><td><b>${esc(R.name)}</b><br>БИН: ${esc(R.bin)}</td><td class="c"><b>${esc(R.iik)}</b></td><td class="c"><b>${esc(R.kbe||'')}</b></td></tr>
   <tr><td>Банк бенефициара:</td><td class="c"><b>БИК</b></td><td class="c"><b>Код назначения платежа</b></td></tr>
-  <tr><td>${esc(R.bank)}</td><td class="c"><b>${esc(R.bik)}</b></td><td class="c"><b>${esc(R.knp||'')}</b></td></tr></table>
+  <tr><td>${esc(R.bank)}</td><td class="c"><b>${esc(R.bik)}</b></td><td class="c"><b>${esc(KNP[kind]?KNP[kind].c:(R.knp||''))}</b></td></tr></table>
   <h1>Счет на оплату № ${esc(num)} от ${esc(ivDate(date))}</h1>
   <table class="iv-party"><tr><td>Поставщик:</td><td><b>${party(R.bin,R.name,R.addr)}</b></td></tr>
   <tr><td>Покупатель:</td><td><b>${party(b.bin,b.name,b.addr)}</b></td></tr>
@@ -4734,6 +4744,7 @@ const DC_F=[['all','Все'],['invoice','Счета на оплату'],['waybil
 function docRow(v,chain){
   const T=DOC_T[v.type],kids=chain&&v.type!=='sf'?kidsOf(v.id):[];
   const sub=[v.buyer.name+' · БИН '+(v.buyer.bin||'—')];
+  if(v.type==='invoice')sub.push(KNP[v.kind]?KNP[v.kind].l.toLowerCase()+', КНП '+KNP[v.kind].c:'товар/услуга не выбрано');
   if(!chain&&v.from){const p=findDoc(v.from);if(p)sub.push('на основании: '+DOC_T[p.type].n+' № '+p.num)}
   const gk=kids.flatMap(k=>[k,...kidsOf(k.id)]);
   const has=t=>kids.some(k=>k.type===t);
@@ -4824,6 +4835,7 @@ function openIv(id,bin,o={}){
   $('iv-numl').textContent='Номер: '+T.n;$('iv-datel').textContent='Дата';
   $('iv-num').value=v?v.num:base?base.num:nextDocNum(ivType);/* документ по счёту берёт номер счёта */setDM($('iv-date'),v?v.date:todayStr());
   $('iv-kids').innerHTML=v?kidNumsHtml(v.id):'';
+  $('iv-kindw').hidden=ivType!=='invoice';kindSet('iv-kind',v?(v.kind||''):'');$('iv-err').hidden=true;
   ivLinesE=(v?v.lines:base?base.lines:[]||[]).map(l=>({...l}));renderIvLines();
   $('iv-del').innerHTML=v&&canWrite?'<button class="btn danger sm" type="button" id="iv-delb">Удалить</button>':'';
   $('iv-err').hidden=true;$('ived').hidden=false;
@@ -4856,13 +4868,14 @@ async function saveIv(show){
   const num=$('iv-num').value.trim();if(!num){showErr('iv-err','Впишите номер.');$('iv-num').focus();return}
   const date=valIso($('iv-date'));if(!date){showErr('iv-err','Укажите дату, например 19.10.');$('iv-date').focus();return}
   if(!ivLinesE.length){showErr('iv-err','Добавьте хотя бы одну строку.');$('iv-ln').focus();return}
+  const kind=kindGet('iv-kind');if(ivType==='invoice'&&!kind){kindNeed('iv-kind','iv-err');return}
   const now=Date.now(),id=ivEdit==='new'?uid():ivEdit,lines=ivLinesE.map(l=>({name:l.name,qty:+l.qty||0,unit:l.unit||'шт',price:+l.price||0}));
   const by=ROLE().name||'',kn=kidNumsRead('iv-kids');let made=null,sf=null;
   const btns=document.querySelectorAll('#iv-form .ed-foot .btn');btns.forEach(b=>b.disabled=true);
   try{
     await legalMut(c=>{
       if(ivType==='invoice'){const prev=c.invoices.find(x=>x.id===id);c.invoices=c.invoices.filter(x=>x.id!==id);
-        made={id,num,date,buyer,lines,createdAt:prev?prev.createdAt:now,updatedAt:now,by};c.invoices.push(made);made={...made,type:'invoice'}}
+        made={id,num,date,kind,buyer,lines,createdAt:prev?prev.createdAt:now,updatedAt:now,by};c.invoices.push(made);made={...made,type:'invoice'}}
       else{const prev=c.docs.find(x=>x.id===id);c.docs=c.docs.filter(x=>x.id!==id);
         made={id,type:ivType,from:ivFrom||'',num,date,buyer,lines,createdAt:prev?prev.createdAt:now,updatedAt:now,by};c.docs.push(made);
         /* после накладной счёт-фактура формируется сама; при правке накладной она обновляется вместе с ней */
@@ -4904,6 +4917,7 @@ $('iv-form').addEventListener('submit',e=>{e.preventDefault();saveIv(true)});
 document.addEventListener('click',e=>{
   const t=e.target;
   if(t.closest('[data-ivclose]')){closeIv();return}
+  const kb=t.closest('.kind-seg [data-kind]');if(kb){if(!canWrite)return;kindSet(kb.parentNode.id,kb.dataset.kind);(kb.parentNode.id==='iv-kind'?$('iv-err'):$('f-err')).hidden=true;return}
   const rm=t.closest('[data-ivrm]');if(rm){ivLinesE.splice(+rm.dataset.ivrm,1);renderIvLines();return}
   if(t.closest('#iv-delb')){delIv();return}
   if(t.closest('#bf-delb')){delBuyer(bEdit);return}
@@ -5706,7 +5720,7 @@ function formData(){
     qty:edItems.length?edItems.reduce((s,i)=>s+(+i.qty||0),0):(edOrig&&edOrig.qty!=null?edOrig.qty:null),desc:$('f-desc').value.trim(),
     status:$('f-status').value,price:num($('f-price').value),paid:num($('f-paid').value),
     owner:$('f-owner').value.trim(),notes:$('f-notes').value.trim(),stNote:$('f-stnote').value.trim(),
-    ...($('f-legal').checked||(edOrig&&edOrig.legal!=null)?{legal:$('f-legal').checked,buyer:docBuyer(),invoice:{num:$('d-num').value.trim(),date:$('d-date').dataset.iso||''}}:{})
+    ...($('f-legal').checked||(edOrig&&edOrig.legal!=null)?{legal:$('f-legal').checked,buyer:docBuyer(),invoice:{num:$('d-num').value.trim(),date:$('d-date').dataset.iso||'',kind:kindGet('d-kind')}}:{})
   };
 }
 function showErr(id,msg){const e=$(id);e.textContent=msg;e.hidden=false}
@@ -8127,6 +8141,10 @@ body>.shell{transition-duration:.25s!important}
 .fab-menu{display:flex;flex-direction:column;gap:6px}.fab-menu .mrow{min-height:46px;font:600 16px var(--f);justify-content:flex-start;padding:0 14px}
 .fab{-webkit-touch-callout:none;user-select:none}
 /* задача 9: переключатель «Кто получает» */
+.kind-seg{align-self:flex-start;background:var(--fill,var(--paper))}
+.kind-seg button{min-height:36px;padding:0 18px}
+.kind-seg button[aria-pressed="true"]{background:var(--blue)!important;color:#fff!important}
+.kind-seg.need{box-shadow:0 0 0 2px var(--red,#e5484d)}
 .own-seg{align-self:flex-start;background:var(--fill,var(--paper))}
 .own-seg button{min-height:34px;padding:0 18px}
 .own-seg button[aria-pressed="true"]{background:var(--blue)!important;color:#fff!important}
