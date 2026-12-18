@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#e6edff">
 <script>try{if(localStorage.getItem('raz.theme')==='dark'){document.documentElement.classList.add('dark');document.querySelector('meta[name=theme-color]').content='#0a0f25'}}catch(_){}</script>
 <meta name="robots" content="noindex,nofollow">
-<meta name="app-build" content="20261217160000">
+<meta name="app-build" content="20261217200000">
 <link rel="icon" href="favicon.ico?v=3" sizes="48x48">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=3">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=3">
@@ -169,7 +169,17 @@
 .sk-q{display:flex;flex-direction:column;align-items:flex-end;text-align:right}.sk-q b{font:700 15px var(--f);white-space:nowrap}.sk-r.low .sk-q b{color:var(--danger)}
 .sk-b{display:flex;gap:6px}.sk-b .btn{background:var(--tile)}
 .sk-seg{display:flex;gap:6px;flex-wrap:wrap;margin:2px 0 10px}.sk-seg button{min-height:36px;padding:0 14px;border-radius:999px;background:var(--tile);font:600 13.5px var(--f);color:var(--ink);border:0;cursor:pointer}.sk-seg button[aria-pressed="true"]{background:var(--blue);color:#fff}.sk-seg em{font-style:normal;opacity:.7;margin-left:3px}
-.sk-szp{margin:0}.sk-n small.warn{color:var(--warn-o,#d97706)}
+.sk-szp{margin:0}
+.sk-kpi{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.sk-kpi div{background:var(--tile);border-radius:16px;padding:12px 14px}.sk-kpi span{color:var(--muted);font-size:12.5px}.sk-kpi b{display:block;font:800 22px var(--f);margin-top:2px}.sk-kpi b.bad{color:var(--danger)}
+.sk-find{background:var(--tile)}.sk-seg .sk-add{margin-left:auto;background:none;color:var(--blue)}
+.sk-mv{display:flex;flex-direction:column;gap:6px}.sk-mr{display:grid;grid-template-columns:110px minmax(0,1fr) auto;gap:10px;align-items:center;background:var(--paper);border-radius:12px;padding:9px 12px;font-size:13.5px}
+.sk-mr .d{color:var(--muted);font-size:12.5px}.sk-mr .n{display:flex;flex-direction:column;min-width:0}.sk-mr .n small{color:var(--muted);font-size:12px}.sk-mr .v{font-weight:700;white-space:nowrap}.sk-mr .v.p{color:var(--ok)}.sk-mr .v.m{color:var(--danger)}
+.rec-box{background:var(--tile);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:8px}.rec-box h4{margin:0;font:700 14px var(--f)}.rec-box p{margin:0;color:var(--muted);font-size:12.5px}
+.rec-r{display:grid;grid-template-columns:minmax(0,1fr) 86px 44px 28px;gap:6px;align-items:center;font-size:13.5px}.rec-r b{font-weight:600;display:flex;flex-direction:column;min-width:0}.rec-r b small{font:500 11.5px var(--fb);color:var(--muted)}
+.rec-r input{border:0;background:var(--paper);border-radius:10px;min-height:38px;padding:0 10px;width:100%;min-width:0;font:inherit}.rec-r span{color:var(--muted)}
+.calc-l{background:color-mix(in srgb,var(--ok) 10%,var(--paper));border-radius:12px;padding:10px 12px;font-size:13px}.calc-l[hidden]{display:none}
+.si-w{background:var(--tile)}
+@media(max-width:600px){.sk-kpi{gap:6px}.sk-kpi div{padding:9px 10px}.sk-kpi b{font-size:16px}.sk-mr{grid-template-columns:minmax(0,1fr) auto}.sk-mr .d{grid-column:1/-1}}.sk-n small.warn{color:var(--warn-o,#d97706)}
 .sk-sz{display:flex;gap:5px;flex-wrap:wrap;margin-top:5px}.sk-sz span{display:inline-flex;gap:4px;align-items:center;min-height:24px;padding:0 8px;border-radius:999px;background:var(--tile);font:600 12px var(--f);color:var(--ink)}.sk-sz span i{font-style:normal;color:var(--muted);font-weight:500}.sk-sz span.z{color:var(--danger)}
 .sk-szg{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}.sk-szg label{display:flex;flex-direction:column;gap:4px;font:600 12.5px var(--f);color:var(--muted);text-align:center}.sk-szg input{text-align:center;font:600 15px var(--f);min-width:0;width:100%}
 .sk-2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.sk-f{display:flex;justify-content:space-between;gap:10px;margin-top:4px}
@@ -639,7 +649,24 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
 .oi-step{font:600 12.5px var(--f);color:var(--muted);margin:2px 2px 0}
 .oi-form .svc-pick button{background:var(--paper)}
 .oi-form .svc-pick button[aria-pressed="true"]{background:var(--blue);color:#fff}
-.oi-pos button small{font:500 11.5px var(--fb);opacity:.7;margin-left:6px}
+.mq{display:flex;align-items:center;gap:6px;background:var(--paper);border-radius:12px;min-height:44px;padding:0 12px;cursor:text}
+.mq:focus-within{box-shadow:0 0 0 2px var(--blue)}
+.mq-i{width:18px;height:18px;flex:none;color:var(--muted)}
+.mq input,.fld .mq input,.fld .mq input:focus,.mq input:focus,.mq input:focus-visible{flex:1;min-width:0;border:0!important;background:none!important;min-height:42px;padding:0!important;font:inherit;color:var(--ink);outline:none!important;box-shadow:none!important;border-radius:0!important}
+.mq-chev{color:var(--muted);font-size:13px;flex:none}
+.mq-tag{display:inline-flex;align-items:center;gap:6px;flex:none;background:var(--blue);color:#fff;border-radius:999px;padding:5px 10px;font:600 13px var(--f);border:0;cursor:pointer;white-space:nowrap}
+.mq-tag b{font-weight:700;opacity:.85}
+.mq-menu{background:var(--paper);border-radius:14px;box-shadow:0 10px 30px rgba(0,0,40,.16);padding:6px;display:flex;flex-direction:column;max-height:320px;overflow:auto}
+.mq-menu[hidden]{display:none}
+.mq-menu button{display:flex;justify-content:space-between;align-items:center;gap:10px;text-align:left;padding:9px 12px;border-radius:10px;border:0;background:none;font:600 14px var(--f);color:var(--ink);cursor:pointer;min-height:40px}
+.mq-menu button.hl,.mq-menu button:hover{background:var(--tile)}
+.mq-menu small{color:var(--muted);font:500 12.5px var(--fb);white-space:nowrap;text-align:right}
+.mq-menu mark{background:color-mix(in srgb,var(--blue) 20%,transparent);color:inherit;border-radius:3px}
+.mq-menu .grp{font:700 11px var(--f);color:var(--muted);text-transform:uppercase;letter-spacing:.04em;padding:8px 12px 3px}
+.mq-menu .none{padding:10px 12px;color:var(--muted);font-size:13px}
+.oi-add .oi-m{grid-column:1/-1}
+.oi-add .combo.oi-n{position:relative}.oi-add .oi-ni{position:absolute;left:12px;top:50%;transform:translateY(-50%);pointer-events:none;z-index:1}
+.oi-form .oi-add #oi-name{padding-left:38px!important}
 .oi-form .oi-add input{background:var(--paper)}
 .oi-form .oi-add{grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto}.oi-form .oi-add .oi-n{grid-column:1/-1}
 .oi-sub select{background:var(--tile)!important;min-height:36px;border:0;border-radius:10px}
@@ -2045,6 +2072,7 @@ details.dsec[open]>summary::after{transform:rotate(-135deg);margin-top:4px}
       <button class="pill" type="button" data-go="calendar"><svg class="pi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Календарь <span class="n hot" id="n-late" hidden>0</span></button>
       <button class="pill" type="button" data-go="office"><svg class="pi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="14" rx="3"/><path d="M3 10h18M16 15h2"/></svg><span class="lf">Расходы офиса</span><span class="ls">Расходы</span></button>
       <button class="pill" type="button" data-go="supplies"><svg class="pi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8l9-5 9 5v8l-9 5-9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg>Закупки</button>
+      <button class="pill" type="button" data-go="stock"><svg class="pi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21V9l9-6 9 6v12"/><path d="M7 21v-8h10v8M7 17h10"/></svg>Склад</button>
       <button class="pill" type="button" data-go="equip"><svg class="pi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.3 5.3L3.5 17.5a2.1 2.1 0 0 0 3 3l5.9-5.9a4 4 0 0 0 5.3-5.3l-2.5 2.5-2.6-.4-.4-2.6z"/></svg>Оборудование</button>
       <button class="pill" type="button" data-go="cams" data-nomenu hidden><svg class="pi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="6" width="13.5" height="12" rx="3"/><path d="M16 10.5l5-3v9l-5-3"/></svg>Камеры</button>
       <button class="pill" type="button" data-go="clients"><svg class="pi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6 6 0 0 1 3.5 6"/></svg>Клиенты</button>
@@ -2217,6 +2245,13 @@ details.dsec[open]>summary::after{transform:rotate(-135deg);margin-top:4px}
   </section>
   <section id="p-office" class="page" style="gap:16px" hidden></section>
   <section id="p-supplies" class="page" style="gap:16px" hidden></section>
+  <!-- СКЛАД -->
+  <section id="p-stock" class="page" style="gap:14px" hidden>
+    <div class="ph"><div><h1>Склад</h1><p id="sk-sub">Расходники и базовые вещи: приход, остатки, что входит в состав</p></div><div class="btns"><button class="btn primary" type="button" data-skin="">+ Приход</button></div></div>
+    <div class="sk-kpi" id="sk-kpi"></div>
+    <div class="mq sk-find"><svg class="mq-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="sk-q" autocomplete="off" placeholder="Найти на складе" aria-label="Найти на складе"></div>
+    <div id="stock-box"></div>
+  </section>
   <!-- ОБОРУДОВАНИЕ -->
   <section id="p-equip" class="page" style="gap:16px" hidden>
     <div class="ph"><div><h1>Оборудование</h1><p id="eq-sub"></p></div><div class="btns"><button class="btn primary" type="button" data-eqnew>Добавить оборудование</button></div></div>
@@ -2486,10 +2521,13 @@ details.dsec[open]>summary::after{transform:rotate(-135deg);margin-top:4px}
         <div class="oi-conv" id="oi-conv" hidden></div>
         <div class="oitems" id="oi-list" aria-labelledby="oi-lb"></div>
         <div class="oi-form" id="oi-form">
-        <span class="oi-step" id="svc-lb">1. Категория</span><div class="svc-pick" id="svc-pick" role="group" aria-labelledby="svc-lb"></div>
-        <span class="oi-step" id="oi-pos-lb">2. Позиция</span><div class="svc-pick oi-pos" id="oi-pos" role="group" aria-labelledby="oi-pos-lb"></div>
+        <label class="oi-step" for="oc-q">1. Категория</label>
+        <div class="mq" id="oc-w"><svg class="mq-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><span class="mq-tag" id="oc-tag" hidden></span><input id="oc-q" autocomplete="off" placeholder="Найти категорию: вин, dtf, суб…" role="combobox" aria-expanded="false" aria-controls="oc-m"><span class="mq-chev" aria-hidden="true">▾</span></div>
+        <div class="mq-menu" id="oc-m" role="listbox" hidden></div>
+        <label class="oi-step" for="oi-name">2. Позиция</label>
         <div class="oi-add" id="oi-add">
-          <div class="combo oi-n"><input id="oi-name" autocomplete="off" placeholder="Позиция: футболка, DTF-лист, доставка" aria-label="Название позиции"><button class="combo-btn" type="button" id="oi-name-btn" aria-label="Выбрать из прайса и прошлых заказов" aria-haspopup="listbox" data-x="1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button></div>
+          <div class="combo oi-n"><svg class="mq-i oi-ni" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="oi-name" autocomplete="off" placeholder="Найти позицию или вписать своё название" aria-label="Название позиции" role="combobox" aria-expanded="false" aria-controls="op-m"><button class="combo-btn" type="button" id="oi-name-btn" aria-label="Выбрать из прайса и прошлых заказов" aria-haspopup="listbox" data-x="1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button></div>
+          <div class="mq-menu oi-m" id="op-m" role="listbox" hidden></div>
           <div class="oi-calc" id="oi-calc" hidden></div>
           <div class="oi-calc oi-p3d" id="oi-p3d" hidden></div>
           <div class="suffix oi-p"><input id="oi-price" type="number" step="1" inputmode="numeric" placeholder="Цена" aria-label="Цена за единицу"><span>₸</span></div>
@@ -3143,7 +3181,7 @@ const MGR_LIMITS=false;const mgrLimited=()=>MGR_LIMITS&&isMgr();
 function applyRoleWrite(){canWrite=baseWrite&&!(mgrLimited()&&(MGR_LOCKED.includes(page)||pEditing||qEditing));const f=document.querySelector('.fab');if(f)f.hidden=!canWrite}
 function go(p,opts={}){
   page=p;applyRoleWrite();
-  ['home','orders','kaspi','calendar','office','supplies','equip','cams','music','docs','projects','prices','analytics','clients','anna','sasha','daulet'].forEach(x=>$('p-'+x).hidden=x!==p);
+  ['home','orders','kaspi','calendar','office','supplies','stock','equip','cams','music','docs','projects','prices','analytics','clients','anna','sasha','daulet'].forEach(x=>$('p-'+x).hidden=x!==p);
   document.querySelectorAll('.pills [data-go]').forEach(b=>b.classList.toggle('on',b.dataset.go===p));
   if(p==='calendar'){selDay=opts.day||selDay||todayStr();const [y,m]=selDay.split('-').map(Number);calY=y;calM=m-1}
   render();
@@ -4063,20 +4101,64 @@ const prCand=(x,src)=>({name:x.name,price:x.calc?calcMin(x.calc):+x.price||0,uni
 /* категория заказа для совместимости (бот, экран цеха, старые отчёты): главная по сумме позиций */
 function edService(){return edItems.length?mainCat(edItems):edK.length?'kaspi':(edOrig&&SV[edOrig.service]?edOrig.service:'other')}
 function renderSvcPick(){
-  $('svc-pick').innerHTML=SERVICES.filter(s=>s.id!=='kaspi').map(s=>`<button type="button" data-pick="${s.id}" aria-pressed="${edSvc===s.id}" ${canWrite?'':'disabled'}>${esc(s.label)}</button>`).join('');
+  const tg=$('oc-tag'),sv=SV[edSvc];tg.hidden=!sv;if(sv)tg.innerHTML=esc(sv.label)+' <b aria-label="Убрать категорию">✕</b>';
+  $('oc-q').placeholder=sv?'Сменить категорию':'Найти категорию: вин, dtf, суб…';
   $('custom-wrap').hidden=!(edOrig&&edOrig.customService&&!edItems.length);
   $('oi-form').hidden=!canWrite;
   renderOiPos();renderOiOn();renderOiUse();
   if($('oi-p3d'))renderOiP3d();
 }
 const szBtns=(st,cur,attr)=>SIZES.map(z=>{const n=+((st.sizes||{})[z])||0;return `<button type="button" ${attr}="${z}" aria-pressed="${cur===z}"${n>0?'':' class="no"'}>${z}<small>${fmtQty(n)}</small></button>`}).join('');
-function renderOiPos(){
-  const w=$('oi-pos');if(!w)return;
-  const list=prSorted().filter(x=>x.svc===edSvc);
-  const pr=list.map(x=>`<button type="button" data-oipos="${esc(x.id)}" aria-pressed="${!!oiPick&&oiPick.pid===x.id}">${esc(x.name)}<small>${+x.price?esc(priceTxt(x)):x.calc||x.calc3d?'расчёт':''}</small></button>`).join('');
-  const bs=edSvc==='base'?stBase().map(x=>`<button type="button" data-oibase="${esc(x.id)}" aria-pressed="${!!oiBase&&oiBase.sid===x.id}">${esc(x.name)}<small>${fmtQty(sumSizes(x.sizes))} шт</small></button>`).join(''):'';
-  w.innerHTML=pr+bs+`<button type="button" data-oipos="" aria-pressed="${!oiPick&&!oiBase&&!!$('oi-name').value.trim()}">+ своё название</button>`;
+/* поиск: категория и позиция выбираются из выпадающего списка под строкой */
+const mqNorm=t=>String(t||'').toLowerCase().replace(/ё/g,'е').trim();
+const mqMark=(t,q)=>{const s=String(t||''),i=q?mqNorm(s).indexOf(q):-1;return i<0?esc(s):esc(s.slice(0,i))+'<mark>'+esc(s.slice(i,i+q.length))+'</mark>'+esc(s.slice(i+q.length))};
+const CAT_ALIAS={vinyl:'винил наклейка оракал плёнка',dtf:'дтф dtf',subl:'сублимация кружка',embroidery:'вышивка',print3d:'3d 3д печать топпер',sign3d:'3d 3д вывеска',printing:'распечатка печать копия',polygraphy:'визитки листовки',base:'футболка худи вещи',design:'макет логотип дизайн',delivery:'доставка',other:'другое'};
+let ocOpen=false,opOpen=false,mqHl=-1;
+function renderOcMenu(){
+  const m=$('oc-m');m.hidden=!ocOpen;$('oc-q').setAttribute('aria-expanded',ocOpen);if(!ocOpen)return;
+  const q=mqNorm($('oc-q').value);
+  const L=SERVICES.filter(s=>s.id!=='kaspi'&&(!q||mqNorm(s.label).includes(q)||(CAT_ALIAS[s.id]||'').includes(q)));
+  if(mqHl>=L.length)mqHl=L.length-1;if(q&&mqHl<0&&L.length)mqHl=0;
+  m.innerHTML=L.length?L.map((s,k)=>{const n=prices.filter(x=>x.svc===s.id).length+(s.id==='base'?stBase().length:0);
+    return `<button type="button" role="option" data-occat="${s.id}" class="${k===mqHl?'hl':''}" aria-selected="${edSvc===s.id}"><span>${mqMark(s.label,q)}</span><small>${n?n+' '+plural(n,'позиция','позиции','позиций'):''}</small></button>`}).join('')
+    :'<div class="none">Такой категории нет. Без категории поиск позиции идёт по всему прайсу.</div>';
 }
+/* что показать в списке позиций: прайс выбранной категории (или весь), наши вещи, прошлые заказы, своё название */
+function opList(){
+  const q=mqNorm($('oi-name').value),out=[],hit=n=>!q||mqNorm(n).includes(q);
+  const pr=prSorted().filter(x=>x.svc!=='kaspi'&&(!edSvc||x.svc===edSvc)&&hit(x.name));
+  const grp=new Map();pr.forEach(x=>{const k=x.svc;if(!grp.has(k))grp.set(k,[]);grp.get(k).push(x)});
+  grp.forEach((L,k)=>{out.push({g:(SV[k]||SV.other).label});L.slice(0,edSvc?60:12).forEach(x=>out.push({t:'pr',x}))});
+  if(edSvc==='base'||!edSvc){const b=stBase().filter(x=>hit(x.name));if(b.length){out.push({g:'Наши вещи на складе'});b.forEach(x=>out.push({t:'base',x}))}}
+  const seen=new Set(prices.map(x=>mqNorm(x.name))),hist=[];
+  orders.slice().sort((a,b)=>(b.updatedAt||b.createdAt||0)-(a.updatedAt||a.createdAt||0)).forEach(o=>{if(o.id===editing)return;(o.items||[]).forEach(i=>{const k=mqNorm(i.name);if(!k||seen.has(k)||i.link||!hit(i.name))return;if(edSvc&&itemCat(i,o)!==edSvc)return;seen.add(k);hist.push(i)})});
+  if(hist.length){out.push({g:'Ранее в заказах'});hist.slice(0,q?8:5).forEach(i=>out.push({t:'hist',x:i}))}
+  if(q&&!out.some(r=>r.x&&mqNorm(r.x.name)===q))out.push({t:'own'});
+  return out;
+}
+let opRows=[];
+function renderOpMenu(){
+  const m=$('op-m');m.hidden=!opOpen;$('oi-name').setAttribute('aria-expanded',opOpen);if(!opOpen)return;
+  const q=mqNorm($('oi-name').value);opRows=opList();const pick=opRows.filter(r=>r.t);
+  if(mqHl>=pick.length)mqHl=pick.length-1;
+  let k=-1;
+  m.innerHTML=opRows.length?opRows.map(r=>{if(r.g)return `<div class="grp">${esc(r.g)}</div>`;k++;const c=k===mqHl?'hl':'';
+    if(r.t==='pr'){const x=r.x,uc=unitCostOf(x);return `<button type="button" role="option" class="${c}" data-opk="${k}"><span>${mqMark(x.name,q)}</span><small>${x.calc||x.calc3d?'расчёт':esc(priceTxt(x))}${uc&&!x.calc&&!x.calc3d?' · себест. '+esc(money(uc)):''}</small></button>`}
+    if(r.t==='base')return `<button type="button" role="option" class="${c}" data-opk="${k}"><span>${mqMark(r.x.name,q)}</span><small>${fmtQty(sumSizes(r.x.sizes))} шт${+r.x.sell?' · '+esc(money(r.x.sell)):''}</small></button>`;
+    if(r.t==='hist')return `<button type="button" role="option" class="${c}" data-opk="${k}"><span>${mqMark(r.x.name,q)}</span><small>${esc(money(r.x.price))}</small></button>`;
+    return `<button type="button" role="option" class="${c}" data-opk="${k}"><span>+ своё название «${esc($('oi-name').value.trim())}»</span><small></small></button>`}).join('')
+    :`<div class="none">${edSvc?'В этой категории в прайсе пока ничего нет. Впишите своё название или добавьте позицию в «Прайс».':'Прайс пока пустой. Впишите название позиции.'}</div>`;
+  const h=m.querySelector('.hl');if(h)h.scrollIntoView({block:'nearest'});
+}
+function setCat(id){edSvc=id;oiBase=null;if(!ON_CATS.has(edSvc))oiOn=null;const px=oiPick&&prices.find(x=>x.id===oiPick.pid);
+  if(px&&px.svc!==edSvc){oiPick=null;oiUse=null;oiCalc=null;$('oi-name').value='';$('oi-price').value='';renderOiCalc();oiTierHint()}renderSvcPick()}
+function opPick(k){const r=opRows.filter(x=>x.t)[k];if(!r)return;opOpen=false;mqHl=-1;
+  if(r.t==='pr'){oiApply(prCand(r.x,'Прайс'));renderOpMenu();$('oi-qty').focus();return}
+  if(r.t==='base'){const st=r.x;if(edSvc!=='base')edSvc='base';oiPick=null;oiCalc=null;oiUse=null;renderOiCalc();oiBase={sid:st.id,size:null};$('oi-name').value=st.name;$('oi-price').value=+st.sell||'';$('oi-unit').textContent='шт';oiUnitPad();renderSvcPick();renderOpMenu();return}
+  if(r.t==='hist'){oiApply({name:r.x.name,price:+r.x.price||0,unit:r.x.unit||'шт'});renderOpMenu();$('oi-qty').focus();return}
+  oiPick=null;oiCalc=null;renderOiCalc();oiTierHint();if(!edSvc){const g=guessCat($('oi-name').value);if(g)edSvc=g}renderSvcPick();renderOpMenu();$('oi-price').focus();
+}
+function renderOiPos(){if(opOpen)renderOpMenu();if(ocOpen)renderOcMenu()}
 function renderOiOn(){
   const w=$('oi-on');if(!w)return;
   if(edSvc==='base'&&oiBase){const st=stItem(oiBase.sid);if(!st){w.hidden=true;w.innerHTML='';return}
@@ -4088,7 +4170,7 @@ function renderOiOn(){
   const t=oiOn&&oiOn.t,b=stBase();
   let h=`<h4>На чём нанесли</h4><div class="seg2"><button type="button" data-oion="client" aria-pressed="${t==='client'}">Вещь клиента</button><button type="button" data-oion="ours" aria-pressed="${t==='ours'}">Наша вещь со склада</button></div>`;
   if(t==='ours'){
-    if(!b.length)h+=`<span class="hint">На складе пока нет базовых вещей. Добавьте их: «Закупки» → «Склад» → «Базовые вещи».</span>`;
+    if(!b.length)h+=`<span class="hint">На складе пока нет базовых вещей. Добавьте их: вкладка «Склад» → «Базовые вещи».</span>`;
     else{h+=`<div class="seg2">${b.map(x=>`<button type="button" data-oionsid="${esc(x.id)}" aria-pressed="${oiOn.sid===x.id}">${esc(x.name)}<small>${fmtQty(sumSizes(x.sizes))}</small></button>`).join('')}</div>`;
       const st=oiOn.sid&&stItem(oiOn.sid);
       if(st)h+=`<div class="seg2">${szBtns(st,oiOn.size,'data-oionsz')}</div><span class="hint">Вещь добавится отдельной строкой «Базовые вещи»${+st.sell?' по '+esc(money(st.sell)):''} и спишется со склада.</span>`}
@@ -4103,9 +4185,9 @@ function useBlock(u,un,pre,sub,totNote){
     return `<div class="oiu-r"><b>${esc(st.name)}</b><input type="number" min="0" step="any" inputmode="decimal" data-${pre}per="${k}" value="${esc(r.per??'')}" aria-label="Сколько ${esc(st.name)} на 1 ${un}"><span>${esc(st.unit||'шт')}</span><em>${+st.cost?money2(+st.cost*(+r.per||0)):'нет цены'}</em><button class="tdel" type="button" data-${pre}rm="${k}" aria-label="Убрать ${esc(st.name)}">×</button></div>`}).join('');
   const free=cons.filter(x=>!u.some(r=>r.sid===x.id));
   return `<h4><span>Состав на 1 ${un}</span>${sub?`<span style="font-weight:500;color:var(--muted)">${sub}</span>`:''}</h4>${rows||'<span class="hint">Состава нет. Добавьте расходники со склада, и себестоимость посчитается сама.</span>'}
-    ${free.length?`<select data-${pre}add aria-label="Добавить расходник"><option value="">+ расходник со склада</option>${free.map(x=>`<option value="${esc(x.id)}">${esc(x.name)}${+x.cost?' · '+esc(money2(x.cost))+' за '+esc(x.unit||'шт'):' · без цены'}</option>`).join('')}</select>`:cons.length?'':'<span class="hint">На складе пока нет расходников: добавьте их в «Закупки» → «Склад».</span>'}
+    ${free.length?`<select data-${pre}add aria-label="Добавить расходник"><option value="">+ расходник со склада</option>${free.map(x=>`<option value="${esc(x.id)}">${esc(x.name)}${+x.cost?' · '+esc(money2(x.cost))+' за '+esc(x.unit||'шт'):' · без цены'}</option>`).join('')}</select>`:cons.length?'':'<span class="hint">На складе пока нет расходников: добавьте их на вкладке «Склад».</span>'}
     ${u.length?`<div class="oiu-tot"><span>Себестоимость 1 ${un}${totNote?`<small class="ic-why">${totNote}</small>`:''}</span><span>${money2(c.sum)}</span></div>`:''}
-    ${c.miss.length?`<span class="oi-warn">Нет цены на складе: ${esc(c.miss.join(', '))}. Впишите её в «Закупки» → «Склад», иначе себестоимость будет занижена.</span>`:''}`;
+    ${c.miss.length?`<span class="oi-warn">Нет цены на складе: ${esc(c.miss.join(', '))}. Впишите её на вкладке «Склад», иначе себестоимость будет занижена.</span>`:''}`;
 }
 function renderOiUse(){
   const w=$('oi-use');if(!w)return;
@@ -4169,7 +4251,7 @@ function openEditor(id,preset={}){
   $('ed-save').textContent='Сохранить';edReq=id==='new'&&preset.req?preset.req:null;reqAskReject=false;renderReqBox();
   if(!o)return;
   $('ed-title').textContent=id==='new'?'Новый заказ':o.num?'Заказ № '+String(o.num).padStart(3,'0'):'Заказ из таблицы';
-  $('f-client').value=o.client||'';$('f-phone').value=o.phone||'';edSvc=(o.items||[]).length?mainCat(o.items):SV[o.service]&&o.service!=='kaspi'?o.service:'other';if(edSvc==='kaspi')edSvc='other';
+  $('f-client').value=o.client||'';$('f-phone').value=o.phone||'';edSvc='';ocOpen=false;opOpen=false;$('oc-q').value='';
   $('f-custom').value=o.customService||'';
   edExp=(o.expenses||[]).map(e=>({...e}));edFiles=(o.files||[]).map(f=>({...f}));edFilesOrig=edFiles.map(f=>f.id);askFile=null;
   $('e-title').value='';$('e-amount').value='';
@@ -5492,7 +5574,7 @@ function addItem(){
   const cost=lkd&&prevIt.cost!=null?+prevIt.cost:useC!=null&&!p3dOn?useC:p3dOn?Math.round(p3dCost(oiP3d)*100)/100:pxCost!=null?pxCost:prevIt&&prevIt.cost!=null?+prevIt.cost:null;
   const keep={...(prevIt&&prevIt.made!=null?{made:Math.min(+prevIt.made||0,qty)}:{}),...(prevIt&&prevIt.top?{top:prevIt.top}:{})};
   const on=ON_CATS.has(edSvc)&&!lkd&&oiOn&&oiOn.t&&!$('oi-on').hidden?(oiOn.t==='client'?{t:'client'}:{t:'ours',sid:oiOn.sid,size:oiOn.size,name:(stItem(oiOn.sid)||{}).name||oiOn.name||''}):null;
-  const it={id:oiEditId||uid(),...keep,name:nm,price,qty,unit:$('oi-unit').textContent||'шт',cat:lkd?'base':edSvc==='kaspi'?'other':edSvc,...(use&&use.length?{use}:{}),...(on?{on}:{}),...(lkd?{link:lkd.link}:{}),...(cost!=null?{cost}:{}),...(oiPick?{pid:oiPick.pid}:{}),...(p3dOn?{p3d:{g:+oiP3d.g||0,h:+oiP3d.h||0,ppg:Math.round((+oiP3d.ppg||0)*100)/100,pl:oiP3d.pl||'',mk:+oiP3d.mk||0,hr:+oiP3d.hr||0,u:1}}:{}),...(oiCalc?{calc:{v:+oiCalc.v,m:+oiCalc.m,markup:+oiCalc.markup,...(+oiCalc.L&&+oiCalc.H?{L:+oiCalc.L,H:+oiCalc.H,N:+oiCalc.N||1}:{})}}:{})};
+  const it={id:oiEditId||uid(),...keep,name:nm,price,qty,unit:$('oi-unit').textContent||'шт',cat:lkd?'base':edSvc&&edSvc!=='kaspi'?edSvc:guessCat(nm)||'other',...(use&&use.length?{use}:{}),...(on?{on}:{}),...(lkd?{link:lkd.link}:{}),...(cost!=null?{cost}:{}),...(oiPick?{pid:oiPick.pid}:{}),...(p3dOn?{p3d:{g:+oiP3d.g||0,h:+oiP3d.h||0,ppg:Math.round((+oiP3d.ppg||0)*100)/100,pl:oiP3d.pl||'',mk:+oiP3d.mk||0,hr:+oiP3d.hr||0,u:1}}:{}),...(oiCalc?{calc:{v:+oiCalc.v,m:+oiCalc.m,markup:+oiCalc.markup,...(+oiCalc.L&&+oiCalc.H?{L:+oiCalc.L,H:+oiCalc.H,N:+oiCalc.N||1}:{})}}:{})};
   const k=edItems.findIndex(x=>x.id===it.id);if(k>=0)edItems[k]=it;else edItems.push(it);
   if(!lkd)syncLinked(it);
   oiClear();kSyncPrice(prev);renderItems();if(edTab==='cost')renderCost();$('oi-name').focus();return true;
@@ -5605,7 +5687,7 @@ function oiApply(c){$('oi-name').value=c.name;oiPick=c.pid?c:null;oiPriceTouched
   $('oi-price').value=oiCalc?calcPrice(oiCalc):oiPick?tierPrice(oiPick,$('oi-qty').value||1):c.price;$('oi-unit').textContent=c.unit||'шт';oiUnitPad();renderOiCalc();renderOiP3d();
   if(oiPick&&oiPick.calc3d){$('oi-price').value=p3dHas(oiP3d)?p3dPrice(oiP3d):'';p3dOut()}
   const tpx=oiPick&&prices.find(x=>x.id===oiPick.pid);if(tpx&&tpx.t3d&&(+tpx.t3d.g>0||+tpx.t3d.min>0)&&!oiPick.calc3d){const pl=plasticFor('');oiP3d={g:+tpx.t3d.g||null,h:(+tpx.t3d.min||0)/60||null,ppg:pl?pl.ppg:null,pl:pl?pl.name:''};renderOiP3d()}
-  const cat=tpx?tpx.svc:guessCat(c.name);if(cat&&SV[cat]&&cat!=='kaspi')edSvc=cat;
+  const cat=tpx?tpx.svc:(edSvc||guessCat(c.name));if(cat&&SV[cat]&&cat!=='kaspi')edSvc=cat;
   oiUse=tpx&&(tpx.recipe||[]).length?tpx.recipe.map(r=>({...r})):null;oiBase=null;if(!ON_CATS.has(edSvc))oiOn=null;
   renderSvcPick();oiTierHint()}
 function renderOiCalc(){
@@ -6090,7 +6172,24 @@ $('f-client-btn').addEventListener('click',e=>{e.stopPropagation();if(!canWrite)
 $('cs-menu').addEventListener('click',e=>{const it=e.target.closest('[data-cli]');if(!it)return;const c=cliItems[+it.dataset.cli];if(!c)return;
   $('f-client').value=c.name;if(c.phone&&!$('f-phone').value.trim())$('f-phone').value=c.phone;updateRest();csClose(false);$('f-client').focus()});
 {const _cc=csClose;csClose=function(r){$('cs-menu').classList.remove('climenu');$('f-client-btn').setAttribute('aria-expanded','false');return _cc(r)}}
-$('oi-name-btn').addEventListener('click',e=>{e.stopPropagation();if(!canWrite)return;openItemMenu()});
+$('oi-name-btn').addEventListener('click',e=>{e.stopPropagation();if(!canWrite)return;opOpen=!opOpen;ocOpen=false;mqHl=-1;renderOcMenu();renderOpMenu();if(opOpen)$('oi-name').focus()});
+$('oc-w').addEventListener('click',e=>{if(!canWrite)return;if(e.target.closest('#oc-tag')){setCat('');ocOpen=true;mqHl=-1;renderOcMenu();$('oc-q').focus();return}$('oc-q').focus();ocOpen=true;opOpen=false;renderOpMenu();renderOcMenu()});
+$('oc-q').addEventListener('focus',()=>{if(!canWrite)return;ocOpen=true;opOpen=false;mqHl=-1;renderOpMenu();renderOcMenu()});
+$('oc-q').addEventListener('input',()=>{ocOpen=true;mqHl=-1;renderOcMenu()});
+$('oi-name').addEventListener('focus',()=>{if(!canWrite)return;opOpen=true;ocOpen=false;mqHl=-1;renderOcMenu();renderOpMenu()});
+$('oi-name').addEventListener('input',()=>{opOpen=true;mqHl=-1;renderOpMenu()});
+['oc-m','op-m'].forEach(id=>$(id).addEventListener('mousedown',e=>e.preventDefault()));
+$('oc-m').addEventListener('click',e=>{const b=e.target.closest('[data-occat]');if(!b)return;$('oc-q').value='';ocOpen=false;mqHl=-1;setCat(b.dataset.occat);renderOcMenu();$('oi-name').focus()});
+$('op-m').addEventListener('click',e=>{const b=e.target.closest('[data-opk]');if(b)opPick(+b.dataset.opk)});
+['oc-q','oi-name'].forEach(id=>$(id).addEventListener('blur',()=>setTimeout(()=>{const a=document.activeElement;if(a&&(a.id==='oc-q'||a.id==='oi-name'))return;if(id==='oc-q'){ocOpen=false;renderOcMenu()}else{opOpen=false;renderOpMenu()}},150)));
+/* стрелки и Enter в списках поиска (раньше, чем Enter «Добавить») */
+$('oi-form').addEventListener('keydown',e=>{const oc=e.target.id==='oc-q',op=e.target.id==='oi-name';if(!oc&&!op)return;
+  const open=oc?ocOpen:opOpen;const n=oc?$('oc-m').querySelectorAll('[data-occat]').length:opRows.filter(r=>r.t).length;
+  if(e.key==='Escape'&&open){e.preventDefault();e.stopPropagation();ocOpen=opOpen=false;renderOcMenu();renderOpMenu();return}
+  if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();if(!open){if(oc)ocOpen=true;else opOpen=true}mqHl=n?(mqHl+(e.key==='ArrowDown'?1:-1)+n)%n:-1;oc?renderOcMenu():renderOpMenu();return}
+  if(e.key==='Enter'&&open&&mqHl>=0){e.preventDefault();e.stopPropagation();if(oc){const b=$('oc-m').querySelectorAll('[data-occat]')[mqHl];if(b)b.click()}else opPick(mqHl);return}
+  if(e.key==='Enter'&&oc){e.preventDefault();e.stopPropagation()}
+},true);
 $('cs-menu').addEventListener('click',e=>{const it=e.target.closest('[data-oipick]');if(!it)return;const c=oiItems[+it.dataset.oipick];if(!c)return;oiApply(c);csClose(false);$('oi-qty').focus()});
 $('oi-name').addEventListener('change',()=>{const n=$('oi-name').value.trim().toLowerCase();if(!n||$('oi-price').value!=='')return;const c=itemCatalog().find(x=>x.name.trim().toLowerCase()===n);if(c)oiApply({...c,name:$('oi-name').value.trim()})});
 $('oi-addbtn').addEventListener('click',()=>{addItem()});
@@ -6210,7 +6309,7 @@ document.addEventListener('click',e=>{
   if(t.closest('[data-nvmore]')){openMore();return}
   const g=t.closest('[data-go]');
   if(g){if(g.dataset.f){view={f:g.dataset.f,svc:'all',q:'',day:''};$('q').value=''}go(g.dataset.go);return}
-  if(t.closest('[data-new]')){if(t.closest('.fab')&&mgrLimited()&&MGR_LOCKED.includes(page))return;if(t.closest('.fab')&&page==='prices'){openQ('new');return}if(t.closest('.fab')&&page==='projects'){openP('new');return}if(t.closest('.fab')&&page==='equip'&&window.openEq){openEq('new');return}if(t.closest('.fab')&&page==='docs'){openIv('new');return}if(t.closest('.fab')&&(page==='office'||page==='supplies')){openX(page,'new');return}if(t.closest('.fab')&&page==='calendar'){fabTask();return}if(t.closest('.fab')&&isPhone()){quickOrder();return}openEditor('new');return}
+  if(t.closest('[data-new]')){if(t.closest('.fab')&&mgrLimited()&&MGR_LOCKED.includes(page))return;if(t.closest('.fab')&&page==='prices'){openQ('new');return}if(t.closest('.fab')&&page==='projects'){openP('new');return}if(t.closest('.fab')&&page==='equip'&&window.openEq){openEq('new');return}if(t.closest('.fab')&&page==='stock'){skIn('');return}if(t.closest('.fab')&&page==='docs'){openIv('new');return}if(t.closest('.fab')&&(page==='office'||page==='supplies')){openX(page,'new');return}if(t.closest('.fab')&&page==='calendar'){fabTask();return}if(t.closest('.fab')&&isPhone()){quickOrder();return}openEditor('new');return}
   const fp=t.closest('[data-fabpick]');if(fp){fabPick(fp.dataset.fabpick);return}
   if(t.closest('[data-qofull]')){qoGo(false);return}
   if(t.closest('[data-qosave]')){qoGo(true);return}
@@ -8240,7 +8339,7 @@ function sheet(title,html,hint){
   ov.addEventListener('click',e=>{if(e.target===ov||e.target.closest('[data-shx]'))closeSheet()});
   document.body.appendChild(ov);return ov;
 }
-function closeSheet(){const o=$('sh-ov');if(o)o.remove()}
+function closeSheet(){const o=$('sh-ov');if(o)o.remove();if(typeof si!=='undefined')si=null}
 addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet()});
 
 /* ---------- корзина: удалённые заказы хранятся 30 дней ---------- */
@@ -8755,26 +8854,134 @@ const skLow=()=>skItems().filter(x=>x.low);
 /* в каких позициях прайса расходник стоит в составе */
 function skInRec(id){const p=prices.filter(x=>(x.recipe||[]).some(r=>r.sid===id));if(!p.length)return '';return p.length<=2?p.map(x=>x.name).join(', '):p.length+' '+plural(p.length,'позиция','позиции','позиций')+' прайса'}
 const skSzChips=x=>`<span class="sk-sz">${SIZES.map(z=>{const n=+((x.sizes||{})[z])||0;return `<span class="${n>0?'':'z'}">${z} <i>${fxN(n)}</i></span>`}).join('')}</span>`;
+let skQ='';
 function renderStock(){
   const box=$('stock-box');if(!box)return;
-  if(fx.stock===null){box.innerHTML='';return}
-  const all=skItems(),base=skTab==='base',list=all.filter(x=>(x.kind==='base')===base),low=list.filter(x=>x.low);
-  const nB=all.filter(x=>x.kind==='base'),nC=all.length-nB.length,nBq=nB.reduce((s,x)=>s+x.qty,0);
-  const cnt=base?(list.length?list.length+' '+plural(list.length,'вещь','вещи','вещей')+', '+fxN(nBq)+' шт':''):(list.length?list.length+' '+plural(list.length,'расходник','расходника','расходников'):'');
-  box.innerHTML=`<div class="w sk"><div class="w-h"><h2>Склад <span class="c">${cnt}${low.length?', заканчивается '+low.length:''}</span></h2>
-    ${canWrite?`<button class="btn primary sm" type="button" data-skedit="" data-kind="${base?'base':''}">Добавить</button>`:''}</div>
-    <div class="sk-seg" role="group" aria-label="Что на складе"><button type="button" data-sktab="cons" aria-pressed="${!base}">Расходники <em>${nC||''}</em></button><button type="button" data-sktab="base" aria-pressed="${base}">Базовые вещи <em>${nB.length||''}</em></button></div>
+  if(fx.stock===null){box.innerHTML='';$('sk-kpi').innerHTML='';return}
+  const all=skItems(),nB=all.filter(x=>x.kind==='base'),nC=all.length-nB.length,nBq=nB.reduce((s,x)=>s+x.qty,0),lowAll=all.filter(x=>x.low).length;
+  $('sk-kpi').innerHTML=`<div><span>Расходников</span><b>${nC}</b></div><div><span>Базовых вещей</span><b>${fxN(nBq)} шт</b></div><div><span>Заканчивается</span><b${lowAll?' class="bad"':''}>${lowAll}</b></div>`;
+  document.querySelectorAll('[data-skin]').forEach(b=>b.hidden=!canWrite);
+  const q=mqNorm(skQ),base=skTab==='base';
+  const tabs=`<div class="sk-seg" role="group" aria-label="Что на складе"><button type="button" data-sktab="cons" aria-pressed="${skTab==='cons'}">Расходники <em>${nC||''}</em></button><button type="button" data-sktab="base" aria-pressed="${base}">Базовые вещи <em>${nB.length||''}</em></button><button type="button" data-sktab="moves" aria-pressed="${skTab==='moves'}">Движение</button>
+    ${canWrite&&skTab!=='moves'?`<button type="button" class="sk-add" data-skedit="" data-kind="${base?'base':''}">+ ${base?'Новая вещь':'Новый расходник'}</button>`:''}</div>`;
+  if(skTab==='moves'){
+    const mv=((fx.stock||{}).moves||[]).filter(m=>m.d||m.set!=null).slice().reverse().filter(m=>{const it=stItem(m.id);return !q||mqNorm((it?it.name:'')+' '+(m.why||'')).includes(q)}).slice(0,80);
+    box.innerHTML=`<div class="w sk">${tabs}${mv.length?`<div class="sk-mv">${mv.map(m=>{const it=stItem(m.id),u=it?(it.kind==='base'?'шт':it.unit||'шт'):'';
+      return `<div class="sk-mr"><span class="d">${esc(new Date(m.at).toLocaleString('ru-RU',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}))}</span><span class="n"><b>${esc(it?it.name:'убрано со склада')}${m.size?', '+esc(m.size):''}</b><small>${esc([m.why,m.by].filter(Boolean).join(' · '))}${+m.sum?' · '+esc(money(m.sum)):''}</small></span><span class="v ${m.d>0?'p':m.d<0?'m':''}">${m.d?(m.d>0?'+':'')+fxN(m.d)+' '+esc(u):'= '+fxN(+m.set||0)+' '+esc(u)}</span></div>`}).join('')}</div>`
+      :'<div class="w-empty">Пока ничего не приходило и не списывалось.</div>'}</div>`;
+    return}
+  const list=all.filter(x=>(x.kind==='base')===base&&(!q||mqNorm(x.name).includes(q)));
+  box.innerHTML=`<div class="w sk">${tabs}
     ${list.length?`<div class="sk-l">${list.map(x=>{const rec=base?'':skInRec(x.id),u=esc(x.unit||'шт');
       const sub=base?[+x.cost?money2(x.cost)+' за шт':'цена закупки не указана',+x.sell?'продаём по '+money(x.sell):''].filter(Boolean).join(' · ')
-        :(+x.cost?money2(x.cost)+' за '+u:'цена не указана · впишите, чтобы считалась себестоимость')+(rec?' · в составе: '+esc(rec):'');
+        :(+x.cost?money2(x.cost)+' за '+u:'цена не указана · впишите при приходе')+(rec?' · в составе: '+esc(rec):' · ни в одном составе');
       return `<div class="sk-r${x.low?' low':''}">
       <button type="button" class="sk-n" data-skedit="${esc(x.id)}"><b>${esc(x.name)}</b><small${!+x.cost?' class="warn"':''}>${sub}</small>${base?skSzChips(x):''}</button>
       <div class="sk-q"><b>${fxN(x.qty)} ${base?'шт':u}</b><small>${x.qty<0?'ушло в минус: впишите приход':x.left!=null?'хватит на '+x.left+' дн.':x.min?'минимум '+fxN(+x.min):'расход пока не известен'}</small></div>
-      ${canWrite?`<div class="sk-b"><button class="btn white sm" type="button" data-skmove="${esc(x.id)}" data-d="1">Пришло</button><button class="btn white sm" type="button" data-skmove="${esc(x.id)}" data-d="-1">Списать</button></div>`:''}
+      ${canWrite?`<div class="sk-b"><button class="btn white sm" type="button" data-skin="${esc(x.id)}">Приход</button><button class="btn white sm" type="button" data-skmove="${esc(x.id)}" data-d="-1">Списать</button></div>`:''}
     </div>`}).join('')}</div>`
-    :`<div class="w-empty">${base?'Добавьте вещи, на которые наносим: модель и цвет (например «Футболка оверсайз чёрная»), внутри остаток по размерам S–XXL. В заказе выбирается размер, и он списывается сам.':'Добавьте плёнку, порошок, нитки, бумагу, чернила, кружки с ценой за единицу. Расходники входят в состав позиций прайса, по ним считается себестоимость и списание.'}</div>`}
+    :`<div class="w-empty">${q?'Ничего не нашлось.':base?'Добавьте вещи, на которые наносим: модель и цвет (например «Футболка оверсайз чёрная»), внутри остаток по размерам S–XXL. В заказе выбирается размер, и он списывается сам.':'Нажмите «+ Приход»: впишите, что пришло, сколько и за какую сумму. Там же отметьте, в состав каких позиций прайса оно входит.'}</div>`}
   </div>`;
 }
+/* ===== приход на склад: что пришло, сколько, за сколько, и в состав каких позиций прайса входит ===== */
+let si=null; /* {sid,name,base,size,rec:Map(pid→per),orig:Map} */
+function skIn(id){
+  if(!canWrite)return;const it=id&&stItem(id);
+  const S={sid:it?it.id:null,name:it?it.name:'',size:it&&it.kind==='base'?'M':null,rec:new Map(),orig:new Map(),open:false,ropen:false};si=S;
+  if(it)prices.forEach(x=>(x.recipe||[]).forEach(r=>{if(r.sid===it.id){si.rec.set(x.id,+r.per||0);si.orig.set(x.id,+r.per||0)}}));
+  sheet('Приход на склад',`
+    <div class="fld"><label for="si-q">Что пришло</label><div class="mq si-w">${'<svg class="mq-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>'}<input id="si-q" autocomplete="off" value="${esc(si.name)}" placeholder="Найти на складе или вписать новое"><span class="mq-chev">▾</span></div>
+      <div class="mq-menu" id="si-m" hidden></div><span class="hint" id="si-new" hidden></span></div>
+    <div id="si-body"></div>
+    <div class="err" id="si-err" hidden></div>
+    <div class="sk-f"><span></span><button class="btn primary sm" type="button" data-sigo>Записать приход</button></div>`,
+    'Приход увеличит остаток и обновит цену за единицу. Состав сохранится в прайсе.');
+  si=S;siBody();setTimeout(()=>{const q=$('si-q');if(q&&!it)q.focus()},60);
+}
+const siItem=()=>si&&si.sid&&stItem(si.sid);
+function siMenu(){
+  const m=$('si-m');if(!m||!si)return;m.hidden=!si.open;if(!si.open)return;
+  const q=mqNorm($('si-q').value),L=stItems().filter(x=>!q||mqNorm(x.name).includes(q)).slice(0,30);
+  m.innerHTML=L.map(x=>`<button type="button" data-sipick="${esc(x.id)}"><span>${mqMark(x.name,q)}</span><small>${x.kind==='base'?'вещь · '+fxN(sumSizes(x.sizes))+' шт':fxN(+x.qty||0)+' '+esc(x.unit||'шт')}</small></button>`).join('')
+    +(q&&!L.some(x=>mqNorm(x.name)===q)?`<button type="button" data-sipick=""><span>+ новый расходник «${esc($('si-q').value.trim())}»</span><small></small></button>`:'')
+    +(!L.length&&!q?'<div class="none">На складе пока пусто. Впишите название того, что пришло.</div>':'');
+}
+function siBody(){
+  const b=$('si-body');if(!b||!si)return;const it=siItem(),base=it&&it.kind==='base';
+  const newN=!it&&$('si-q').value.trim();$('si-new').hidden=!newN;if(newN)$('si-new').textContent='Новый расходник появится на складе после записи прихода.';
+  if(!it&&!newN){b.innerHTML='';return}
+  const unit=base?'шт':it?it.unit||'шт':($('si-unit')&&$('si-unit').value)||'шт';
+  b.innerHTML=`${base?`<div class="fld"><span class="lb">Размер</span><div class="sk-seg sk-szp">${SIZES.map(z=>`<button type="button" data-sisz="${z}" aria-pressed="${si.size===z}">${z} <em>${fxN(+((it.sizes||{})[z])||0)}</em></button>`).join('')}</div></div>`:''}
+    <div class="sk-2"><div class="fld"><label for="si-qty">Сколько</label><div class="suffix"><input id="si-qty" type="number" min="0" step="any" inputmode="decimal"><span>${esc(unit)}</span></div></div>
+      <div class="fld"><label for="si-sum">Сумма за всё</label><div class="suffix"><input id="si-sum" type="number" min="0" step="any" inputmode="decimal" placeholder="необязательно"><span>₸</span></div></div></div>
+    ${!it?`<div class="fld"><label for="si-unit">Единица</label><input id="si-unit" value="${esc(unit)}" placeholder="шт, лист, мл, м"></div>`:''}
+    <div class="calc-l" id="si-calc" hidden></div>
+    ${base?'':`<div class="rec-box"><h4>Входит в состав</h4><p>Сколько уходит на 1 шт позиции прайса. Себестоимость посчитается сама.</p><div id="si-rec"></div>
+      <div class="mq">${'<svg class="mq-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>'}<input id="si-rq" autocomplete="off" placeholder="+ добавить в состав позиции прайса"></div><div class="mq-menu" id="si-rm" hidden></div></div>`}`;
+  siRec();siCalc();
+}
+function siRec(){const w=$('si-rec');if(!w||!si)return;const u=esc(siItem()?siItem().unit||'шт':($('si-unit')||{}).value||'шт');
+  w.innerHTML=[...si.rec.entries()].map(([pid,per])=>{const x=prices.find(y=>y.id===pid);if(!x)return '';
+    return `<div class="rec-r"><b>${esc(x.name)}<small>${esc((SV[x.svc]||SV.other).label)}</small></b><input type="number" min="0" step="any" inputmode="decimal" data-siper="${esc(pid)}" value="${esc(per)}" aria-label="Сколько на 1 шт ${esc(x.name)}"><span>${u}</span><button class="tdel" type="button" data-sirm="${esc(pid)}" aria-label="Убрать из состава ${esc(x.name)}">×</button></div>`}).join('')||'<span class="hint">Пока ни в одном составе.</span>';
+}
+function siRMenu(){const m=$('si-rm');if(!m||!si)return;m.hidden=!si.ropen;if(!si.ropen)return;
+  const q=mqNorm($('si-rq').value),L=prSorted().filter(x=>x.svc!=='kaspi'&&!si.rec.has(x.id)&&!NO_USE.has(x.svc)&&!x.calc&&!x.calc3d&&(!q||mqNorm(x.name+' '+(SV[x.svc]||{}).label).includes(q))).slice(0,30);
+  m.innerHTML=L.length?L.map(x=>`<button type="button" data-siradd="${esc(x.id)}"><span>${mqMark(x.name,q)}</span><small>${esc((SV[x.svc]||SV.other).label)}</small></button>`).join(''):'<div class="none">Не нашлось. Сначала добавьте позицию в «Прайс».</div>';
+}
+function siCalc(){const c=$('si-calc');if(!c||!si)return;const it=siItem(),q=fxNum($('si-qty').value),sum=fxNum($('si-sum').value);
+  const u=it?(it.kind==='base'?'шт':it.unit||'шт'):($('si-unit')||{}).value||'шт';
+  const parts=[];if(q>0&&sum>0)parts.push(`Цена за единицу: <b>${esc(money2(sum/q))} за ${esc(u)}</b>${it&&+it.cost?`, была ${esc(money2(it.cost))}`:''}.`);
+  if(q>0&&it)parts.push(`На складе станет ${fxN((it.kind==='base'?+((it.sizes||{})[si.size])||0:+it.qty||0)+q)} ${esc(u)}${it.kind==='base'?' размера '+esc(si.size||''):''}.`);
+  c.hidden=!parts.length;c.innerHTML=parts.join(' ');
+}
+async function siSave(){
+  if(!si)return;const err=m=>{const e=$('si-err');e.textContent=m;e.hidden=false};
+  const it=siItem(),name=$('si-q').value.trim(),q=fxNum($('si-qty')&&$('si-qty').value),sum=$('si-sum')&&$('si-sum').value.trim()!==''?fxNum($('si-sum').value):null;
+  if(!it&&!name)return err('Впишите или выберите, что пришло.');
+  if(!(q>0))return err('Впишите, сколько пришло, числом.');
+  if(sum!=null&&!(sum>=0))return err('Сумму пишите числом.');
+  if(it&&it.kind==='base'&&!si.size)return err('Выберите размер.');
+  const per=[...document.querySelectorAll('[data-siper]')].map(el=>[el.dataset.siper,fxNum(el.value)]);if(per.some(([,v])=>isNaN(v)))return err('Расход в составе пишите числом.');
+  per.forEach(([k,v])=>si.rec.set(k,Math.max(0,v)));
+  const now=Date.now(),by=ROLE().name||'',btn=document.querySelector('[data-sigo]');if(btn)btn.disabled=true;
+  try{
+    let sid=it?it.id:null;
+    await fxSave('stock',cur=>{const items=(cur.items||[]).map(x=>({...x})),moves=[...(cur.moves||[])];
+      let x=sid&&items.find(y=>y.id===sid);
+      if(!x){x=items.find(y=>mqNorm(y.name)===mqNorm(name));if(!x){sid='s'+now.toString(36);x={id:sid,name,unit:($('si-unit')&&$('si-unit').value.trim())||'шт',qty:0,min:null,cost:null};items.push(x)}else sid=x.id}
+      if(x.kind==='base'){x.sizes={...(x.sizes||{})};x.sizes[si.size]=Math.round(((+x.sizes[si.size]||0)+q)*1000)/1000;x.qty=sumSizes(x.sizes)}
+      else x.qty=Math.round(((+x.qty||0)+q)*1000)/1000;
+      if(sum>0)x.cost=Math.round(sum/q*100)/100;
+      moves.push({at:now,id:sid,d:q,...(x.kind==='base'?{size:si.size}:{}),by,why:'приход',...(sum>0?{sum}:{})});
+      return {...cur,items,moves:moves.slice(-500),updatedAt:now}});
+    /* состав в прайсе: где добавили, поменяли или убрали этот расходник */
+    const ids=new Set([...si.rec.keys(),...si.orig.keys()]);
+    for(const pid of ids){const x=prices.find(y=>y.id===pid);if(!x)continue;const was=si.orig.get(pid),now2=si.rec.get(pid);if(was===now2)continue;
+      let rec=(x.recipe||[]).filter(r=>r.sid!==sid);if(now2!=null)rec=[...rec,{sid,per:now2}];
+      await db.doc('prices/'+pid).update({recipe:rec,updatedAt:now})}
+    closeSheet();si=null;toast('Приход записан');render();
+  }catch(e){err(handleWriteError(e))}finally{if(btn)btn.disabled=false}
+}
+document.addEventListener('input',e=>{const id=e.target&&e.target.id;
+  if(id==='sk-q'){skQ=e.target.value;renderStock();return}
+  if(!si)return;
+  if(id==='si-q'){const it=siItem();if(it&&e.target.value.trim()!==it.name){si.sid=null;si.rec=new Map();si.orig=new Map()}si.open=true;siMenu();siBody();return}
+  if(id==='si-rq'){si.ropen=true;siRMenu();return}
+  if(id==='si-qty'||id==='si-sum'||id==='si-unit'){siCalc();if(id==='si-unit'){siRec();const sp=$('si-qty')&&$('si-qty').nextElementSibling;if(sp)sp.textContent=e.target.value.trim()||'шт'}}});
+document.addEventListener('focusin',e=>{if(!si)return;const id=e.target&&e.target.id;if(id==='si-q'){si.open=true;si.ropen=false;siMenu();siRMenu()}if(id==='si-rq'){si.ropen=true;si.open=false;siMenu();siRMenu()}});
+document.addEventListener('focusout',e=>{if(!si)return;const id=e.target&&e.target.id;if(id!=='si-q'&&id!=='si-rq')return;setTimeout(()=>{if(!si)return;const a=document.activeElement&&document.activeElement.id;if(a!=='si-q'){si.open=false;siMenu()}if(a!=='si-rq'){si.ropen=false;siRMenu()}},150)});
+document.addEventListener('mousedown',e=>{if(e.target.closest('#si-m,#si-rm'))e.preventDefault()});
+document.addEventListener('click',e=>{const t=e.target;
+  const ib=t.closest('[data-skin]');if(ib){skIn(ib.dataset.skin);return}
+  if(!si||!t.closest('#sh-ov'))return;
+  const p=t.closest('[data-sipick]');if(p){const it=p.dataset.sipick&&stItem(p.dataset.sipick);si.open=false;
+    if(it){si.sid=it.id;$('si-q').value=it.name;si.size=it.kind==='base'?(si.size||'M'):null;si.rec=new Map();si.orig=new Map();prices.forEach(x=>(x.recipe||[]).forEach(r=>{if(r.sid===it.id){si.rec.set(x.id,+r.per||0);si.orig.set(x.id,+r.per||0)}}))}
+    siMenu();siBody();setTimeout(()=>{const q=$('si-qty');if(q)q.focus()},30);return}
+  const sz=t.closest('[data-sisz]');if(sz){si.size=sz.dataset.sisz;document.querySelectorAll('[data-sisz]').forEach(b=>b.setAttribute('aria-pressed',b===sz));siCalc();return}
+  const ra=t.closest('[data-siradd]');if(ra){document.querySelectorAll('[data-siper]').forEach(el=>si.rec.set(el.dataset.siper,Math.max(0,fxNum(el.value)||0)));si.rec.set(ra.dataset.siradd,1);$('si-rq').value='';si.ropen=false;siRMenu();siRec();return}
+  const rm=t.closest('[data-sirm]');if(rm){document.querySelectorAll('[data-siper]').forEach(el=>si.rec.set(el.dataset.siper,Math.max(0,fxNum(el.value)||0)));si.rec.delete(rm.dataset.sirm);siRec();return}
+  if(t.closest('[data-sigo]')){siSave();return}
+});
 function skEdit(id,kind){
   const it=((fx.stock||{}).items||[]).find(x=>x.id===id)||{};const base=(it.kind||kind)==='base';
   if(base){const z=it.sizes||{};
@@ -8872,7 +9079,7 @@ function renderHomeBar(){
   if(+pl.kaspi>0)add('Kaspi','#f14635',kaspiMonthSum(ym),+pl.kaspi,dLeft);
   hmPlan=P;hmRender();
   const low=fx.stock?skLow():[];
-  const lowRow=low.length?`<button type="button" class="hx-low" data-go="supplies"><b>Заканчивается на складе:</b> ${esc(low.slice(0,3).map(x=>x.name+(x.left!=null?' (на '+x.left+' дн.)':'')).join(', '))}${low.length>3?' и ещё '+(low.length-3):''}</button>`:'';
+  const lowRow=low.length?`<button type="button" class="hx-low" data-go="stock"><b>Заканчивается на складе:</b> ${esc(low.slice(0,3).map(x=>x.name+(x.left!=null?' (на '+x.left+' дн.)':'')).join(', '))}${low.length>3?' и ещё '+(low.length-3):''}</button>`:'';
   const edit=isBoss()&&canWrite?`<button type="button" class="go hx-e" data-planedit>${P.length?'Изменить':'Задать план'}</button>`:'';
   /* кольца как на референсе: внешнее — студия, внутреннее — Kaspi; в центре процент первого плана */
   const ring=(r,w,x)=>`<circle cx="50" cy="50" r="${r}" fill="none" stroke="var(--tile-2)" stroke-width="${w}"/>`+(x.pct>0?`<circle cx="50" cy="50" r="${r}" fill="none" stroke="${x.c}" stroke-width="${w}" stroke-linecap="round" pathLength="100" stroke-dasharray="${Math.min(100,x.pct)} 100" transform="rotate(-90 50 50)"/>`:'');
@@ -9039,7 +9246,7 @@ async function offerImage(){
 function fxRender(){
   fxStart();
   if(page==='home')renderHomeBar();
-  if(page==='supplies'){if(!$('stock-box')){const b=document.createElement('div');b.id='stock-box';const ph=document.querySelector('#p-supplies .ph');ph.parentNode.insertBefore(b,ph.nextSibling)}renderStock()}
+  if(page==='stock')renderStock();
   if(page==='analytics')renderPay();
   if(page==='calendar')renderLoad();
 }
