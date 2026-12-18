@@ -205,6 +205,25 @@ async function linkStatus(op) {
   if (!j?.Data) { sessionTrouble(j); return null; }
   return j.Data.Status || null;
 }
+// счёт на номер клиента (удалённая оплата): клиенту приходит уведомление в Kaspi.kz
+async function createInvoice(phone, amount, comment) {
+  const url = `${QRPAY}/v01/remote/create`;
+  const body = JSON.stringify({ PhoneNumber: phone, Amount: Number(amount), Comment: comment || '' });
+  const r = await kfetch(url, { method: 'POST', headers: qrHeaders(url, body), body });
+  const j = await r.json().catch(() => ({}));
+  const d = j?.Data;
+  if (!d?.QrOperationId) { sessionTrouble(j); const e = new Error(j?.Message || j?.message || ('Kaspi ответил ' + r.status)); e.kaspi = j; throw e; }
+  return { op: String(d.QrOperationId) };
+}
+async function invoiceStatus(op) {
+  const url = `${QRPAY}/v02/remote/details?operationId=${encodeURIComponent(op)}`;
+  const r = await kfetch(url, { headers: qrHeaders(url) });
+  const j = await r.json().catch(() => ({}));
+  if (!j?.Data) { sessionTrouble(j); return null; }
+  return j.Data.Status || null;
+}
+const INV_FAIL = new Set(['RemotePaymentCanceled', 'RemotePaymentRejected']);
+const INV_LIFE = 24 * 3600e3;      // счёт на номер ждём оплату до суток
 const FAIL = new Set(['CancelledByUser', 'NotConfirmedByUser', 'CancelledByExternalSource', 'ProcessingFailed', 'Rejected', 'InsufficientFunds', 'InsufficientFundsError', 'Error']);
 const GONE = new Set(['QrTokenDiscarded', 'Expired']);
 
@@ -243,11 +262,29 @@ async function handle(key, req) {
     if (!(+o.price > 0)) return answer(key, { st: 'fail', why: 'Сумму заказа ещё не назвал менеджер. Напишите нам в WhatsApp.' });
     if (rest <= 0) return answer(key, { st: 'paid', amt: +o.paid || 0 });
     // уже есть живая ссылка на ту же сумму — отдаём её же, чтобы не плодить платежи
+    const num = String(o.num || '').padStart(3, '0');
+    const ph = String(req.ph || '').replace(/\D/g, '').slice(-10);
     const a = active.get(key);
-    if (a && a.amt === rest && a.exp - Date.now() > 30e3) return answer(key, { st: 'link', link: a.link, amt: a.amt, exp: a.exp });
+    if (ph) {
+      if (ph.length !== 10 || ph[0] !== '7') return answer(key, { st: 'fail', why: 'Проверьте номер: нужно 10 цифр после +7.' });
+      const mask = '+7 ' + ph.slice(0, 3) + ' ··· ' + ph.slice(6, 8) + ' ' + ph.slice(8);
+      let inv;
+      try { inv = await createInvoice(ph, rest, 'Заказ № ' + num); }
+      catch (e) {
+        log('счёт на номер не выставлен:', e?.message || e);
+        return answer(key, { st: 'fail', why: 'Не получилось выставить счёт на этот номер. Проверьте, что он привязан к Kaspi.kz, или выберите оплату в приложении Kaspi.' });
+      }
+      active.set(key, { type: 'inv', op: inv.op, amt: rest, exp: Date.now() + INV_LIFE, orderId: o.id, num, client: o.client || '', n: lastN.get(key) || '' });
+      saveActive();
+      log('счёт на номер по заказу №', num, money(rest));
+      await answer(key, { st: 'sent', ph: mask, amt: rest });
+      return poll();
+    }
+    if (a && a.type !== 'inv' && a.amt === rest && a.exp - Date.now() > 30e3) return answer(key, { st: 'link', link: a.link, amt: a.amt, exp: a.exp });
     const l = await createLink(rest);
-    active.set(key, { ...l, amt: rest, orderId: o.id, num: String(o.num || '').padStart(3, '0'), client: o.client || '' });
-    log('ссылка на оплату заказа №', String(o.num || '').padStart(3, '0'), money(rest));
+    active.set(key, { type: 'qr', ...l, amt: rest, orderId: o.id, num, client: o.client || '', n: lastN.get(key) || '' });
+    saveActive();
+    log('ссылка на оплату заказа №', num, money(rest));
     await answer(key, { st: 'link', link: l.link, amt: rest, exp: l.exp });
     poll();
   } catch (e) {
@@ -258,6 +295,7 @@ async function handle(key, req) {
 
 async function paid(key, a) {
   active.delete(key);
+  saveActive();
   // перечитываем заказ: вдруг менеджер успел что-то поменять
   const o = await ctx.fs.get('orders/' + a.orderId);
   if (!o) return;
@@ -265,11 +303,16 @@ async function paid(key, a) {
   const pays = [...(Array.isArray(o.pays) ? o.pays : []), { d: today(), a: a.amt, by: 'Kaspi (страница заказа)' }].slice(-60);
   await ctx.fs.patch('orders/' + a.orderId, { paid: newPaid, pays });
   try { await ctx.rt.update('pub/' + key, { paid: newPaid }); } catch (_) {} // страница увидит сразу, не дожидаясь учёта
-  await answer(key, { st: 'paid', amt: a.amt });
+  await answer(key, { st: 'paid', amt: a.amt }, a.n);
   log('оплачено через Kaspi: заказ №', a.num, money(a.amt));
   const left = Math.round((+o.price || 0) - newPaid);
   ctx.alert?.(`💳 Оплата через Kaspi: заказ № ${a.num}${a.client ? ' (' + a.client + ')' : ''} — ${money(a.amt)}. ${left > 0 ? 'Осталось ' + money(left) + '.' : 'Заказ оплачен полностью.'} В учёте уже отмечено.`);
 }
+
+// незавершённые оплаты переживают перезапуск бота (он перезапускается при каждом обновлении файлов)
+const activeFile = () => join(DIR_K, 'active.json');
+function saveActive() { try { save(activeFile(), Object.fromEntries(active)); } catch (_) {} }
+function loadActive() { const v = readJson(activeFile()); if (v && typeof v === 'object') for (const [k, a] of Object.entries(v)) if (a && a.op && Date.now() < (+a.exp || 0) + 10 * 60e3) active.set(k, a); }
 
 let pollT = null;
 function poll() {
@@ -278,11 +321,13 @@ function poll() {
     pollT = null;
     for (const [key, a] of [...active]) {
       try {
-        const st = await linkStatus(a.op);
+        if (a.type === 'inv' && Date.now() - (a.seen || 0) < 15e3) continue; // счёт на номер проверяем реже
+        a.seen = Date.now();
+        const st = a.type === 'inv' ? await invoiceStatus(a.op) : await linkStatus(a.op);
         if (st === 'Processed') await paid(key, a);
-        else if (FAIL.has(st)) { active.delete(key); await answer(key, { st: 'fail', why: 'Оплата не прошла. Можно попробовать ещё раз.' }); }
-        else if (GONE.has(st) || Date.now() > a.exp + 90e3) { active.delete(key); await answer(key, { st: 'expired' }); }
-      } catch (e) { if (Date.now() > a.exp + 10 * 60e3) active.delete(key); }
+        else if (FAIL.has(st) || INV_FAIL.has(st)) { active.delete(key); saveActive(); await answer(key, { st: 'fail', why: a.type === 'inv' ? 'Счёт отменён в Kaspi. Можно выставить новый.' : 'Оплата не прошла. Можно попробовать ещё раз.' }, a.n); }
+        else if (GONE.has(st) || Date.now() > a.exp + 90e3) { active.delete(key); saveActive(); await answer(key, { st: 'expired' }, a.n); }
+      } catch (e) { if (Date.now() > a.exp + 10 * 60e3) { active.delete(key); saveActive(); } }
     }
     if (active.size) poll();
   }, POLL_MS);
@@ -310,6 +355,8 @@ export function startKaspi({ fs, env, log: lg, DIR, alert }) {
   const check = () => { const q = fs.rt.get('sig/kpreq') || {}; for (const [k, v] of Object.entries(q)) if (k.length >= 24) handle(k, v); };
   fs.onSignal(path => { if (path === '/' || path.startsWith('/kpreq')) check(); });
   fs.rt.ready().then(check);
+  loadActive();
+  if (active.size) poll();
   setInterval(async () => { await ping(); mark(); }, 20 * 60e3);
   fs.rt.ready().then(mark);
   log(session?.tokenSN ? 'оплата со страницы заказа включена (кассир ···' + String(session.phone || '').slice(-4) + ')' : 'кассир не подключён: войдите на http://localhost:3777/kaspi');
