@@ -38,6 +38,7 @@ import { startCams } from './cams.js';
 import { startBambuLan } from './bambu.js';
 import { startWidget } from './widget.js';
 import { startKaspi, kaspiHttp } from './kaspi.js';
+import { startOcr } from './ocr.js';
 
 const DIR = dirname(fileURLToPath(import.meta.url));
 const AUTH_DIR = join(DIR, 'auth');          // вход в WhatsApp; если удалить папку — снова попросит QR
@@ -546,6 +547,8 @@ ${state.status === 'online' ? `<p>Подключён с ${new Date(state.since).
   if (!missing.length) { try { startWidget({ fs, env, idToken: () => botToken(env), log }); } catch (e) { log('Виджеты:', e?.message || e); } }
   // оплата заказов через Kaspi со страницы заказа: kaspi.js (заявки sig/kpreq → ссылка Kaspi → отметка «Оплачено»)
   if (!missing.length) { try { startKaspi({ fs, env, log, DIR, alert: t => notify?.alert(t) }); } catch (e) { log('Kaspi:', e?.message || e); } }
+  // склад: распознавание накладных (PDF или фото) через Gemini — учёт кладёт файл в sig/ocr
+  if (!missing.length) { try { startOcr({ fs, env, log: (...a) => log('Склад:', ...a) }); } catch (e) { log('Склад:', e?.message || e); } }
   // Обновили бота или настройки — перезапускаемся, start.bat поднимет новую версию через 10 секунд
   for (const f of ['brain.js', 'anna.js', 'notify.js', 'l7.js', 'extras.js', 'mockup.js', 'anycubic.js', 'studio.js', 'bambu.js', 'cams.js', 'kaspi.js', 'bot.js', '.env']) {
     watchFile(join(DIR, f), { interval: 5000 }, (cur, prev) => {
