@@ -34,10 +34,16 @@ const NOTICES = {
 };
 // Страница заказа для клиента на сайте учёта (order.html), ключ после # — длинный случайный
 export const ORDER_PAGE = 'https://razgulyaevevgeny.github.io/raz-studio-crm/order.html#';
-// Та же страница, но сразу запускает оплату через Kaspi (kaspi.js). Аня добавляет её к ссылке на заказ, если есть что оплатить
-// и кассир Kaspi подключён (просьба Евгения 18.12)
-const PAY_PAGE = 'https://razgulyaevevgeny.github.io/raz-studio-crm/order.html?pay=1#';
-const PAY_LINE = '\n\nОплатить {rest} через Kaspi можно здесь:\n{payLink}';
+// Ссылка на заказ одна: по ней клиент и следит за заказом, и оплачивает через Kaspi (кнопка на странице, kaspi.js). Евгений 18.12:
+// если есть что оплатить и кассир подключён, текст ссылки говорит про оплату и условие «работу начинаем после полной оплаты»
+const PAY_TPL = {
+  agree: 'У вас оформлен заказ № {num}. Отслеживать его и оплатить онлайн через Kaspi ({rest}) можно здесь:\n{link}',
+  link:  'Ваш заказ № {num} можно отслеживать и оплатить онлайн через Kaspi ({rest}) по ссылке:\n{link}',
+};
+const PAY_NOTE = '\n\nОплата сразу отметится в заказе. Работу начинаем только после полной оплаты.';
+// заказ готов, а оплачен не полностью: напоминаем об остатке в том же сообщении (Евгений 18.12)
+const REST_LINE = '\n\nНапоминаем, что нужно внести остаток суммы: {rest}.';
+const REST_PAY = ' Это можно сделать онлайн через Kaspi по ссылке:\n{link}';
 // Здороваемся и представляемся, только если с клиентом ещё не переписывались (за GREET_GAP); иначе пишем сразу по делу
 const NOTICE_HELLO = 'Здравствуйте, {client}! '; // кто пишет, видно по подписи под сообщением (bot.js, SIGN)
 const NOTICE_AGAIN = '{client}, ';
@@ -293,9 +299,11 @@ export async function prepareNotice(fs, orderId, event) {
   const sent = o.waSent && typeof o.waSent === 'object' ? o.waSent : {};
   if (sent[key] && kind !== 'link' && kind !== 'remind') return { skipped: 'уже отправлено' }; // ссылку и напоминание шлём на каждое нажатие
   let link = '';
-  if (kind === 'link' || kind === 'agree') {
+  const rest = Math.round((+o.price || 0) - (+o.paid || 0));
+  const owes = +o.price > 0 && rest > 0;
+  if (kind === 'link' || kind === 'agree' || ((kind === 'ready' || kind === 'remind') && owes && kaspiReady())) {
     link = await ensureOrderPage(fs, orderId, o).catch(e => { console.log(new Date().toLocaleString('ru-RU'), 'Страница заказа не обновилась:', e?.message || e); return ''; });
-    if (!link) return { skipped: 'страница заказа недоступна' };
+    if (!link && (kind === 'link' || kind === 'agree')) return { skipped: 'страница заказа недоступна' };
   }
 
   const chat = await fs.get('wa_chats/' + phone).catch(() => null);
@@ -308,11 +316,12 @@ export async function prepareNotice(fs, orderId, event) {
   // «Согласование» — всегда здороваемся; ссылка по кнопке — никогда не здороваемся, только имя
   const hello = kind === 'agree' ? true : kind === 'link' ? false : !talked;
   const lead = view.client ? (hello ? NOTICE_HELLO : NOTICE_AGAIN) : (hello ? NOTICE_HELLO.replace(', {client}', '') : '');
-  const rest = Math.round((+o.price || 0) - (+o.paid || 0));
-  if (link && +o.price > 0 && rest > 0 && kaspiReady()) {
-    tpl += PAY_LINE;
-    view.rest = Math.round(rest).toLocaleString('ru-RU').replace(/\s/g, ' ') + ' ₸';
-    view.payLink = link.replace(ORDER_PAGE, PAY_PAGE);
+  if (owes) {
+    view.rest = rest.toLocaleString('ru-RU').replace(/\s/g, ' ') + ' ₸';
+    const online = !!link && kaspiReady();
+    if ((kind === 'link' || kind === 'agree') && online) tpl = PAY_TPL[kind] + PAY_NOTE;
+    if (kind === 'ready') tpl = 'Ваш заказ № {num} готов, можно забирать.' + REST_LINE + (online ? REST_PAY : '') + '\n\nСпасибо, что выбрали нас!';
+    if (kind === 'remind') tpl += REST_LINE + (online ? REST_PAY : '');
   }
   const body = lead === NOTICE_AGAIN ? tpl.charAt(0).toLowerCase() + tpl.slice(1) : tpl;
   const text = (lead + body).replace(/\{(\w+)\}/g, (_, k) => view[k] ?? '');
