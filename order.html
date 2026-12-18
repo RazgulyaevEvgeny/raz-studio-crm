@@ -163,6 +163,16 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:poin
 .kp-again{margin-top:10px;font:600 14px var(--f);color:#d23a2a;padding:4px 0}
 .kp-qr{display:block;width:180px;height:180px;margin:10px 0 0;background:#fff;border-radius:12px;padding:6px}
 .kp-qr svg{width:100%;height:100%}
+.kp-pick{display:grid;gap:10px}
+.kp-opt{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:14px;min-height:64px}
+.kp-opt:hover,.kp-opt:focus-visible{border-color:#f14635}
+.kp-opt:active{transform:scale(.99)}
+.kp-opt .ic{width:40px;height:40px;border-radius:12px;flex:none;display:grid;place-items:center;background:#fde6e3;color:#f14635}
+.kp-opt .ic svg{width:22px;height:22px}
+.kp-opt b{display:block;font:700 15.5px/1.25 var(--f)}
+.kp-opt small{display:block;margin-top:2px;font-size:13px;color:var(--muted);line-height:1.35}
+.kp-opt .go{margin-left:auto;width:18px;height:18px;color:var(--muted);flex:none}
+.kp-pick h3{margin:0 0 2px;font:700 15px var(--f)}
 .kp-note{margin:10px 0 0;font-size:12.5px;color:var(--muted);text-align:center}
 
 /* история */
@@ -391,7 +401,10 @@ footer{text-align:center;color:var(--muted);font-size:12px;margin-top:18px}
      делает платёжную ссылку Kaspi на «Осталось оплатить» и кладёт ответ в kp/<ключ> = {st:'link'|'paid'|'fail'|'expired', link, amt, exp, why, n, at}.
      Оплату бот сам записывает в заказ. Кнопка видна, только если бот недавно отметился в kp/kaspi-status-… (кассир подключён). */
   var KP_LOGO='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="M2.5 10h19M6.5 15h4"/></svg>';
-  var kpLocal=null,kpGo='',kpState=null,kpAsked=false,kpOn=false;
+  var kpLocal=null,kpGo='',kpState=null,kpAsked=false,kpOn=false,kpView='',kpPh='';
+  var KP_BILL='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2.5h12v19l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg>';
+  function kpDigits(v){var d=String(v||'').replace(/\D/g,'');if(d[0]==='8')d=d.slice(1);if(d.length>10&&d[0]==='7')d=d.slice(d.length-10);return d.slice(0,10)} // после +7 номер начинается с 7: «8 707…» и «+7 707…» тоже понимаем
+  function kpFmt(v){var d=kpDigits(v),r=d.slice(0,3);if(d.length>3)r+=' '+d.slice(3,6);if(d.length>6)r+=' '+d.slice(6,8);if(d.length>8)r+=' '+d.slice(8,10);return r}
   // бот отмечается раз в 20 минут; нет свежей отметки (компьютер выключен, кассир не подключён) — кнопку не показываем
   function kpCheck(){return fetch(RTDB+'/kp/kaspi-status-0000000000000.json',{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(v){var on=!!(v&&v.on&&Date.now()-(+v.at||0)<36e5);if(on!==kpOn){kpOn=on;if(cur)render(cur)}return on}).catch(function(){return kpOn})}
   function kpQr(el,text){
@@ -418,8 +431,9 @@ footer{text-align:center;color:var(--muted);font-size:12px;margin-top:18px}
   function kpReq(body){
     kpAsked=true;var nonce=Math.random().toString(36).slice(2,10);
     var total=cur.total!=null?+cur.total:0,rest=Math.max(0,total-(+cur.paid||0)),at=Date.now();
-    kpLocal={st:'wait',mode:'link',amt:rest,at:at};renderKaspi(cur,total,rest,false);
-    fetch(RTDB+'/sig/kpreq/'+encodeURIComponent(token())+'.json',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({at:{'.sv':'timestamp'},n:nonce})})
+    var ph=body&&body.ph||'';kpView='';
+    kpLocal={st:'wait',mode:ph?'phone':'link',amt:rest,at:at};renderKaspi(cur,total,rest,false);
+    fetch(RTDB+'/sig/kpreq/'+encodeURIComponent(token())+'.json',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(ph?{at:{'.sv':'timestamp'},n:nonce,ph:ph}:{at:{'.sv':'timestamp'},n:nonce})})
       .then(function(r){if(!r.ok)throw new Error(r.status)})
       .catch(function(){kpLocal={st:'fail',at:at,why:'Нет связи. Попробуйте ещё раз или напишите нам в WhatsApp.'};renderKaspi(cur,total,rest,false)});
     // пока ждём ссылку и оплату, проверяем ответ бота каждые 2 секунды (Realtime Database: квоту Firestore не тратит)
@@ -436,7 +450,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;margin-top:18px}
       box.hidden=!h;box.innerHTML=h;return;
     }
     var mob=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
-    if(st==='wait')h='<div class="kp-st"><span class="ic"><i class="kp-spin"></i></span><span><b>Готовим оплату в Kaspi…</b><small>Пара секунд, сейчас откроется приложение Kaspi.kz. Страницу можно не закрывать.</small></span></div>';
+    if(st==='wait')h='<div class="kp-st"><span class="ic"><i class="kp-spin"></i></span><span><b>'+(k.mode==='phone'?'Выставляем счёт в Kaspi…':'Готовим оплату в Kaspi…')+'</b><small>'+(k.mode==='phone'?'Пара секунд, счёт придёт в приложение Kaspi.kz.':'Пара секунд, сейчас откроется приложение Kaspi.kz.')+' Страницу можно не закрывать.</small></span></div>';
     else if(st==='link'&&k.exp&&Date.now()>k.exp)st='expired';
     if(st==='link'){
       h='<div class="kp-st"><span class="ic">'+KP_LOGO+'</span><span><b>Оплата '+money(k.amt)+' готова</b>'+
@@ -449,11 +463,27 @@ footer{text-align:center;color:var(--muted);font-size:12px;margin-top:18px}
     else if(st==='paid'&&rest>0)st=null; // оплатили часть, потом сумма заказа выросла — снова показываем кнопку
     if(st==='fail'||st==='expired')h='<div class="kp-st bad"><span class="ic">!</span><span><b>'+(st==='expired'?'Ссылка на оплату устарела':'Не получилось подготовить оплату')+'</b><small>'+esc(k.why||(st==='expired'?'Она действует несколько минут. Получите новую, это бесплатно.':'Попробуйте ещё раз или напишите нам в WhatsApp.'))+'</small>'+
       '<button type="button" class="kp-again" id="kp-again">Попробовать ещё раз</button></span></div>';
+    if(st==='sent')h='<div class="kp-st"><span class="ic">'+KP_BILL+'</span><span><b>Счёт на '+money(k.amt)+' отправлен в Kaspi</b><small>На номер '+esc(k.ph||'')+'</small>'+
+      '<ol class="kp-steps"><li>Откройте приложение Kaspi.kz</li><li>Нажмите на уведомление о счёте или зайдите в «Платежи» → «Счета на оплату»</li><li>Подтвердите оплату</li></ol>'+
+      '<small style="margin-top:8px">Как только оплата пройдёт, здесь появится «Оплачено».</small>'+
+      '<button type="button" class="kp-again" id="kp-again">Не пришёл счёт? Отправить ещё раз</button></span></div>';
     if(!h&&!kpOn){box.hidden=true;return}
+    var GO='<svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>';
+    if(!h&&kpView==='pick')h='<div class="kp-pick" role="group" aria-label="Как оплатить"><h3>Как удобнее оплатить '+money(rest)+'?</h3>'+
+      '<button type="button" class="kp-opt" id="kp-app"><span class="ic">'+KP_LOGO+'</span><span><b>В приложении Kaspi</b><small>'+(mob?'Откроется Kaspi.kz, сумма уже будет указана':'Покажем QR-код, отсканируйте его в Kaspi.kz')+'</small></span>'+GO+'</button>'+
+      '<button type="button" class="kp-opt" id="kp-num"><span class="ic">'+KP_BILL+'</span><span><b>Счёт на мой номер</b><small>Пришлём счёт в Kaspi.kz на ваш номер телефона</small></span>'+GO+'</button>'+
+      '<button type="button" class="kp-x" id="kp-x">Отмена</button></div>';
+    if(!h&&kpView==='phone')h='<form class="kp-form" id="kp-form" novalidate><label for="kp-in">Номер телефона, привязанный к Kaspi.kz</label>'+
+      '<div class="kp-ph"><span>+7</span><input id="kp-in" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="707 123 45 67" maxlength="18" value="'+esc(kpPh)+'"></div>'+
+      '<p class="kp-hint">Пришлём счёт на '+money(rest)+' в приложение Kaspi.kz. Оплатите его там, и заказ сам отметится оплаченным.</p>'+
+      '<p class="kp-err" id="kp-err" hidden></p>'+
+      '<button class="kp-btn" type="submit">'+KP_BILL+'Выставить счёт на '+money(rest)+'</button>'+
+      '<button type="button" class="kp-x" id="kp-back">Назад</button></form>';
     if(!h)h='<button type="button" class="kp-btn" id="kp-go">'+KP_LOGO+'Оплатить в Kaspi · '+money(rest)+'</button>'+
-      '<p class="kp-note">Откроется приложение Kaspi.kz, сумма уже будет указана</p>';
+      '<p class="kp-note">В приложении Kaspi или счётом на ваш номер, без комиссии</p>';
     box.hidden=false;box.innerHTML=h;
     var q=$('kp-qr');if(q&&k&&k.link)kpQr(q,k.link);
+    var inp=$('kp-in');if(inp){inp.value=kpFmt(inp.value);if(document.activeElement!==inp)inp.focus();inp.addEventListener('input',function(){inp.value=kpFmt(inp.value);kpPh=inp.value})}
   }
 
   function missing(text,head){
@@ -497,15 +527,25 @@ footer{text-align:center;color:var(--muted);font-size:12px;margin-top:18px}
         if(s===last){var n=new Date();$('live').textContent='Обновлено в '+String(n.getHours()).padStart(2,'0')+':'+String(n.getMinutes()).padStart(2,'0')+', страница обновляется сама';return}
         last=s;render(o);
         if(first)kpCheck().then(function(on){if(on&&/[?&]pay=1/.test(location.search)&&!kpAsked&&cur&&cur.total!=null&&(+cur.total-(+cur.paid||0))>0&&cur.st!=='cancel'&&cur.st!=='done'){var el=$('kp');if(el)el.scrollIntoView({block:'center'});kpReq({mode:'link'})}});
-        if(first)kpFetch().then(function(v){if(v&&((v.st==='link'&&v.exp>Date.now())||v.st==='paid')){kpApply(v);if(v.st==='link')kpWatch('')}});
+        if(first)kpFetch().then(function(v){if(v&&((v.st==='link'&&v.exp>Date.now())||(v.st==='sent'&&Date.now()-(+v.at||0)<6*36e5)||v.st==='paid')){kpApply(v);if(v.st!=='paid')kpWatch('')}});
       })
       .catch(function(){if(first)missing('Не получилось загрузить заказ. Страница попробует ещё раз сама, а если торопитесь, напишите нам в WhatsApp: менеджер подскажет статус.','Заказ временно недоступен')});
   }
   $('wa').href='https://wa.me/'+PHONE;
   document.addEventListener('click',function(e){
-    if(e.target.closest('#kp-go')&&cur){kpReq({mode:'link'});return}
-    if(e.target.closest('#kp-again')&&cur){kpGo='';kpState=null;kpReq({mode:'link'});return}
+    if(e.target.closest('#kp-go')&&cur){kpView='pick';render(cur);return}
+    if(e.target.closest('#kp-app')&&cur){kpReq({});return}
+    if(e.target.closest('#kp-num')&&cur){kpView='phone';render(cur);return}
+    if(e.target.closest('#kp-back')&&cur){kpView='pick';render(cur);return}
+    if(e.target.closest('#kp-x')&&cur&&kpView){kpView='';render(cur);return}
+    if(e.target.closest('#kp-again')&&cur){kpGo='';var was=kpState&&kpState.st==='sent';kpState=null;kpLocal=null;kpView=was?'phone':'pick';render(cur);return}
     if(e.target.closest('#copy-num')&&cur)copy(cur.num,'Номер заказа скопирован');
+  });
+  document.addEventListener('submit',function(e){
+    if(e.target.id!=='kp-form')return;e.preventDefault();
+    var d=kpDigits($('kp-in').value),err=$('kp-err');
+    if(d.length!==10||d[0]!=='7'){err.hidden=false;err.textContent='Введите номер полностью: 10 цифр после +7';return}
+    kpPh=kpFmt(d);kpReq({ph:d});
   });
   $('share').onclick=function(){
     var url=location.href,title=cur?'Заказ № '+cur.num+' в студии Разгуляев':'Заказ в студии Разгуляев';
