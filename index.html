@@ -8565,13 +8565,16 @@ function cehSummary(){
       p:pr,pd:+o.paid||0,ds:cut(o.desc,240),sv:cut(svcLabel(o.service,o),40),...(old?{o:1,at:kd(sAt(o))}:{})}};
   /* задачи на сегодня: открытые со сроком до сегодня (и без срока) + выполненные сегодня */
   const later=t=>t.showFrom&&t.showFrom>today,dn=t=>t.done&&t.doneAt&&kd(t.doneAt)===today;
-  const tl=tasks.filter(t=>!t.equip||!later(t)).filter(t=>dn(t)||(!t.done&&!later(t)&&(!t.date||t.date<=today)))
+  /* задача «с … по …» висит каждый день, начиная с даты «с» (dateFrom), до выполнения */
+  const on=t=>!t.date||t.date<=today||(t.dateFrom&&t.dateFrom<=today);
+  const tl=tasks.filter(t=>!t._del).filter(t=>!t.equip||!later(t)).filter(t=>dn(t)||(!t.done&&!later(t)&&on(t)))
     .sort((a,b)=>(a.done?1:0)-(b.done?1:0)||String(a.date||'9').localeCompare(String(b.date||'9'))||String(a.time||'99').localeCompare(String(b.time||'99')));
   const tasksL=tl.slice(0,14).map(t=>({i:t.id,t:cut(t.title,90),d:t.date||'',tm:t.time||'',who:cut(t.who,20),...(t.done?{x:1,at:hm(t.doneAt)}:{})}));
   /* ближайшие задачи (не обслуживание оборудования) на 14 дней вперёд — чтобы экран не говорил «задач нет», когда они на днях */
   const end14=ds(new Date(Date.now()+14*864e5));
-  const upL=tasks.filter(t=>!t.done&&!t._del&&!t.equip&&t.date&&t.date>today&&t.date<=end14).sort((a,b)=>String(a.date).localeCompare(String(b.date))||String(a.time||'99').localeCompare(String(b.time||'99')))
-    .slice(0,8).map(t=>({i:t.id,t:cut(t.title,90),d:t.date,tm:t.time||'',who:cut(t.who,20)}));
+  const st0=t=>t.dateFrom||t.date;
+  const upL=tasks.filter(t=>!t.done&&!t._del&&!t.equip&&t.date&&!on(t)&&st0(t)<=end14).sort((a,b)=>String(st0(a)).localeCompare(String(st0(b)))||String(a.time||'99').localeCompare(String(b.time||'99')))
+    .slice(0,8).map(t=>({i:t.id,t:cut(t.title,90),d:t.date,df:t.dateFrom||'',tm:t.time||'',who:cut(t.who,20)}));
   /* Kaspi: что собрать и что отдать; если собирать нечего — что едет и когда придёт клиентам (без сумм) */
   let kaspi=null;
   if(kaspiLoaded){

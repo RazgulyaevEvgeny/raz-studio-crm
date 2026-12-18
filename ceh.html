@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta name="ceh-build" content="20261218180000">
+<meta name="ceh-build" content="20261218181000">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>/* в приложении «Цех» страница раскладывается сразу на 1920 точек, приставка масштабирует её сама */
 if (window.RazApp) document.querySelector('meta[name=viewport]').setAttribute('content', 'width=1920, initial-scale=' + (screen.width ? Math.min(1, screen.width / 1920) : 0.5));</script>
@@ -271,7 +271,7 @@ function drawTasks(d){
     var pv = x.i && PEND[x.i]; if (pv && (pv.x ? 1 : 0) === (x.x ? 1 : 0)) { delete PEND[x.i]; pv = null; }
     if (pv) { x = Object.assign({}, x, pv.x ? { x: 1, at: pv.at } : { x: 0 }); }
     var late = !x.x && ((x.d && x.d < t) || (x.d === t && x.tm && !left(x.tm))), sm = '';
-    if (x.x) sm = 'сделано в ' + x.at; else if (x.d && x.d < t) sm = 'просрочено с ' + shortDay(x.d); else if (x.tm) sm = 'до ' + x.tm + (left(x.tm) ? ' · ' + left(x.tm) : '');
+    if (x.x) sm = 'сделано в ' + x.at; else if (x.d && x.d < t) sm = 'просрочено с ' + shortDay(x.d); else if (x.d && x.d > t) sm = 'срок до ' + shortDay(x.d) + (x.tm ? ', ' + x.tm : ''); else if (x.tm) sm = 'до ' + x.tm + (left(x.tm) ? ' · ' + left(x.tm) : '');
     if (!x.x && x.who) sm = sm ? sm + ' · ' + x.who : x.who;
     h += '<div class="task' + (x.x ? ' done' : '') + (late ? ' late' : '') + (pv ? ' wait' : '') + (i === 0 ? ' first' : '') + '" data-t="' + esc(x.i || '') + '" data-x="' + (x.x ? 1 : 0) + '"><span class="chk">' + (x.x ? CHK : '') + '</span><div class="tt"><span class="tx">' + esc(x.t) + '</span>' + (sm ? '<small>' + esc(sm) + '</small>' : '') + '</div></div>';
   });
@@ -279,7 +279,7 @@ function drawTasks(d){
   if (!L.length && !U.length) h = '<div class="empty">На сегодня задач нет</div>';
   else if (!L.length) h = '<div class="empty sm">На сегодня задач нет</div>';
   if (U.length) { h += '<div class="sep">Ближайшие</div>'; U.forEach(function(x){
-    var sm = shortDay(x.d) + (x.tm ? ' · ' + x.tm : '') + (x.who ? ' · ' + x.who : '');
+    var sm = (x.df && x.df !== x.d ? 'с ' + shortDay(x.df) + ' по ' + shortDay(x.d) : shortDay(x.d)) + (x.tm ? ' · ' + x.tm : '') + (x.who ? ' · ' + x.who : '');
     h += '<div class="task up" data-t="' + esc(x.i || '') + '" data-x="0"><span class="chk"></span><div class="tt"><span class="tx">' + esc(x.t) + '</span><small>' + esc(sm) + '</small></div></div>'; }); }
   $('tsk').innerHTML = '<div class="h">Задачи<span class="n">' + (L.length ? done + ' из ' + L.length : '') + '</span></div>' + h;
   trim($('tsk'), '.task');
