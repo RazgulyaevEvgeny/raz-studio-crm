@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta name="ceh-build" content="20261218181000">
+<meta name="ceh-build" content="20261218182000">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>/* в приложении «Цех» страница раскладывается сразу на 1920 точек, приставка масштабирует её сама */
 if (window.RazApp) document.querySelector('meta[name=viewport]').setAttribute('content', 'width=1920, initial-scale=' + (screen.width ? Math.min(1, screen.width / 1920) : 0.5));</script>
@@ -580,7 +580,12 @@ function stream(path, on){
 var wStream = null, wKey = '';
 function start(){
   $('pair').style.display = 'none';
+  var v2At = 0;
   stream(KEY, function(r){
+    /* сводка новой версии (v2) главнее: если где-то открыт учёт со старой версией страницы, его сводку (v1) не берём,
+       пока свежая v2 моложе 20 минут — иначе экран прыгает между старыми и новыми цифрами */
+    if (r.d && (+r.d.v || 1) >= 2) v2At = Date.now();
+    else if (r.d && v2At && Date.now() - v2At < 20 * 6e4) { log('сводка старой версии учёта — пропускаю'); r = Object.assign({}, r, { d: S.d }); }
     S.d = r.d || null; S.music = r.music || null; S.q = r.now && r.now.q || null; qNote();
     if (r.now && (!S.now || !window.RazApp)) { S.now = r.now; drawMusic(); }
     music(); wpSync(); render(); if (DLG) dlgDraw();
