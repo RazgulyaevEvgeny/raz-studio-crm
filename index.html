@@ -170,7 +170,7 @@
 .sk-b{display:flex;gap:6px}.sk-b .btn{background:var(--tile)}
 .sk-seg{display:flex;gap:6px;flex-wrap:wrap;margin:2px 0 10px}.sk-seg button{min-height:36px;padding:0 14px;border-radius:999px;background:var(--tile);font:600 13.5px var(--f);color:var(--ink);border:0;cursor:pointer}.sk-seg button[aria-pressed="true"]{background:var(--blue);color:#fff}.sk-seg em{font-style:normal;opacity:.7;margin-left:3px}
 .sk-szp{margin:0}
-.sk-kpi{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.sk-kpi div{background:var(--tile);border-radius:16px;padding:12px 14px}.sk-kpi span{color:var(--muted);font-size:12.5px}.sk-kpi b{display:block;font:800 22px var(--f);margin-top:2px}.sk-kpi b.bad{color:var(--danger)}
+.sk-kpi{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.sk-kpi div{background:var(--tile);border-radius:16px;padding:12px 14px}.sk-kpi span{color:var(--muted);font-size:12.5px}.sk-kpi b{display:block;font:800 22px var(--f);margin-top:2px}.sk-kpi b.bad{color:var(--danger)}
 .sk-find{background:var(--tile)}.sk-seg .sk-add{margin-left:auto;background:none;color:var(--blue)}
 .sk-mv{display:flex;flex-direction:column;gap:6px}.sk-mr{display:grid;grid-template-columns:110px minmax(0,1fr) auto;gap:10px;align-items:center;background:var(--paper);border-radius:12px;padding:9px 12px;font-size:13.5px}
 .sk-mr .d{color:var(--muted);font-size:12.5px}.sk-mr .n{display:flex;flex-direction:column;min-width:0}.sk-mr .n small{color:var(--muted);font-size:12px}.sk-mr .v{font-weight:700;white-space:nowrap}.sk-mr .v.p{color:var(--ok)}.sk-mr .v.m{color:var(--danger)}
@@ -179,7 +179,35 @@
 .rec-r input{border:0;background:var(--paper);border-radius:10px;min-height:38px;padding:0 10px;width:100%;min-width:0;font:inherit}.rec-r span{color:var(--muted)}
 .calc-l{background:color-mix(in srgb,var(--ok) 10%,var(--paper));border-radius:12px;padding:10px 12px;font-size:13px}.calc-l[hidden]{display:none}
 .si-w{background:var(--tile)}
-@media(max-width:600px){.sk-kpi{gap:6px}.sk-kpi div{padding:9px 10px}.sk-kpi b{font-size:16px}.sk-mr{grid-template-columns:minmax(0,1fr) auto}.sk-mr .d{grid-column:1/-1}}.sk-n small.warn{color:var(--warn-o,#d97706)}
+@media(max-width:600px){.sk-kpi{gap:6px;grid-template-columns:1fr 1fr}.sk-kpi div{padding:9px 10px}.sk-kpi b{font-size:16px}.sk-mr{grid-template-columns:minmax(0,1fr) auto}.sk-mr .d{grid-column:1/-1}}.sk-n small.warn{color:var(--warn-o,#d97706)}
+.sk-r.v{grid-template-columns:44px minmax(0,1fr) auto auto}.sk-ph{width:44px;height:44px;border-radius:12px;background:var(--tile);display:grid;place-items:center;font-size:21px}.sk-ph i{width:26px;height:26px;border-radius:50%;box-shadow:0 0 0 1px rgba(0,0,0,.15)}
+.sk-gh{margin:10px 4px 0;font:700 12px var(--f);text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}.sk-gh:first-child{margin-top:0}
+.sk-dot{display:inline-block;width:10px;height:10px;border-radius:50%;box-shadow:0 0 0 1px rgba(0,0,0,.15);margin-right:2px;vertical-align:-1px}
+.sk-sz span.lo{background:color-mix(in srgb,var(--danger) 13%,var(--paper));color:var(--danger)}
+.sk-res{color:#b26a00;font:600 12.5px var(--f)}
+.sk-ph-r{display:flex;justify-content:space-between;font-size:13px;color:var(--muted)}
+.skv{display:grid;grid-template-columns:minmax(0,1.4fr) 44px 90px 90px 28px;gap:6px;align-items:center}.skv input{min-height:36px;border:0;border-radius:10px;background:var(--paper);padding:0 10px;font:inherit;width:100%}.skv input[type=color]{padding:2px;height:36px;cursor:pointer}
+.skv.hd{color:var(--muted);font:700 11px var(--f);text-transform:uppercase}.rec-box h4{display:flex;justify-content:space-between;gap:8px;align-items:center}.sk-vb{font-weight:500}
+.sk-col{display:flex;gap:6px}.sk-col input[type=color]{width:46px;min-width:46px;padding:2px;cursor:pointer}
+.sk-3{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:10px}.sk-3 select,.sk-3 input{width:100%}#rcp-supn{margin-top:6px}
+.sh:has(.rcp){width:min(1020px,100%)}.sh:has(.skv),.sh:has(.skinv){width:min(680px,100%)}
+.rcp{display:flex;flex-direction:column;gap:10px}
+.drop{border:2px dashed color-mix(in srgb,var(--blue) 45%,transparent);border-radius:14px;padding:12px;display:flex;gap:12px;align-items:center;background:color-mix(in srgb,var(--blue) 6%,var(--paper));cursor:pointer}
+.drop .pdf{width:44px;height:54px;border-radius:8px;background:var(--blue);color:#fff;display:grid;place-items:center;font:800 13px var(--f);flex:none}.drop .dt{flex:1;display:flex;flex-direction:column;gap:2px;min-width:0}.drop b{font:700 14px var(--f);overflow:hidden;text-overflow:ellipsis}.drop small{color:var(--muted);font-size:12.5px}
+.rcp .ok{color:var(--ok);font-weight:700}.rcp .bad{color:var(--danger);font-weight:600}
+.rl{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1.5fr) 80px 70px 100px 28px;gap:6px;align-items:start;background:var(--paper);border-radius:12px;padding:8px}
+.rl input,.rl select{min-height:36px;border:0;border-radius:9px;background:var(--tile);padding:0 9px;font:inherit;font-size:13.5px;width:100%;min-width:0}
+.rl .to{display:flex;flex-direction:column;gap:3px;min-width:0}.rl .to small{color:var(--muted);font-size:11.5px;padding-left:2px}
+.rl.ok .to select{background:color-mix(in srgb,var(--ok) 13%,var(--paper))}.rl.q .to select{background:#fff1cc}.rl.q .to small{color:#8a5a00}.rl.nw .to select{background:color-mix(in srgb,var(--blue) 12%,var(--paper))}
+.rl.hd{background:none;padding:0 8px;color:var(--muted);font:700 11px var(--f);text-transform:uppercase}
+.rcp .tot{display:flex;justify-content:space-between;gap:10px;background:color-mix(in srgb,var(--ok) 9%,var(--paper));border-radius:12px;padding:10px 12px;font-size:13.5px}
+.skinv{display:flex;flex-direction:column;gap:8px}.skinv-i{background:var(--tile);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:6px}.skinv-i b{font:700 14px var(--f)}
+.skinv-r{display:grid;grid-template-columns:minmax(0,1fr) 110px;gap:8px;align-items:center;font-size:13.5px}.skinv-r small{display:block;color:var(--muted);font-size:12px}.skinv-r input{min-height:36px;border:0;border-radius:9px;background:var(--paper);padding:0 10px;font:inherit;text-align:right}
+.ic-short{background:color-mix(in srgb,var(--danger) 10%,var(--paper));color:var(--danger);border-radius:12px;padding:10px 12px;font-size:13px;margin-bottom:8px}#oi-stw{margin-top:6px}#oi-stw .ic-short{margin:0}
+.exp.ic.tk .ic-rows{grid-column:1/-1;display:flex;flex-direction:column;gap:3px;border-top:1px solid var(--tile);padding-top:6px;margin-top:2px;font-size:12.5px;color:var(--muted)}
+.exp.ic.tk .ic-rows>div{display:flex;justify-content:space-between;gap:10px}.exp.ic.tk .ic-rows>div span:first-child{min-width:0;overflow-wrap:anywhere}.exp.ic.tk .ic-rows>div span:last-child{color:var(--ink);font-weight:600;white-space:nowrap}.exp.ic.tk .ic-rows .miss,.exp.ic.tk .ic-rows .miss span:last-child{color:var(--warn-o,#d97706)}
+.ic-tag{display:inline-block;border-radius:999px;padding:2px 9px;font:700 11.5px var(--f);background:var(--tile);color:var(--muted)}.ic-tag.ok{background:color-mix(in srgb,var(--ok) 14%,var(--paper));color:var(--ok)}.ic-tag.res{background:#fff1cc;color:#8a5a00}.ic-st{margin-top:3px}
+@media(max-width:700px){.sk-r.v{grid-template-columns:40px minmax(0,1fr) auto}.sk-r.v .sk-b{grid-column:1/-1}.sk-3{grid-template-columns:1fr}.rl{grid-template-columns:1fr 1fr}.rl>input:first-child,.rl .to{grid-column:1/-1}.rl.hd{display:none}.skv{grid-template-columns:minmax(0,1fr) 40px 70px 70px 28px}}
 .sk-sz{display:flex;gap:5px;flex-wrap:wrap;margin-top:5px}.sk-sz span{display:inline-flex;gap:4px;align-items:center;min-height:24px;padding:0 8px;border-radius:999px;background:var(--tile);font:600 12px var(--f);color:var(--ink)}.sk-sz span i{font-style:normal;color:var(--muted);font-weight:500}.sk-sz span.z{color:var(--danger)}
 .sk-szg{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}.sk-szg label{display:flex;flex-direction:column;gap:4px;font:600 12.5px var(--f);color:var(--muted);text-align:center}.sk-szg input{text-align:center;font:600 15px var(--f);min-width:0;width:100%}
 .sk-2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.sk-f{display:flex;justify-content:space-between;gap:10px;margin-top:4px}
@@ -2247,7 +2275,7 @@ details.dsec[open]>summary::after{transform:rotate(-135deg);margin-top:4px}
   <section id="p-supplies" class="page" style="gap:16px" hidden></section>
   <!-- СКЛАД -->
   <section id="p-stock" class="page" style="gap:14px" hidden>
-    <div class="ph"><div><h1>Склад</h1><p id="sk-sub">Расходники и базовые вещи: приход, остатки, что входит в состав</p></div><div class="btns"><button class="btn primary" type="button" data-skin="">+ Приход</button></div></div>
+    <div class="ph"><div><h1>Склад</h1><p id="sk-sub">Расходники, заготовки и вещи: приход по накладной, остатки, бронь под заказы</p></div><div class="btns"><button class="btn white" type="button" data-skinv>Инвентаризация</button><button class="btn primary" type="button" data-rcp="">+ Приход</button></div></div>
     <div class="sk-kpi" id="sk-kpi"></div>
     <div class="mq sk-find"><svg class="mq-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="sk-q" autocomplete="off" placeholder="Найти на складе" aria-label="Найти на складе"></div>
     <div id="stock-box"></div>
@@ -2539,6 +2567,7 @@ details.dsec[open]>summary::after{transform:rotate(-135deg);margin-top:4px}
         </div>
         <span class="hint" id="oi-hint" hidden></span>
         <div class="oi-tot" id="oi-tot" hidden></div>
+        <div id="oi-stw" hidden></div>
         <button class="linkbtn oi-quick" type="button" id="oi-deliv" hidden></button>
       </div>
       <div class="fld"><label for="f-desc">Описание</label><textarea id="f-desc" rows="2" placeholder="Детали: размеры, цвета, пожелания клиента"></textarea></div>
@@ -2575,7 +2604,7 @@ details.dsec[open]>summary::after{transform:rotate(-135deg);margin-top:4px}
       <div class="pnl"><div><small>Сумма заказа</small><b id="c-price">0 ₸</b></div><div><small>Потратили</small><b id="c-cost">0 ₸</b></div><div><small>Прибыль</small><b id="c-profit">0 ₸</b></div></div>
       <div class="meta" id="c-margin"></div>
       <div class="fld" id="ic-w" hidden><span class="lb">Себестоимость позиций — считается сама</span><div class="exps" id="ic-list"></div>
-        <span class="hint">Берётся из прайса. Можно поправить цену за единицу прямо здесь.</span></div>
+        <span class="hint">Если у позиции в прайсе есть состав (техкарта), себестоимость считается из него сама. У остальных можно поправить цену за единицу прямо здесь.</span></div>
       <div class="fld"><span class="lb">Другие расходы</span><div class="exps" id="exps"></div></div>
       <div class="exp-add" id="exp-add">
         <input id="e-title" data-sugg="exp-dl" placeholder="Статья: плёнка, пластик, доставка" autocomplete="off" aria-label="Статья расхода">
@@ -2975,11 +3004,31 @@ const stItems=()=>{try{return (fx.stock||{}).items||[]}catch(_){return []}};
 const stItem=id=>stItems().find(x=>x.id===id);
 const sumSizes=z=>Math.round(Object.values(z||{}).reduce((a,b)=>a+(+b||0),0)*1000)/1000;
 /* себестоимость состава на 1 шт: сумма «сколько уходит × цена на складе» */
-function useCost(use){let sum=0;const miss=[];(use||[]).forEach(u=>{const st=stItem(u.sid);if(!st)return;const c=+st.cost||0;if(!c&&+u.per>0)miss.push(st.name);sum+=c*(+u.per||0)});return {sum:Math.round(sum*100)/100,miss}}
+/* варианты расходника (18.12): чернила C/M/Y/K и т.п. Остаток каждого варианта в vq[k], расход из состава делится по долям share (пусто — поровну) */
+const stVars=st=>st&&st.kind!=='base'&&Array.isArray(st.vars)&&st.vars.length?st.vars:null;
+const stVarShares=st=>{const v=stVars(st);if(!v)return null;const has=x=>x.share!=null&&x.share!==''&&+x.share>=0;
+  const set=v.filter(has).reduce((a,x)=>a+(+x.share),0),empty=v.filter(x=>!has(x)).length,fill=empty?Math.max(0,100-set)/empty:0; /* пустые доли делят остаток до 100% поровну */
+  const w=v.map(x=>has(x)?+x.share:fill),tot=w.reduce((a,b)=>a+b,0);return v.map((x,i)=>({k:x.k,n:x.n,c:x.c,f:tot>0?w[i]/tot:1/v.length}))};
+/* строка состава → что именно списывается: [{sid,k,per}] (k — размер вещи или вариант) */
+function useSplit(u){const st=stItem(u.sid),per=+u.per||0;if(u.size)return [{sid:u.sid,k:u.size,per}];const sh=stVarShares(st);if(!sh)return [{sid:u.sid,k:'',per}];return sh.map(x=>({sid:u.sid,k:x.k,per:per*x.f}))}
+const stCostK=(st,k)=>{if(!st)return 0;const v=k&&stVars(st)?stVars(st).find(x=>x.k===k):null;return +(v&&+v.cost?v.cost:st.cost)||0};
+const stKName=(st,k)=>{if(!k)return '';const v=stVars(st)?stVars(st).find(x=>x.k===k):null;return v?v.n||v.k:k};
+/* остаток по ключу (размер/вариант) и правка остатка: всё через эти две функции */
+const stQK=(st,k)=>!st?0:st.kind==='base'?(k?+((st.sizes||{})[k])||0:sumSizes(st.sizes)):stVars(st)?(k?+((st.vq||{})[k])||0:sumSizes(st.vq)):+st.qty||0;
+function stAdd(x,k,d){const r=v=>Math.round(v*1000)/1000;
+  if(x.kind==='base'&&k){x.sizes={...(x.sizes||{})};x.sizes[k]=r((+x.sizes[k]||0)+d);x.qty=sumSizes(x.sizes)}
+  else if(stVars(x)){const sh=k?null:stVarShares(x);x.vq={...(x.vq||{})};if(k)x.vq[k]=r((+x.vq[k]||0)+d);else sh.forEach(v=>{x.vq[v.k]=r((+x.vq[v.k]||0)+d*v.f)});x.qty=sumSizes(x.vq)}
+  else x.qty=r((+x.qty||0)+d);return x}
+/* себестоимость состава на 1 шт: сумма «сколько уходит × цена на складе» (у варианта может быть своя цена) */
+function useCost(use){let sum=0;const miss=[];(use||[]).forEach(u=>{const st=stItem(u.sid);if(!st)return;useSplit(u).forEach(p=>{const c=stCostK(st,p.k);if(!c&&p.per>0&&!miss.includes(st.name))miss.push(st.name);sum+=c*p.per})});return {sum:Math.round(sum*100)/100,miss}}
+/* расшифровка: [{name,qty,unit,sum,miss}] на всё количество позиции */
+function useRows(use,qty){const out=[];(use||[]).forEach(u=>{const st=stItem(u.sid);if(!st){out.push({name:'убрано со склада',qty:0,unit:'',sum:0});return}
+  const per=(+u.per||0)*(+qty||0),sum=useSplit(u).reduce((a,p)=>a+stCostK(st,p.k)*p.per*(+qty||0),0);
+  out.push({sid:u.sid,name:st.name+(u.size?', '+u.size:''),qty:per,unit:st.kind==='base'?'шт':st.unit||'шт',sum:Math.round(sum*100)/100,miss:!sum&&per>0,vars:!u.size&&stVars(st)?stVars(st).length:0})});return out}
 const recipeCost=x=>x&&x.recipe&&x.recipe.length?useCost(x.recipe).sum:0;
-const useTxt=use=>(use||[]).map(u=>{const st=stItem(u.sid);return st?st.name.split(' ')[0].toLowerCase()+(u.size?' '+u.size:'')+' '+money(Math.round((+st.cost||0)*(+u.per||0))):''}).filter(Boolean).join(' + ');
+const useTxt=use=>(use||[]).map(u=>{const st=stItem(u.sid);return st?st.name.split(' ')[0].toLowerCase()+(u.size?' '+u.size:'')+' '+money(Math.round(useCost([u]).sum)):''}).filter(Boolean).join(' + ');
 /* себестоимость единицы по прайсу: поле cost, расчёт винила или старые поля mat/work/extra */
-const unitCostOf=x=>!x?0:recipeCost(x)?recipeCost(x):x.calc?calcCost(x.calc):x.t3d&&(+x.t3d.g>0||+x.t3d.min>0)?(t3dCost(x.t3d)||{cost:0}).cost:x.cost!=null&&x.cost!==''?+x.cost:qCost(x);
+const unitCostOf=x=>!x?0:x.recipe&&x.recipe.length?recipeCost(x):x.calc?calcCost(x.calc):x.t3d&&(+x.t3d.g>0||+x.t3d.min>0)?(t3dCost(x.t3d)||{cost:0}).cost:x.cost!=null&&x.cost!==''?+x.cost:qCost(x);
 const mkPct=(price,cost)=>cost>0?Math.round((price-cost)/cost*100):null;
 const mkColor=m=>m===null?'--muted':m<50?'--danger':m<100?'--st-prod':'--ok';
 const priceTxt=x=>x.noPrice&&!+x.price?'цена не указана':+x.price===0?'Бесплатно':(x.from?'от ':'')+money(x.price);
@@ -4182,7 +4231,7 @@ function useBlock(u,un,pre,sub,totNote){
   const cons=stCons(),c=useCost(u);
   const rows=u.map((r,k)=>{const st=stItem(r.sid);
     if(!st)return `<div class="oiu-r"><b>Расходник убран со склада</b><span></span><span></span><em></em><button class="tdel" type="button" data-${pre}rm="${k}" aria-label="Убрать">×</button></div>`;
-    return `<div class="oiu-r"><b>${esc(st.name)}</b><input type="number" min="0" step="any" inputmode="decimal" data-${pre}per="${k}" value="${esc(r.per??'')}" aria-label="Сколько ${esc(st.name)} на 1 ${un}"><span>${esc(st.unit||'шт')}</span><em>${+st.cost?money2(+st.cost*(+r.per||0)):'нет цены'}</em><button class="tdel" type="button" data-${pre}rm="${k}" aria-label="Убрать ${esc(st.name)}">×</button></div>`}).join('');
+    return `<div class="oiu-r"><b>${esc(st.name)}</b><input type="number" min="0" step="any" inputmode="decimal" data-${pre}per="${k}" value="${esc(r.per??'')}" aria-label="Сколько ${esc(st.name)} на 1 ${un}"><span>${esc(st.unit||'шт')}</span><em>${useCost([r]).sum?money2(useCost([r]).sum):'нет цены'}</em><button class="tdel" type="button" data-${pre}rm="${k}" aria-label="Убрать ${esc(st.name)}">×</button></div>`}).join('');
   const free=cons.filter(x=>!u.some(r=>r.sid===x.id));
   return `<h4><span>Состав на 1 ${un}</span>${sub?`<span style="font-weight:500;color:var(--muted)">${sub}</span>`:''}</h4>${rows||'<span class="hint">Состава нет. Добавьте расходники со склада, и себестоимость посчитается сама.</span>'}
     ${free.length?`<select data-${pre}add aria-label="Добавить расходник"><option value="">+ расходник со склада</option>${free.map(x=>`<option value="${esc(x.id)}">${esc(x.name)}${+x.cost?' · '+esc(money2(x.cost))+' за '+esc(x.unit||'шт'):' · без цены'}</option>`).join('')}</select>`:cons.length?'':'<span class="hint">На складе пока нет расходников: добавьте их на вкладке «Склад».</span>'}
@@ -4224,20 +4273,27 @@ function renderCost(){
   renderOrderFiles();
   $('exp-add').hidden=!canWrite;
 }
+/* «Сколько мы потратили» (18.12): одна техкарта. У позиции с составом себестоимость считается только из состава, руками не вводится;
+   ниже расшифровка по материалам и где они сейчас: в брони, спишутся или уже списаны. У позиций без состава — как раньше, сумма руками. */
+const edWritten=()=>{const o=edOrig||{};return editing!=='new'&&o.stockUsed&&Object.keys(o.stockUsed).length>0};
+function edCostSync(){if(edWritten())return;edItems.forEach(i=>{if((i.use||[]).length&&!i.p3d){const c=useCost(i.use).sum;if(i.link&&!c&&i.cost!=null)return;i.cost=c}})}
+function edShortHtml(){const sh=stShort(edItems,editing==='new'?null:editing,edWritten()?(edOrig||{}).stockUsed:null);if(!sh.length)return '';
+  return `<div class="ic-short"><b>Не хватает на складе:</b> ${sh.map(x=>{const st=stItem(x.sid),u=st?(st.kind==='base'?'шт':st.unit||'шт'):'';return esc((st?st.name:'')+(x.k?' '+stKName(st,x.k):''))+`: нужно ${fxN(x.need)} ${esc(u)}, свободно ${fxN(x.free)}`}).join('; ')}.</div>`}
 function renderItemCosts(){
-  const w=$('ic-w');if(!w)return;w.hidden=!edItems.length;if(!edItems.length)return;
+  const w=$('ic-w');if(!w)return;w.hidden=!edItems.length;if(!edItems.length)return;edCostSync();
   const L=$('ic-list'),ae=document.activeElement,keep=ae&&ae.dataset&&ae.dataset.icost;
   if(keep&&L.contains(ae)){L.querySelectorAll('[data-icsum]').forEach(el=>{const i=edItems.find(x=>x.id===el.dataset.icsum);if(i)el.textContent=money((+i.cost||0)*(+i.qty||0))});return}
-  L.innerHTML=edItems.map(i=>`<div class="exp ic"><b>${esc(i.name)}<small>${i.p3d?(i.p3d.u?'3D на 1 '+esc(i.unit||'шт')+': ':'3D: ')+fmtQty(i.p3d.g)+' г'+(i.p3d.pl?' '+esc(i.p3d.pl):'')+', '+(+i.p3d.h<1?fmtQty(Math.round(i.p3d.h*600)/10)+' мин':fmtQty(i.p3d.h)+' ч')+' печати · ':''}${fmtQty(i.qty)} ${esc(i.unit||'шт')} ×</small></b>
+  const st=edOrig&&editing!=='new'?edOrig.status:$('f-status')&&$('f-status').value,done=edWritten(),stNow=($('f-status')||{}).value||st;
+  const tag=done?'<span class="ic-tag ok">списано со склада</span>':SK_ON.has(stNow)?'<span class="ic-tag">спишется при сохранении</span>':SK_RES.has(stNow)?'<span class="ic-tag res">в брони</span>':'';
+  L.innerHTML=edShortHtml()+edItems.map(i=>{const hasUse=(i.use||[]).length&&!i.p3d;
+    if(hasUse){const rows=useRows(i.use,i.qty),miss=rows.some(r=>r.miss);
+      return `<div class="exp ic tk"><b>${esc(i.name)}<small>${i.link?'вещь со склада':'себестоимость из техкарты'}: ${money2(+i.cost||0)} за ${esc(i.unit||'шт')} × ${fmtQty(i.qty)}</small></b><span></span><span data-icsum="${esc(i.id)}">${money((+i.cost||0)*(+i.qty||0))}</span>
+        <div class="ic-rows">${rows.map(r=>`<div class="${r.miss?'miss':''}"><span>${esc(r.name)} · ${fxN(Math.round(r.qty*1000)/1000)} ${esc(r.unit)}${r.vars?' (поровну по '+r.vars+' '+plural(r.vars,'варианту','вариантам','вариантам')+')':''}</span><span>${r.miss?'нет цены':money2(r.sum)}</span></div>`).join('')}${tag?`<div class="ic-st">${tag}</div>`:''}</div>
+        ${miss?'<span class="oi-warn" style="grid-column:1/-1">Нет цены на складе у части материалов: себестоимость занижена. Впишите цену в карточке склада или проведите приход с суммой.</span>':''}</div>`}
+    return `<div class="exp ic"><b>${esc(i.name)}<small>${i.p3d?(i.p3d.u?'3D на 1 '+esc(i.unit||'шт')+': ':'3D: ')+fmtQty(i.p3d.g)+' г'+(i.p3d.pl?' '+esc(i.p3d.pl):'')+', '+(+i.p3d.h<1?fmtQty(Math.round(i.p3d.h*600)/10)+' мин':fmtQty(i.p3d.h)+' ч')+' печати · ':''}${fmtQty(i.qty)} ${esc(i.unit||'шт')} ×</small></b>
     <div class="suffix ic-in"><input type="number" min="0" step="any" inputmode="decimal" data-icost="${esc(i.id)}" value="${i.cost!=null&&i.cost!==''?esc(i.cost):''}" placeholder="0" aria-label="Себестоимость за единицу: ${esc(i.name)}" ${canWrite?'':'disabled'}><span>₸</span></div>
-    <span data-icsum="${esc(i.id)}">${money((+i.cost||0)*(+i.qty||0))}</span>${(i.use||[]).length?`<span class="ic-why" style="grid-column:1/-1">${i.link?'вещь со склада: ':'состав: '}${esc(useTxt(i.use))}${useCost(i.use).miss.length?` · <span class="oi-warn">нет цены: ${esc(useCost(i.use).miss.join(', '))}</span>`:''}</span>`:''}</div>`).join('')+stBoxHtml();
-}
-/* блок «Списано со склада» / «Спишется при «Производство»» на вкладке расходов */
-function stBoxHtml(){
-  const o=edOrig||{},used=editing!=='new'&&o.stockUsed||{},done=Object.keys(used).length>0;
-  const m=done?used:orderNeed({items:edItems,status:'prod'});const keys=Object.keys(m);if(!keys.length)return '';
-  const rows=keys.map(k=>{const [sid,size]=k.split('|'),st=stItem(sid);return `<div class="l"><span>${esc(st?st.name:'убрано со склада')}${size?', '+esc(size):''}</span><span>${fxN(m[k])} ${esc(st?st.unit||'шт':'')}</span></div>`}).join('');
-  return `<div class="st-box${done?' done':''}" style="margin-top:8px"><h4>${done?'Списано со склада':'Спишется со склада'}</h4>${rows}<small>${done?(o.stockAt?'Обновлено '+esc(new Date(o.stockAt).toLocaleString('ru-RU',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}))+'. ':'')+'Если заказ отменить или удалить, всё вернётся на склад; при правке позиций спишется разница.':'Когда заказ перейдёт в «Производство». При отмене вернётся на склад.'}</small></div>`;
+    <span data-icsum="${esc(i.id)}">${money((+i.cost||0)*(+i.qty||0))}</span></div>`}).join('')
+    +(done||edItems.some(i=>(i.use||[]).length)?`<p class="hint" style="margin:4px 2px 0">${done?(edOrig.stockAt?'Списано '+esc(new Date(edOrig.stockAt).toLocaleString('ru-RU',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}))+'. ':'')+'Если заказ отменить или удалить, всё вернётся на склад; при правке позиций спишется разница.':'Материалы в брони, пока заказ не в «Производстве». Тогда спишутся сами, при отмене бронь снимется.'}</p>`:'');
 }
 function updateRest(){
   const price=+$('f-price').value||0,paid=+$('f-paid').value||0,rest=Math.max(0,price-paid);
@@ -5542,11 +5598,13 @@ function madeOf(o){let m=0,q=0;(o.items||[]).forEach(i=>{if(tracked(i)){m+=Math.
 function oiProg(i){const q=+i.qty||0,m=Math.min(+i.made||0,q),pc=q?Math.round(m/q*100):0;
   return `<span class="oi-pr${m>=q&&q?' full':''}"><label>сделано</label><input type="number" min="0" max="${q}" step="1" inputmode="numeric" data-oimade="${esc(i.id)}" value="${m}" aria-label="Сколько сделано: ${esc(i.name)}" ${canWrite?'':'disabled'}><span>из ${fmtQty(q)}</span><span class="bar"><span class="fill" style="width:${pc}%"></span></span>${canWrite?`<button type="button" class="oi-all" data-oiall="${esc(i.id)}" title="Отметить всё сделанным"${m>=q?' hidden':''}>всё</button>`:''}</span>`}
 function renderItems(){
+  edCostSync();
   $('oi-list').innerHTML=edItems.map(i=>`<div class="oi${oiEditId===i.id?' edit':''}" role="button" tabindex="0" data-oiedit="${esc(i.id)}"><span class="ot"><b>${esc(i.name)}</b><small><span class="oi-ct">${esc((SV[itemCat(i,edOrig)]||SV.other).label)}</span>${fmtQty(i.qty)} ${esc(i.unit||'шт')} × ${money(i.price)}</small>${i.on?`<span class="oi-on">${i.on.t==='client'?'на вещи клиента':'на нашей вещи: '+esc(i.on.name||'')+', '+esc(i.on.size||'')}</span>`:i.link?'<span class="oi-on">вещь со склада для нанесения выше</span>':''}${tracked(i)?oiProg(i):''}${oiHist(i)}</span><span class="os">${money((+i.price||0)*(+i.qty||0))}</span>${canWrite?`<button class="tdel" type="button" data-oirm="${esc(i.id)}" aria-label="Убрать позицию ${esc(i.name)}">×</button>`:'<span></span>'}</div>`).join('');
   const cv=$('oi-conv');cv.hidden=!edConvFrom;if(edConvFrom)cv.innerHTML=`<span>Позиции из заявки разложены по моделям и цветам: можно отмечать, сколько сделано, удалять и добавлять позиции. Нажмите «Сохранить», чтобы оставить так.</span><button class="linkbtn" type="button" data-convundo>Вернуть как было</button>`;
   const t=$('oi-tot');t.hidden=!edItems.length;
   if(edItems.length)t.innerHTML=`<span>${edItems.length} ${plural(edItems.length,'позиция','позиции','позиций')}</span><span>Итого: <b>${money(itemsTotal(edItems))}</b></span>`;
   $('oi-add').hidden=!canWrite;priceHint();
+  const sw=$('oi-stw');if(sw){const h=fx.stock&&edItems.length?edShortHtml():'';sw.hidden=!h;sw.innerHTML=h}
   const dv=delivPrice(),db=$('oi-deliv');db.hidden=!canWrite||!dv||edItems.some(i=>i.pid===dv.id||/^доставка/i.test(i.name));if(dv)db.textContent='+ Доставка '+money(dv.price);
 }
 const delivPrice=()=>prices.find(x=>x.id==='delivery')||prices.find(x=>/^доставка$/i.test(String(x.name||'').trim()));
@@ -8834,60 +8892,96 @@ const fxN=n=>String(Math.round(n*100)/100).replace('.',',');
 const orderQty=o=>+o.qty||(o.items||[]).reduce((s,i)=>s+(+i.qty||0),0)||1;
 const workDaysLeft=()=>{const d=new Date(),m=d.getMonth();let n=0;for(;d.getMonth()===m;d.setDate(d.getDate()+1))if(d.getDay()%6)n++;return n};
 
-/* ===== склад расходников (раздел «Закупки») ===== */
+/* ===== склад (18.12, v2): группы, варианты, поставщики, бронь под заказы, приход по накладной, инвентаризация ===== */
+const skDay=d=>{const [y,m,dd]=String(d||'').split('-');return dd?dd+'.'+m+'.'+y:String(d||'')};
 const SK_DAYS=30,SK_WARN=7;
-let skTab='cons'; /* вкладка склада: расходники или базовые вещи */
+const SK_GRP=['Плёнки и бумага','Чернила и краски','Заготовки','Одежда','Нитки','Упаковка','Прочее'];
+const SK_GRP_IC={'Плёнки и бумага':'🎞️','Чернила и краски':'🎨','Заготовки':'☕','Одежда':'👕','Нитки':'🧵','Упаковка':'📦','Прочее':'🧰'};
+function skGrp(x){if(x.grp&&SK_GRP.includes(x.grp))return x.grp;if(x.kind==='base')return 'Одежда';const n=mqNorm(x.name||'');
+  return /черн|краск|ink|тонер|порош/.test(n)?'Чернила и краски':/плен|плён|бумаг|винил|оракал|oracal|рулон|термотранс|флекс|флок/.test(n)?'Плёнки и бумага':/упаков|скотч|пакет|коробк(?!е)|стрейч|пупыр/.test(n)?'Упаковка':/кружк|брелок|заготов|магнит|чашк|термос(?!к)|бутыл|пазл|подушк/.test(n)?'Заготовки':/нит|бобин/.test(n)?'Нитки':/футбол|худи|свитш|лонгсл|кепк|шоппер|бейсб/.test(n)?'Одежда':'Прочее'}
+let skTab='all'; /* all | g:<группа> | moves | docs | sups */
+const skSups=()=>((fx.stock||{}).sups||[]);
+const skSup=id=>skSups().find(s=>s.id===id);
 function skItems(){
-  const st=fx.stock||{},items=st.items||[],moves=st.moves||[],now=Date.now();
+  const st=fx.stock||{},items=st.items||[],moves=st.moves||[],now=Date.now(),res=stReserved(null);
   return items.map(it=>{
-    const base=it.kind==='base',qty=base?sumSizes(it.sizes):+it.qty||0;
-    const used=moves.filter(m=>m.id===it.id&&m.d<0&&now-m.at<SK_DAYS*864e5).reduce((s,m)=>s-m.d,0);
-    const first=moves.filter(m=>m.id===it.id).reduce((a,m)=>Math.min(a,m.at),now);
+    const base=it.kind==='base',vars=stVars(it),qty=stQK(it,'');
+    const mine=moves.filter(m=>m.id===it.id);
+    const used=k=>mine.filter(m=>m.d<0&&now-m.at<SK_DAYS*864e5&&(k==null||(m.size||'')===k)).reduce((s,m)=>s-m.d,0);
+    const first=mine.reduce((a,m)=>Math.min(a,m.at),now);
     const span=Math.max(7,Math.min(SK_DAYS,(now-first)/864e5)); /* меньше недели истории — считаем как неделю */
-    const rate=used?used/span:0,left=rate?Math.floor(Math.max(0,qty)/rate):null;
+    const rate=used(null)/span,left=rate?Math.floor(Math.max(0,qty)/rate):null;
     const hasMin=it.min!=null&&it.min!=='';
-    const low=base?hasMin&&(qty<=+it.min||Object.values(it.sizes||{}).some(v=>+v>0&&+v<=+it.min)):(hasMin&&qty<=+it.min)||(left!=null&&left<=SK_WARN);
-    return {...it,qty,rate,left,low};
-  }).sort((a,b)=>(b.low-a.low)||String(a.name).localeCompare(String(b.name),'ru'));
+    /* у вариантов свой «хватит на» и свой минимум */
+    const vl=vars?vars.map(v=>{const q=+((it.vq||{})[v.k])||0,r=used(v.k)/span;return {k:v.k,n:v.n||v.k,c:v.c,q,left:r?Math.floor(Math.max(0,q)/r):null,low:(hasMin&&q<=+it.min)||(r>0&&Math.floor(Math.max(0,q)/r)<=SK_WARN),res:resOf(res,it.id,v.k)}}):null;
+    const r0=resOf(res,it.id);
+    const low=base?hasMin&&(qty<=+it.min||Object.values(it.sizes||{}).some(v=>+v>0&&+v<=+it.min)):vl?vl.some(v=>v.low):(hasMin&&qty<=+it.min)||(left!=null&&left<=SK_WARN);
+    const worst=vl?vl.filter(v=>v.left!=null).sort((a,b)=>a.left-b.left)[0]:null;
+    return {...it,qty,rate,left:worst?worst.left:left,worst,low,vl,res:r0,grpN:skGrp(it)};
+  }).sort((a,b)=>SK_GRP.indexOf(a.grpN)-SK_GRP.indexOf(b.grpN)||(b.low-a.low)||String(a.name).localeCompare(String(b.name),'ru'));
 }
 const skLow=()=>skItems().filter(x=>x.low);
 /* в каких позициях прайса расходник стоит в составе */
 function skInRec(id){const p=prices.filter(x=>(x.recipe||[]).some(r=>r.sid===id));if(!p.length)return '';return p.length<=2?p.map(x=>x.name).join(', '):p.length+' '+plural(p.length,'позиция','позиции','позиций')+' прайса'}
 const skSzChips=x=>`<span class="sk-sz">${SIZES.map(z=>{const n=+((x.sizes||{})[z])||0;return `<span class="${n>0?'':'z'}">${z} <i>${fxN(n)}</i></span>`}).join('')}</span>`;
+const skDot=c=>`<i class="sk-dot" style="background:${esc(c||'#c8c8d0')}"></i>`;
+const skVarChips=x=>`<span class="sk-sz">${x.vl.map(v=>`<span class="${v.low?'lo':''}" title="${esc(v.n)}${v.left!=null?': хватит на '+v.left+' дн.':''}">${skDot(v.c)}${esc(v.n)} <i>${fxN(v.q)}</i></span>`).join('')}</span>`;
 let skQ='';
+function skMonthOut(){const ym=curMonth(),m={};((fx.stock||{}).moves||[]).forEach(x=>{if(x.d<0&&x.why!=='инвентаризация'&&new Date(x.at).toISOString().slice(0,7)===ym){const st=stItem(x.id);m.s=(m.s||0)+(-x.d)*stCostK(st,x.size)}});return m.s||0}
 function renderStock(){
   const box=$('stock-box');if(!box)return;
   if(fx.stock===null){box.innerHTML='';$('sk-kpi').innerHTML='';return}
-  const all=skItems(),nB=all.filter(x=>x.kind==='base'),nC=all.length-nB.length,nBq=nB.reduce((s,x)=>s+x.qty,0),lowAll=all.filter(x=>x.low).length;
-  $('sk-kpi').innerHTML=`<div><span>Расходников</span><b>${nC}</b></div><div><span>Базовых вещей</span><b>${fxN(nBq)} шт</b></div><div><span>Заканчивается</span><b${lowAll?' class="bad"':''}>${lowAll}</b></div>`;
-  document.querySelectorAll('[data-skin]').forEach(b=>b.hidden=!canWrite);
-  const q=mqNorm(skQ),base=skTab==='base';
-  const tabs=`<div class="sk-seg" role="group" aria-label="Что на складе"><button type="button" data-sktab="cons" aria-pressed="${skTab==='cons'}">Расходники <em>${nC||''}</em></button><button type="button" data-sktab="base" aria-pressed="${base}">Базовые вещи <em>${nB.length||''}</em></button><button type="button" data-sktab="moves" aria-pressed="${skTab==='moves'}">Движение</button>
-    ${canWrite&&skTab!=='moves'?`<button type="button" class="sk-add" data-skedit="" data-kind="${base?'base':''}">+ ${base?'Новая вещь':'Новый расходник'}</button>`:''}</div>`;
+  const all=skItems(),lowAll=all.filter(x=>x.low).length;
+  const val=all.reduce((s,x)=>s+(x.vl?x.vl.reduce((a,v)=>a+Math.max(0,v.q)*stCostK(x,v.k),0):Math.max(0,x.qty)*(+x.cost||0)),0);
+  const resV=all.reduce((s,x)=>s+(x.vl?x.vl.reduce((a,v)=>a+v.res*stCostK(x,v.k),0):x.res*(+x.cost||0)),0);
+  $('sk-kpi').innerHTML=`<div><span>На складе на сумму</span><b>${money(Math.round(val))}</b></div><div><span>В брони под заказы</span><b>${money(Math.round(resV))}</b></div><div><span>Заканчивается</span><b${lowAll?' class="bad"':''}>${lowAll}</b></div><div><span>Списано за ${monthName(curMonth())}</span><b>${money(Math.round(skMonthOut()))}</b></div>`;
+  document.querySelectorAll('[data-skin],[data-rcp],[data-skinv]').forEach(b=>{if(b.closest('.ph'))b.hidden=!canWrite});
+  const q=mqNorm(skQ),grps=SK_GRP.filter(g=>all.some(x=>x.grpN===g)),docs=(fx.stock||{}).docs||[];
+  const tabs=`<div class="sk-seg" role="group" aria-label="Что на складе"><button type="button" data-sktab="all" aria-pressed="${skTab==='all'}">Всё <em>${all.length||''}</em></button>${grps.map(g=>`<button type="button" data-sktab="g:${esc(g)}" aria-pressed="${skTab==='g:'+g}">${esc(g)} <em>${all.filter(x=>x.grpN===g).length}</em></button>`).join('')}<button type="button" data-sktab="moves" aria-pressed="${skTab==='moves'}">Движение</button><button type="button" data-sktab="docs" aria-pressed="${skTab==='docs'}">Приходы <em>${docs.length||''}</em></button><button type="button" data-sktab="sups" aria-pressed="${skTab==='sups'}">Поставщики <em>${skSups().length||''}</em></button>
+    ${canWrite&&(skTab==='all'||skTab.startsWith('g:'))?`<button type="button" class="sk-add" data-skedit="" data-kind="${skTab==='g:Одежда'?'base':''}">+ ${skTab==='g:Одежда'?'Новая вещь':'Новая карточка'}</button>`:canWrite&&skTab==='sups'?'<button type="button" class="sk-add" data-supedit="">+ Поставщик</button>':''}</div>`;
   if(skTab==='moves'){
-    const mv=((fx.stock||{}).moves||[]).filter(m=>m.d||m.set!=null).slice().reverse().filter(m=>{const it=stItem(m.id);return !q||mqNorm((it?it.name:'')+' '+(m.why||'')).includes(q)}).slice(0,80);
+    const mv=((fx.stock||{}).moves||[]).filter(m=>m.d||m.set!=null).slice().reverse().filter(m=>{const it=stItem(m.id);return !q||mqNorm((it?it.name:'')+' '+(m.why||'')).includes(q)}).slice(0,120);
     box.innerHTML=`<div class="w sk">${tabs}${mv.length?`<div class="sk-mv">${mv.map(m=>{const it=stItem(m.id),u=it?(it.kind==='base'?'шт':it.unit||'шт'):'';
-      return `<div class="sk-mr"><span class="d">${esc(new Date(m.at).toLocaleString('ru-RU',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}))}</span><span class="n"><b>${esc(it?it.name:'убрано со склада')}${m.size?', '+esc(m.size):''}</b><small>${esc([m.why,m.by].filter(Boolean).join(' · '))}${+m.sum?' · '+esc(money(m.sum)):''}</small></span><span class="v ${m.d>0?'p':m.d<0?'m':''}">${m.d?(m.d>0?'+':'')+fxN(m.d)+' '+esc(u):'= '+fxN(+m.set||0)+' '+esc(u)}</span></div>`}).join('')}</div>`
+      return `<div class="sk-mr"><span class="d">${esc(new Date(m.at).toLocaleString('ru-RU',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}))}</span><span class="n"><b>${esc(it?it.name:'убрано со склада')}${m.size?', '+esc(stKName(it,m.size)):''}</b><small>${esc([m.why,m.by].filter(Boolean).join(' · '))}${+m.sum?' · '+esc(money(m.sum)):''}</small></span><span class="v ${m.d>0?'p':m.d<0?'m':''}">${m.d?(m.d>0?'+':'')+fxN(m.d)+' '+esc(u):'= '+fxN(+m.set||0)+' '+esc(u)}</span></div>`}).join('')}</div>`
       :'<div class="w-empty">Пока ничего не приходило и не списывалось.</div>'}</div>`;
     return}
-  const list=all.filter(x=>(x.kind==='base')===base&&(!q||mqNorm(x.name).includes(q)));
+  if(skTab==='docs'){
+    const L=docs.slice().reverse().filter(d=>!q||mqNorm([d.no,(skSup(d.sup)||{}).name,...(d.lines||[]).map(l=>l.t)].join(' ')).includes(q));
+    box.innerHTML=`<div class="w sk">${tabs}${L.length?`<div class="sk-mv">${L.map(d=>`<div class="sk-mr sk-doc"><span class="d">${esc(d.date?skDay(d.date):new Date(d.at).toLocaleDateString('ru-RU'))}</span><span class="n"><b>${esc((skSup(d.sup)||{}).name||d.supName||'Поставщик не указан')}${d.no?' · № '+esc(d.no):''}</b><small>${esc((d.lines||[]).map(l=>{const st=stItem(l.sid);return (st?st.name:l.t)+(l.k?' '+stKName(st,l.k):'')}).slice(0,4).join(', '))}${(d.lines||[]).length>4?' и ещё '+((d.lines||[]).length-4):''}${d.by?' · '+esc(d.by):''}</small>${d.file?`<a class="linkbtn" href="${esc(d.file.url||'/_blob/'+d.file.id)}" target="_blank" rel="noopener">Файл накладной</a>`:''}</span><span class="v p">${money(d.total||0)}</span></div>`).join('')}</div>`
+      :'<div class="w-empty">Приходов по накладной пока не было. Нажмите «+ Приход».</div>'}</div>`;
+    return}
+  if(skTab==='sups'){
+    const L=skSups().filter(s=>!q||mqNorm(s.name+' '+(s.phone||'')+' '+(s.bin||'')).includes(q));
+    box.innerHTML=`<div class="w sk">${tabs}${L.length?`<div class="sk-l">${L.map(s=>{const ds=docs.filter(d=>d.sup===s.id),tot=ds.reduce((a,d)=>a+(+d.total||0),0),last=ds.length?ds[ds.length-1]:null,lowN=all.filter(x=>x.low&&x.sup===s.id).length;
+      return `<div class="sk-r"><button type="button" class="sk-n" data-supedit="${esc(s.id)}"><b>${esc(s.name)}</b><small>${esc([s.phone,s.bin?'БИН '+s.bin:'',s.note].filter(Boolean).join(' · ')||'контакты не указаны')}</small></button>
+        <div class="sk-q"><b>${money(tot)}</b><small>${ds.length?ds.length+' '+plural(ds.length,'приход','прихода','приходов')+(last?', последний '+esc(last.date?skDay(last.date):''):''):'приходов не было'}</small></div>
+        ${canWrite?`<div class="sk-b">${lowN&&s.phone?`<button class="btn white sm" type="button" data-supord="${esc(s.id)}">Заказать (${lowN})</button>`:''}</div>`:''}</div>`}).join('')}</div>`
+      :`<div class="w-empty">${q?'Ничего не нашлось.':'Добавьте поставщиков: название, телефон или WhatsApp. Они подставятся в приход, а у карточки склада можно указать основного поставщика.'}</div>`}</div>`;
+    return}
+  const g=skTab.startsWith('g:')?skTab.slice(2):'';
+  const list=all.filter(x=>(!g||x.grpN===g)&&(!q||mqNorm([x.name,x.grpN,(skSup(x.sup)||{}).name,...(x.vl||[]).map(v=>v.n),x.color&&x.color.n].filter(Boolean).join(' ')).includes(q)));
+  let lastG='';
   box.innerHTML=`<div class="w sk">${tabs}
-    ${list.length?`<div class="sk-l">${list.map(x=>{const rec=base?'':skInRec(x.id),u=esc(x.unit||'шт');
-      const sub=base?[+x.cost?money2(x.cost)+' за шт':'цена закупки не указана',+x.sell?'продаём по '+money(x.sell):''].filter(Boolean).join(' · ')
-        :(+x.cost?money2(x.cost)+' за '+u:'цена не указана · впишите при приходе')+(rec?' · в составе: '+esc(rec):' · ни в одном составе');
-      return `<div class="sk-r${x.low?' low':''}">
-      <button type="button" class="sk-n" data-skedit="${esc(x.id)}"><b>${esc(x.name)}</b><small${!+x.cost?' class="warn"':''}>${sub}</small>${base?skSzChips(x):''}</button>
-      <div class="sk-q"><b>${fxN(x.qty)} ${base?'шт':u}</b><small>${x.qty<0?'ушло в минус: впишите приход':x.left!=null?'хватит на '+x.left+' дн.':x.min?'минимум '+fxN(+x.min):'расход пока не известен'}</small></div>
+    ${list.length?`<div class="sk-l">${list.map(x=>{const base=x.kind==='base',rec=base?'':skInRec(x.id),u=esc(base?'шт':x.unit||'шт'),sup=skSup(x.sup);
+      const head=!g&&x.grpN!==lastG?`<h3 class="sk-gh">${esc(x.grpN)}</h3>`:'';lastG=x.grpN;
+      const sub=[sup?sup.name:'',base?(+x.cost?money2(x.cost)+' за шт':'цена закупки не указана'):(+x.cost?money2(x.cost)+' за '+u:'цена не указана'),base&&+x.sell?'продаём по '+money(x.sell):'',!base?(rec?'в составе: '+rec:'ни в одном составе'):''].filter(Boolean).join(' · ');
+      const chips=base?skSzChips(x):x.vl?skVarChips(x):'';
+      const resTxt=x.res>0?`<span class="sk-res">в брони ${fxN(x.res)} ${u}</span>`:'';
+      const free=x.qty-x.res;
+      return head+`<div class="sk-r v${x.low?' low':''}">
+      <div class="sk-ph">${base&&x.color&&x.color.c?`<i style="background:${esc(x.color.c)}"></i>`:SK_GRP_IC[x.grpN]||'📦'}</div>
+      <button type="button" class="sk-n" data-skedit="${esc(x.id)}"><b>${esc(x.name)}</b><small${!+x.cost?' class="warn"':''}>${esc(sub)}</small>${chips}</button>
+      <div class="sk-q"><b>${fxN(x.qty)} ${u}</b>${resTxt}<small>${x.qty<0?'ушло в минус: впишите приход':x.res>0?'свободно '+fxN(Math.max(0,free))+' '+u:x.worst&&x.worst.left!=null?esc(x.worst.n)+' хватит на '+x.worst.left+' дн.':x.left!=null?'хватит на '+x.left+' дн.':x.min?'минимум '+fxN(+x.min):'расход пока не известен'}</small></div>
       ${canWrite?`<div class="sk-b"><button class="btn white sm" type="button" data-skin="${esc(x.id)}">Приход</button><button class="btn white sm" type="button" data-skmove="${esc(x.id)}" data-d="-1">Списать</button></div>`:''}
     </div>`}).join('')}</div>`
-    :`<div class="w-empty">${q?'Ничего не нашлось.':base?'Добавьте вещи, на которые наносим: модель и цвет (например «Футболка оверсайз чёрная»), внутри остаток по размерам S–XXL. В заказе выбирается размер, и он списывается сам.':'Нажмите «+ Приход»: впишите, что пришло, сколько и за какую сумму. Там же отметьте, в состав каких позиций прайса оно входит.'}</div>`}
+    :`<div class="w-empty">${q?'Ничего не нашлось.':'Нажмите «+ Приход»: прикрепите накладную или впишите строки руками. Новые карточки появятся сами.'}</div>`}
   </div>`;
 }
 /* ===== приход на склад: что пришло, сколько, за сколько, и в состав каких позиций прайса входит ===== */
 let si=null; /* {sid,name,base,size,rec:Map(pid→per),orig:Map} */
 function skIn(id){
   if(!canWrite)return;const it=id&&stItem(id);
-  const S={sid:it?it.id:null,name:it?it.name:'',size:it&&it.kind==='base'?'M':null,rec:new Map(),orig:new Map(),open:false,ropen:false};si=S;
+  const S={sid:it?it.id:null,name:it?it.name:'',size:it&&it.kind==='base'?'M':it&&stVars(it)?stVars(it)[0].k:null,rec:new Map(),orig:new Map(),open:false,ropen:false};si=S;
   if(it)prices.forEach(x=>(x.recipe||[]).forEach(r=>{if(r.sid===it.id){si.rec.set(x.id,+r.per||0);si.orig.set(x.id,+r.per||0)}}));
   sheet('Приход на склад',`
     <div class="fld"><label for="si-q">Что пришло</label><div class="mq si-w">${'<svg class="mq-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>'}<input id="si-q" autocomplete="off" value="${esc(si.name)}" placeholder="Найти на складе или вписать новое"><span class="mq-chev">▾</span></div>
@@ -8911,7 +9005,8 @@ function siBody(){
   const newN=!it&&$('si-q').value.trim();$('si-new').hidden=!newN;if(newN)$('si-new').textContent='Новый расходник появится на складе после записи прихода.';
   if(!it&&!newN){b.innerHTML='';return}
   const unit=base?'шт':it?it.unit||'шт':($('si-unit')&&$('si-unit').value)||'шт';
-  b.innerHTML=`${base?`<div class="fld"><span class="lb">Размер</span><div class="sk-seg sk-szp">${SIZES.map(z=>`<button type="button" data-sisz="${z}" aria-pressed="${si.size===z}">${z} <em>${fxN(+((it.sizes||{})[z])||0)}</em></button>`).join('')}</div></div>`:''}
+  const vs=it&&stVars(it);
+  b.innerHTML=`${base?`<div class="fld"><span class="lb">Размер</span><div class="sk-seg sk-szp">${SIZES.map(z=>`<button type="button" data-sisz="${z}" aria-pressed="${si.size===z}">${z} <em>${fxN(+((it.sizes||{})[z])||0)}</em></button>`).join('')}</div></div>`:vs?`<div class="fld"><span class="lb">Вариант</span><div class="sk-seg sk-szp">${vs.map(v=>`<button type="button" data-sisz="${esc(v.k)}" aria-pressed="${si.size===v.k}">${skDot(v.c)}${esc(v.n||v.k)} <em>${fxN(+((it.vq||{})[v.k])||0)}</em></button>`).join('')}</div></div>`:''}
     <div class="sk-2"><div class="fld"><label for="si-qty">Сколько</label><div class="suffix"><input id="si-qty" type="number" min="0" step="any" inputmode="decimal"><span>${esc(unit)}</span></div></div>
       <div class="fld"><label for="si-sum">Сумма за всё</label><div class="suffix"><input id="si-sum" type="number" min="0" step="any" inputmode="decimal" placeholder="необязательно"><span>₸</span></div></div></div>
     ${!it?`<div class="fld"><label for="si-unit">Единица</label><input id="si-unit" value="${esc(unit)}" placeholder="шт, лист, мл, м"></div>`:''}
@@ -8930,8 +9025,8 @@ function siRMenu(){const m=$('si-rm');if(!m||!si)return;m.hidden=!si.ropen;if(!s
 }
 function siCalc(){const c=$('si-calc');if(!c||!si)return;const it=siItem(),q=fxNum($('si-qty').value),sum=fxNum($('si-sum').value);
   const u=it?(it.kind==='base'?'шт':it.unit||'шт'):($('si-unit')||{}).value||'шт';
-  const parts=[];if(q>0&&sum>0)parts.push(`Цена за единицу: <b>${esc(money2(sum/q))} за ${esc(u)}</b>${it&&+it.cost?`, была ${esc(money2(it.cost))}`:''}.`);
-  if(q>0&&it)parts.push(`На складе станет ${fxN((it.kind==='base'?+((it.sizes||{})[si.size])||0:+it.qty||0)+q)} ${esc(u)}${it.kind==='base'?' размера '+esc(si.size||''):''}.`);
+  const parts=[];if(q>0&&sum>0)  parts.push(`Цена этой партии: <b>${esc(money2(sum/q))} за ${esc(u)}</b>${it&&+it.cost&&stQK(it,'')>0?`, в себестоимости станет ${esc(money2((Math.max(0,stQK(it,''))*+it.cost+sum)/(Math.max(0,stQK(it,''))+q)))} (средняя)`:''}.`);
+  if(q>0&&it)parts.push(`На складе станет ${fxN(stQK(it,si.size||'')+q)} ${esc(u)}${it.kind==='base'?' размера '+esc(si.size||''):si.size?' ('+esc(stKName(it,si.size))+')':''}.`);
   c.hidden=!parts.length;c.innerHTML=parts.join(' ');
 }
 async function siSave(){
@@ -8949,10 +9044,9 @@ async function siSave(){
     await fxSave('stock',cur=>{const items=(cur.items||[]).map(x=>({...x})),moves=[...(cur.moves||[])];
       let x=sid&&items.find(y=>y.id===sid);
       if(!x){x=items.find(y=>mqNorm(y.name)===mqNorm(name));if(!x){sid='s'+now.toString(36);x={id:sid,name,unit:($('si-unit')&&$('si-unit').value.trim())||'шт',qty:0,min:null,cost:null};items.push(x)}else sid=x.id}
-      if(x.kind==='base'){x.sizes={...(x.sizes||{})};x.sizes[si.size]=Math.round(((+x.sizes[si.size]||0)+q)*1000)/1000;x.qty=sumSizes(x.sizes)}
-      else x.qty=Math.round(((+x.qty||0)+q)*1000)/1000;
-      if(sum>0)x.cost=Math.round(sum/q*100)/100;
-      moves.push({at:now,id:sid,d:q,...(x.kind==='base'?{size:si.size}:{}),by,why:'приход',...(sum>0?{sum}:{})});
+      const k=x.kind==='base'||stVars(x)?si.size||'':'',before=Math.max(0,stQK(x,''));stAdd(x,k,q);
+      if(sum>0){x.cost=Math.round((before>0&&+x.cost>0?(before*+x.cost+sum)/(before+q):sum/q)*100)/100;x.ph=[...(x.ph||[]),{at:now,p:Math.round(sum/q*100)/100}].slice(-12)}
+      moves.push({at:now,id:sid,d:q,...(k?{size:k}:{}),by,why:'приход',...(sum>0?{sum}:{})});
       return {...cur,items,moves:moves.slice(-500),updatedAt:now}});
     /* состав в прайсе: где добавили, поменяли или убрали этот расходник */
     const ids=new Set([...si.rec.keys(),...si.orig.keys()]);
@@ -8975,78 +9069,289 @@ document.addEventListener('click',e=>{const t=e.target;
   const ib=t.closest('[data-skin]');if(ib){skIn(ib.dataset.skin);return}
   if(!si||!t.closest('#sh-ov'))return;
   const p=t.closest('[data-sipick]');if(p){const it=p.dataset.sipick&&stItem(p.dataset.sipick);si.open=false;
-    if(it){si.sid=it.id;$('si-q').value=it.name;si.size=it.kind==='base'?(si.size||'M'):null;si.rec=new Map();si.orig=new Map();prices.forEach(x=>(x.recipe||[]).forEach(r=>{if(r.sid===it.id){si.rec.set(x.id,+r.per||0);si.orig.set(x.id,+r.per||0)}}))}
+    if(it){si.sid=it.id;$('si-q').value=it.name;si.size=it.kind==='base'?(SIZES.includes(si.size)?si.size:'M'):stVars(it)?stVars(it)[0].k:null;si.rec=new Map();si.orig=new Map();prices.forEach(x=>(x.recipe||[]).forEach(r=>{if(r.sid===it.id){si.rec.set(x.id,+r.per||0);si.orig.set(x.id,+r.per||0)}}))}
     siMenu();siBody();setTimeout(()=>{const q=$('si-qty');if(q)q.focus()},30);return}
   const sz=t.closest('[data-sisz]');if(sz){si.size=sz.dataset.sisz;document.querySelectorAll('[data-sisz]').forEach(b=>b.setAttribute('aria-pressed',b===sz));siCalc();return}
   const ra=t.closest('[data-siradd]');if(ra){document.querySelectorAll('[data-siper]').forEach(el=>si.rec.set(el.dataset.siper,Math.max(0,fxNum(el.value)||0)));si.rec.set(ra.dataset.siradd,1);$('si-rq').value='';si.ropen=false;siRMenu();siRec();return}
   const rm=t.closest('[data-sirm]');if(rm){document.querySelectorAll('[data-siper]').forEach(el=>si.rec.set(el.dataset.siper,Math.max(0,fxNum(el.value)||0)));si.rec.delete(rm.dataset.sirm);siRec();return}
   if(t.closest('[data-sigo]')){siSave();return}
 });
+/* ===== карточка склада: расходник (группа, поставщик, варианты с долями расхода) или вещь (модель, цвет, размеры) ===== */
+let ske=null; /* {id,vars:[{k,n,c,q,share}]} */
+const SK_CMYK=[{k:'C',n:'Cyan',c:'#00b4e6'},{k:'M',n:'Magenta',c:'#e6007e'},{k:'Y',n:'Yellow',c:'#ffe100'},{k:'K',n:'Black',c:'#111111'}];
+const skSupOpts=sel=>`<option value="">не указан</option>${skSups().map(s=>`<option value="${esc(s.id)}"${s.id===sel?' selected':''}>${esc(s.name)}</option>`).join('')}`;
+const skGrpOpts=sel=>SK_GRP.filter(g=>g!=='Одежда').map(g=>`<option${g===sel?' selected':''}>${esc(g)}</option>`).join('');
+function skVarRows(){const w=$('ske-v');if(!w||!ske)return;const u=esc(($('sk-unit')||{}).value||'шт');
+  w.innerHTML=ske.vars.length?`<div class="skv hd"><span>Вариант</span><span>Цвет</span><span>Есть, ${u}</span><span>Доля, %</span><span></span></div>`+ske.vars.map((v,i)=>`<div class="skv"><input data-skvn="${i}" value="${esc(v.n||'')}" placeholder="Например: Black" aria-label="Название варианта"><input type="color" data-skvc="${i}" value="${esc(/^#[0-9a-f]{6}$/i.test(v.c||'')?v.c:'#c8c8d0')}" aria-label="Цвет"><input type="number" step="any" inputmode="decimal" data-skvq="${i}" value="${v.q??''}" aria-label="Сколько есть"><input type="number" min="0" step="any" inputmode="decimal" data-skvs="${i}" value="${v.share??''}" placeholder="поровну" aria-label="Доля расхода"><button class="tdel" type="button" data-skvrm="${i}" aria-label="Убрать вариант">×</button></div>`).join('')
+    +`<span class="hint">В составе пишется общий расход, например «чернила 0,25 мл». Склад делит его между вариантами по долям, пустые доли — поровну.</span>`:'<span class="hint">Вариантов нет: остаток общий. Добавьте варианты, если у расходника есть цвета (чернила C/M/Y/K, нитки).</span>';
+  const q=$('sk-qty-w');if(q)q.hidden=ske.vars.length>0;}
+function skVarRead(){if(!ske)return;document.querySelectorAll('[data-skvn]').forEach(el=>{const i=+el.dataset.skvn,v=ske.vars[i];if(!v)return;v.n=el.value.trim();v.c=$q(`[data-skvc="${i}"]`).value;const qq=$q(`[data-skvq="${i}"]`).value,ss=$q(`[data-skvs="${i}"]`).value;v.q=qq===''?'':fxNum(qq);v.share=ss===''?'':fxNum(ss)})}
+const $q=s=>document.querySelector(s);
 function skEdit(id,kind){
   const it=((fx.stock||{}).items||[]).find(x=>x.id===id)||{};const base=(it.kind||kind)==='base';
+  ske={id,vars:(stVars(it)||[]).map(v=>({...v,q:+((it.vq||{})[v.k])||0}))};
+  const ph=(it.ph||[]).slice(-5).reverse();
+  const phHtml=ph.length?`<div class="rec-box"><h4>История цен</h4>${ph.map(p=>`<div class="sk-ph-r"><span>${esc(new Date(p.at).toLocaleDateString('ru-RU'))}${p.sup&&skSup(p.sup)?' · '+esc(skSup(p.sup).name):''}</span><span>${esc(money2(p.p))} за ${esc(base?'шт':it.unit||'шт')}</span></div>`).join('')}<p>В себестоимости сейчас ${esc(money2(+it.cost||0))}: средняя цена по остаткам.</p></div>`:'';
   if(base){const z=it.sizes||{};
     sheet(id?it.name:'Новая базовая вещь',`
-    <div class="fld"><label for="sk-name">Название (модель и цвет)</label><input id="sk-name" value="${esc(it.name||'')}" placeholder="Например: футболка оверсайз чёрная" autocomplete="off"></div>
+    <div class="sk-2"><div class="fld"><label for="sk-model">Модель</label><input id="sk-model" value="${esc(it.model||'')}" placeholder="Футболка оверсайз 240 г" autocomplete="off"></div>
+      <div class="fld"><label for="sk-cn">Цвет</label><div class="sk-col"><input type="color" id="sk-cc" value="${esc(it.color&&/^#[0-9a-f]{6}$/i.test(it.color.c||'')?it.color.c:'#111111')}" aria-label="Цвет на образце"><input id="sk-cn" value="${esc(it.color&&it.color.n||'')}" placeholder="чёрная" autocomplete="off"></div></div></div>
+    <div class="fld"><label for="sk-name">Название на складе</label><input id="sk-name" value="${esc(it.name||'')}" placeholder="Само соберётся из модели и цвета" autocomplete="off"></div>
     <div class="sk-2"><div class="fld"><label for="sk-cost">Цена закупки за 1 шт</label><div class="suffix"><input id="sk-cost" type="number" min="0" step="any" inputmode="decimal" value="${it.cost??''}"><span>₸</span></div></div>
       <div class="fld"><label for="sk-sell">Цена продажи за 1 шт</label><div class="suffix"><input id="sk-sell" type="number" min="0" step="any" inputmode="decimal" value="${it.sell??''}" placeholder="необязательно"><span>₸</span></div></div></div>
     <div class="fld"><span class="lb">Сейчас есть по размерам</span><div class="sk-szg">${SIZES.map(s=>`<label>${s}<input type="number" step="1" inputmode="numeric" data-sksz="${s}" value="${z[s]??''}"></label>`).join('')}</div></div>
-    <div class="fld"><label for="sk-min">Предупредить, когда любого размера останется</label><input id="sk-min" type="number" step="any" inputmode="decimal" value="${it.min??''}" placeholder="необязательно"></div>
+    <div class="sk-2"><div class="fld"><label for="sk-sup">Основной поставщик</label><select id="sk-sup">${skSupOpts(it.sup)}</select></div>
+      <div class="fld"><label for="sk-min">Предупредить, когда любого размера останется</label><input id="sk-min" type="number" step="any" inputmode="decimal" value="${it.min??''}" placeholder="необязательно"></div></div>
+    ${phHtml}
     <div class="err" id="sk-err" hidden></div>
     <div class="sk-f">${id?'<button class="btn danger sm" type="button" data-skdel="'+esc(id)+'">Убрать</button>':'<span></span>'}<button class="btn primary sm" type="button" data-sksave="${esc(id||'')}" data-kind="base">Сохранить</button></div>`,
-    'В заказе выбирается размер, и списывается именно он, когда заказ переходит в «Производство». Цена продажи подставится в строку заказа.');
-  }else sheet(id?'Расходник':'Новый расходник',`
-    <div class="fld"><label for="sk-name">Название</label><input id="sk-name" value="${esc(it.name||'')}" placeholder="Например: плёнка DTF" autocomplete="off"></div>
-    <div class="sk-2"><div class="fld"><label for="sk-qty">Сейчас есть</label><input id="sk-qty" type="number" step="any" inputmode="decimal" value="${it.qty??''}"></div>
+    'Каждый цвет модели — своя карточка, внутри остаток по размерам. В заказе выбирается цвет и размер, и списывается именно он.');
+  }else{sheet(id?it.name:'Новая карточка',`
+    <div class="fld"><label for="sk-name">Название</label><input id="sk-name" value="${esc(it.name||'')}" placeholder="Например: чернила сублимационные" autocomplete="off"></div>
+    <div class="sk-2"><div class="fld"><label for="sk-grp">Группа</label><select id="sk-grp">${skGrpOpts(it.id?skGrp(it):'Прочее')}</select></div>
+      <div class="fld"><label for="sk-sup">Основной поставщик</label><select id="sk-sup">${skSupOpts(it.sup)}</select></div></div>
+    <div class="sk-2"><div class="fld" id="sk-qty-w"><label for="sk-qty">Сейчас есть</label><input id="sk-qty" type="number" step="any" inputmode="decimal" value="${it.qty??''}"></div>
       <div class="fld"><label for="sk-unit">Единица</label><input id="sk-unit" value="${esc(it.unit||'шт')}" placeholder="м, мл, лист, шт"></div></div>
     <div class="sk-2"><div class="fld"><label for="sk-cost">Цена за единицу</label><div class="suffix"><input id="sk-cost" type="number" min="0" step="any" inputmode="decimal" value="${it.cost??''}" placeholder="например 22,4"><span>₸</span></div></div>
-      <div class="fld"><label for="sk-min">Предупредить, когда останется</label><input id="sk-min" type="number" step="any" inputmode="decimal" value="${it.min??''}" placeholder="необязательно"></div></div>
+      <div class="fld"><label for="sk-min">Предупредить, когда останется${ske.vars.length?' (у каждого варианта)':''}</label><input id="sk-min" type="number" step="any" inputmode="decimal" value="${it.min??''}" placeholder="необязательно"></div></div>
+    <div class="rec-box"><h4><span>Варианты</span><span class="sk-vb">${ske.vars.length?'':'<button class="linkbtn" type="button" data-skvcmyk>Чернила C, M, Y, K</button> · '}<button class="linkbtn" type="button" data-skvadd>+ вариант</button></span></h4><div id="ske-v"></div></div>
     ${id&&skInRec(id)?`<span class="hint">В составе: ${esc(skInRec(id))}</span>`:''}
+    ${phHtml}
     <div class="err" id="sk-err" hidden></div>
     <div class="sk-f">${id?'<button class="btn danger sm" type="button" data-skdel="'+esc(id)+'">Убрать</button>':'<span></span>'}<button class="btn primary sm" type="button" data-sksave="${esc(id||'')}">Сохранить</button></div>`,
-    'Цену вписывайте за одну единицу (за мл, лист, штуку): по ней считается себестоимость позиций, где этот расходник в составе. Списывается сам, когда заказ переходит в «Производство».');
-  setTimeout(()=>{const n=$('sk-name');if(n&&!id)n.focus()},50);
+    'Цену вписывайте за одну единицу (за мл, лист, штуку): по ней считается себестоимость позиций, где этот расходник в составе. Приход сам пересчитывает среднюю цену.');
+    skVarRows();}
+  setTimeout(()=>{const n=$(base?'sk-model':'sk-name');if(n&&!id)n.focus()},50);
 }
 async function skSave(id,kind){
-  const base=kind==='base';
-  const name=$('sk-name').value.trim(),min=$('sk-min').value.trim()===''?null:fxNum($('sk-min').value),cost=$('sk-cost').value.trim()===''?null:fxNum($('sk-cost').value);
+  const base=kind==='base';skVarRead();
+  let name=$('sk-name').value.trim();
+  const model=base?$('sk-model').value.trim():'',cn=base?$('sk-cn').value.trim():'';
+  if(base&&!name&&model)name=(model+' '+cn).trim();
+  const min=$('sk-min').value.trim()===''?null:fxNum($('sk-min').value),cost=$('sk-cost').value.trim()===''?null:fxNum($('sk-cost').value);
   const sell=base&&$('sk-sell').value.trim()!==''?fxNum($('sk-sell').value):null;
   const sizes={};if(base)document.querySelectorAll('[data-sksz]').forEach(el=>{if(el.value.trim()!=='')sizes[el.dataset.sksz]=fxNum(el.value)});
-  const qty=base?sumSizes(sizes):fxNum($('sk-qty').value||0);
+  const vars=base?[]:(ske?ske.vars:[]).filter(v=>v.n);
+  const vq={};vars.forEach(v=>{vq[v.k]=+v.q||0});
+  const qty=base?sumSizes(sizes):vars.length?sumSizes(vq):fxNum($('sk-qty').value||0);
   const err=m=>{const e=$('sk-err');e.textContent=m;e.hidden=false};
-  if(!name)return err('Впишите название.');
-  if(isNaN(qty)||(min!=null&&isNaN(min))||(cost!=null&&isNaN(cost))||(sell!=null&&isNaN(sell))||Object.values(sizes).some(v=>isNaN(v)))return err('Цифры пишите числом.');
-  const unit=base?'шт':$('sk-unit').value.trim()||'шт',now=Date.now(),by=ROLE().name||'';
+  if(!name)return err(base?'Впишите модель или название.':'Впишите название.');
+  if(isNaN(qty)||(min!=null&&isNaN(min))||(cost!=null&&isNaN(cost))||(sell!=null&&isNaN(sell))||Object.values(sizes).some(v=>isNaN(v))||vars.some(v=>isNaN(+v.q)||(v.share!==''&&isNaN(+v.share))))return err('Цифры пишите числом.');
+  const unit=base?'шт':$('sk-unit').value.trim()||'шт',now=Date.now(),by=ROLE().name||'',sup=$('sk-sup').value||null;
   try{await fxSave('stock',cur=>{const items=[...(cur.items||[])],moves=[...(cur.moves||[])];
     const i=items.findIndex(x=>x.id===id),old=i>=0?items[i]:null,nid=id||('s'+now.toString(36));
-    const rec={id:nid,name,unit,qty,min,cost,...(base?{kind:'base',sell,sizes}:{})};
-    if(old){const {svc,per,...rest}=old;items[i]={...rest,...rec};const ch=base?JSON.stringify(old.sizes||{})!==JSON.stringify(sizes):+old.qty!==qty;if(ch)moves.push({at:now,id:nid,d:0,set:qty,by,why:'исправлен остаток'})}
+    const rec={id:nid,name,unit,qty,min,cost,sup,...(base?{kind:'base',sell,sizes,model:model||null,color:cn?{n:cn,c:$('sk-cc').value}:null,grp:'Одежда'}:{grp:$('sk-grp').value,vars:vars.length?vars.map(v=>({k:v.k,n:v.n,c:v.c,...(v.share!==''&&+v.share>=0?{share:+v.share}:{})})):null,vq:vars.length?vq:null})};
+    if(old){const {svc,per,...rest}=old;items[i]={...rest,...rec};const ch=base?JSON.stringify(old.sizes||{})!==JSON.stringify(sizes):vars.length?JSON.stringify(old.vq||{})!==JSON.stringify(vq):+old.qty!==qty;if(ch)moves.push({at:now,id:nid,d:0,set:qty,by,why:'исправлен остаток'})}
     else{items.push(rec);moves.push({at:now,id:nid,d:0,set:qty,by,why:'добавлен'})}
-    return {...cur,items,moves:moves.slice(-500),updatedAt:now}});closeSheet();toast('Сохранено')}
+    return {...cur,items,moves:moves.slice(-500),updatedAt:now}});closeSheet();ske=null;toast('Сохранено')}
   catch(e){err(handleWriteError(e))}
 }
+document.addEventListener('click',e=>{const t=e.target;if(!ske||!t.closest('#sh-ov'))return;
+  if(t.closest('[data-skvadd]')){skVarRead();ske.vars.push({k:'v'+Date.now().toString(36).slice(-4)+ske.vars.length,n:'',c:'#c8c8d0',q:'',share:''});skVarRows();const l=document.querySelectorAll('[data-skvn]');if(l.length)l[l.length-1].focus();return}
+  if(t.closest('[data-skvcmyk]')){skVarRead();const tot=fxNum(($('sk-qty')||{}).value||0)||0;SK_CMYK.forEach(v=>{if(!ske.vars.some(x=>x.k===v.k))ske.vars.push({...v,q:tot?Math.round(tot/4*1000)/1000:'',share:''})});const b=t.closest('[data-skvcmyk]');b.nextSibling&&b.nextSibling.remove();b.remove();skVarRows();return}
+  const rm=t.closest('[data-skvrm]');if(rm){skVarRead();ske.vars.splice(+rm.dataset.skvrm,1);skVarRows();return}
+});
+document.addEventListener('input',e=>{if(ske&&e.target&&e.target.id==='sk-unit')document.querySelectorAll('.skv.hd span:nth-child(3)').forEach(s=>s.textContent='Есть, '+(e.target.value.trim()||'шт'))});
 async function skDel(id){try{await fxSave('stock',cur=>({...cur,items:(cur.items||[]).filter(x=>x.id!==id),updatedAt:Date.now()}));closeSheet();toast('Убрано со склада')}catch(e){toast(handleWriteError(e))}}
+/* списать вручную (брак, пробная печать) или добавить без накладной */
 function skMoveAsk(id,sign){
-  const it=((fx.stock||{}).items||[]).find(x=>x.id===id);if(!it)return;const base=it.kind==='base';
-  sheet(sign>0?'Пришло: '+it.name:'Списать: '+it.name,`${base?`<div class="fld"><span class="lb">Размер</span><div class="sk-seg sk-szp">${SIZES.map((z,k)=>`<button type="button" data-skpz="${z}" aria-pressed="${k===1}">${z} <em>${fxN(+((it.sizes||{})[z])||0)}</em></button>`).join('')}</div></div>`:''}
+  const it=((fx.stock||{}).items||[]).find(x=>x.id===id);if(!it)return;const base=it.kind==='base',vars=stVars(it);
+  const keys=base?SIZES.map(z=>({k:z,n:z,q:+((it.sizes||{})[z])||0})):vars?vars.map(v=>({k:v.k,n:v.n||v.k,q:+((it.vq||{})[v.k])||0})):null;
+  sheet(sign>0?'Пришло: '+it.name:'Списать: '+it.name,`${keys?`<div class="fld"><span class="lb">${base?'Размер':'Вариант'}</span><div class="sk-seg sk-szp">${keys.map((z,k)=>`<button type="button" data-skpz="${esc(z.k)}" aria-pressed="${base?k===1:k===0}">${esc(z.n)} <em>${fxN(z.q)}</em></button>`).join('')}</div></div>`:''}
     <div class="fld"><label for="sk-d">Сколько, ${esc(base?'шт':it.unit||'шт')}</label><input id="sk-d" type="number" step="any" min="0" inputmode="decimal"></div>
-    <div class="fld"><label for="sk-why">Комментарий</label><input id="sk-why" placeholder="${sign>0?'например, закупка у поставщика':'например, брак или пробная печать'}" autocomplete="off"></div>
+    <div class="fld"><label for="sk-why">Причина</label><input id="sk-why" list="sk-why-dl" placeholder="${sign>0?'например, закупка у поставщика':'брак, пробная печать, перепечатка'}" autocomplete="off"><datalist id="sk-why-dl"><option value="брак"><option value="пробная печать"><option value="перепечатка"><option value="для себя"></datalist></div>
     <div class="err" id="sk-err" hidden></div><div class="sk-f"><span></span><button class="btn primary sm" type="button" data-skgo="${esc(id)}" data-d="${sign}">${sign>0?'Добавить':'Списать'}</button></div>`,
-    'Сейчас: '+fxN(base?sumSizes(it.sizes):+it.qty||0)+' '+esc(base?'шт':it.unit||'шт'));
+    'Сейчас: '+fxN(stQK(it,''))+' '+esc(base?'шт':it.unit||'шт')+'. Списание с причиной видно в «Движении» и в отчёте за месяц.');
   setTimeout(()=>{const n=$('sk-d');if(n)n.focus()},50);
 }
 async function skMove(id,d,why,size){
   const now=Date.now(),by=ROLE().name||'';
-  await fxSave('stock',cur=>{const items=(cur.items||[]).map(x=>{if(x.id!==id)return x;
-      if(x.kind==='base'&&size){const z={...(x.sizes||{})};z[size]=Math.max(0,Math.round(((+z[size]||0)+d)*1000)/1000);return {...x,sizes:z,qty:sumSizes(z)}}
-      return {...x,qty:Math.max(0,Math.round(((+x.qty||0)+d)*1000)/1000)}});
+  await fxSave('stock',cur=>{const items=(cur.items||[]).map(x=>x.id!==id?x:stAdd({...x},size||'',d));
     return {...cur,items,moves:[...(cur.moves||[]),{at:now,id,d,...(size?{size}:{}),by,why:why||''}].slice(-500),updatedAt:now}});
+}
+/* ===== поставщики ===== */
+function supEdit(id){const s=skSup(id)||{};
+  sheet(id?s.name:'Новый поставщик',`<div class="fld"><label for="sup-n">Название</label><input id="sup-n" value="${esc(s.name||'')}" placeholder="Например: Фотомаркет" autocomplete="off"></div>
+    <div class="sk-2"><div class="fld"><label for="sup-p">Телефон или WhatsApp</label><input id="sup-p" type="tel" value="${esc(s.phone||'')}" placeholder="+7 7__ ___ __ __"></div>
+      <div class="fld"><label for="sup-b">БИН или ИИН</label><input id="sup-b" inputmode="numeric" value="${esc(s.bin||'')}" placeholder="по нему узнаём в накладной"></div></div>
+    <div class="fld"><label for="sup-note">Заметка</label><input id="sup-note" value="${esc(s.note||'')}" placeholder="сайт, адрес, срок доставки" autocomplete="off"></div>
+    <div class="err" id="sup-err" hidden></div>
+    <div class="sk-f">${id?'<button class="btn danger sm" type="button" data-supdel="'+esc(id)+'">Убрать</button>':'<span></span>'}<button class="btn primary sm" type="button" data-supsave="${esc(id||'')}">Сохранить</button></div>`,'Поставщик подставится в приход по накладной, а по кнопке «Заказать» соберётся сообщение в WhatsApp со всем, что у него заканчивается.');
+  setTimeout(()=>{const n=$('sup-n');if(n&&!id)n.focus()},50);
+}
+async function supSave(id){const name=$('sup-n').value.trim();if(!name){const e=$('sup-err');e.textContent='Впишите название.';e.hidden=false;return}
+  const rec={id:id||('p'+Date.now().toString(36)),name,phone:$('sup-p').value.trim(),bin:$('sup-b').value.replace(/\D/g,''),note:$('sup-note').value.trim()};
+  try{await fxSave('stock',cur=>{const sups=[...(cur.sups||[])],i=sups.findIndex(x=>x.id===rec.id);if(i>=0)sups[i]={...sups[i],...rec};else sups.push(rec);return {...cur,sups,updatedAt:Date.now()}});closeSheet();toast('Сохранено')}catch(e){toast(handleWriteError(e))}}
+async function supDel(id){try{await fxSave('stock',cur=>({...cur,sups:(cur.sups||[]).filter(x=>x.id!==id),updatedAt:Date.now()}));closeSheet();toast('Поставщик убран')}catch(e){toast(handleWriteError(e))}}
+function supOrder(id){const s=skSup(id);if(!s)return;const L=skItems().filter(x=>x.low&&x.sup===id);
+  const lines=L.map(x=>'• '+x.name+(x.vl?': '+x.vl.filter(v=>v.low).map(v=>v.n).join(', '):'')).join('\n');
+  const txt=`Здравствуйте! Хотим заказать:\n${lines}\nПодскажите, пожалуйста, наличие и цену.`;const w=waLink(s.phone);
+  if(w)window.open(w+(w.includes('?')?'&':'?')+'text='+encodeURIComponent(txt),'_blank','noopener');else{navigator.clipboard&&navigator.clipboard.writeText(txt);toast('Текст заказа скопирован')}}
+/* ===== инвентаризация: вписали, сколько есть на самом деле, разница — одной записью ===== */
+function skInv(){if(!canWrite)return;const g=skTab.startsWith('g:')?skTab.slice(2):'';
+  const L=skItems().filter(x=>!g||x.grpN===g);
+  const rows=L.map(x=>{const base=x.kind==='base',u=esc(base?'шт':x.unit||'шт');
+    const keys=base?SIZES.map(z=>({k:z,n:z,q:+((x.sizes||{})[z])||0})):x.vl?x.vl.map(v=>({k:v.k,n:v.n,q:v.q})):[{k:'',n:'',q:x.qty}];
+    return `<div class="skinv-i"><b>${esc(x.name)}</b>${keys.map(z=>`<label class="skinv-r"><span>${esc(z.n||'Остаток')}<small>в учёте ${fxN(z.q)} ${u}</small></span><input type="number" step="any" inputmode="decimal" data-inv="${esc(x.id)}|${esc(z.k)}" data-was="${z.q}" placeholder="${fxN(z.q)}"></label>`).join('')}</div>`}).join('');
+  sheet('Инвентаризация'+(g?': '+g:''),`<div class="skinv">${rows||'<div class="w-empty">На складе пусто.</div>'}</div><div class="err" id="inv-err" hidden></div><div class="sk-f"><span></span><button class="btn primary sm" type="button" data-invsave>Записать</button></div>`,
+    'Впишите, сколько есть на самом деле. Пустые поля не меняются. Разница спишется или добавится одной записью «инвентаризация».');
+}
+async function skInvSave(){const ch=[];let bad=false;document.querySelectorAll('[data-inv]').forEach(el=>{if(el.value.trim()==='')return;const v=fxNum(el.value);if(isNaN(v)){bad=true;return}const d=Math.round((v-(+el.dataset.was||0))*1000)/1000;if(d){const [id,k]=el.dataset.inv.split('|');ch.push({id,k,d})}});
+  if(bad){const e=$('inv-err');e.textContent='Цифры пишите числом.';e.hidden=false;return}
+  if(!ch.length){closeSheet();toast('Всё сходится');return}
+  const now=Date.now(),by=ROLE().name||'';
+  try{await fxSave('stock',cur=>{const items=(cur.items||[]).map(x=>({...x})),mv=[];ch.forEach(c=>{const it=items.find(x=>x.id===c.id);if(!it)return;stAdd(it,c.k,c.d);mv.push({at:now,id:c.id,d:c.d,...(c.k?{size:c.k}:{}),by,why:'инвентаризация'})});
+    return {...cur,items,moves:[...(cur.moves||[]),...mv].slice(-500),updatedAt:now}});closeSheet();toast('Инвентаризация записана: '+ch.length+' '+plural(ch.length,'изменение','изменения','изменений'))}catch(e){toast(handleWriteError(e))}}
+document.addEventListener('click',e=>{const t=e.target;
+  const se=t.closest('[data-supedit]');if(se){supEdit(se.dataset.supedit);return}
+  const ss=t.closest('[data-supsave]');if(ss){supSave(ss.dataset.supsave);return}
+  const sd=t.closest('[data-supdel]');if(sd){if(sd.dataset.sure)supDel(sd.dataset.supdel);else{sd.dataset.sure=1;sd.textContent='Точно убрать?'}return}
+  const so=t.closest('[data-supord]');if(so){supOrder(so.dataset.supord);return}
+  if(t.closest('[data-skinv]')){skInv();return}
+  if(t.closest('[data-invsave]')){skInvSave();return}
+});
+/* ===== приход по накладной: поставщик, номер, дата, файл (PDF или фото), строки → склад. Распознаёт Gemini через бота на рабочем ПК (sig/ocr) ===== */
+let rcp=null; /* {sup,supName,no,date,file,fileMeta,lines:[{t,sid,k,q,mul,sum,unit,guess}],purch,ocr:{key,st,msg,total}} */
+const skAliasKey=t=>mqNorm(t).replace(/[^a-zа-я0-9]+/g,' ').trim();
+const SK_SYN={C:['cyan','голуб','циан'],M:['magenta','пурпур','маджент','малин'],Y:['yellow','желт','жёлт'],K:['black','черн','чёрн'],W:['white','бел']};
+/* подбор карточки склада по названию из накладной: сначала запомненные, потом по словам */
+function skGuess(t){const key=skAliasKey(t),al=((fx.stock||{}).alias||{})[key];if(al&&stItem(al.sid))return {sid:al.sid,k:al.k||'',mul:+al.mul||1,sure:true};
+  const toks=s=>skAliasKey(s).split(' ').filter(w=>w.length>=2&&!/^\d+$/.test(w)).map(w=>w.slice(0,5));
+  const tt=new Set(toks(t));let best=null,bs=0;
+  stItems().forEach(st=>{const a=toks(st.name);if(!a.length)return;const hit=a.filter(w=>tt.has(w)).length/a.length;if(hit>bs){bs=hit;best=st}});
+  if(!best||bs<.5)return null;let k='';const vs=stVars(best);
+  if(vs){const n=mqNorm(t);const v=vs.find(v=>n.includes(mqNorm(v.n||''))||(SK_SYN[v.k]||[]).some(w=>n.includes(w)));k=v?v.k:''}
+  return {sid:best.id,k,mul:best.kind==='base'?1:skMulGuess(t,best.unit),sure:false,score:Math.round(bs*100)};
+}
+/* «Бумага А4 100л», «Чернила 100мл», «Клей 1кг» → сколько единиц склада в одной штуке накладной */
+function skMulGuess(t,unit){const u=mqNorm(unit||''),m=mqNorm(t).match(/(\d+(?:[.,]\d+)?)\s*(мл|кг|г|л(?:ист(?:ов|а)?)?|м|шт)(?![a-zа-я])/);if(!m)return 1;const n=+m[1].replace(',','.'),w=m[2];
+  if(u==='мл')return w==='мл'?n:w==='л'?n*1000:1;if(u==='г')return w==='г'?n:w==='кг'?n*1000:1;if(u==='кг')return w==='кг'?n:w==='г'?n/1000:1;
+  if(/^лист/.test(u))return /^л/.test(w)?n:1;if(u==='м')return w==='м'?n:1;if(u==='л')return w==='л'?n:w==='мл'?n/1000:1;if(u==='шт'&&w==='шт')return n;return 1}
+const rcpOpts=l=>{const o=[`<option value="">— выберите —</option>`,`<option value="__new"${l.sid==='__new'?' selected':''}>+ новая карточка: «${esc(l.t||'')}»</option>`];
+  skItems().forEach(st=>{const vs=stVars(st);const one=(v,lbl)=>`<option value="${esc(st.id+(v?'|'+v:''))}"${l.sid===st.id&&(l.k||'')===(v||'')?' selected':''}>${esc(lbl)}</option>`;
+    if(st.kind==='base')o.push(...SIZES.map(z=>one(z,st.name+', '+z)));else if(vs)o.push(...vs.map(v=>one(v.k,st.name+' · '+(v.n||v.k))));else o.push(one('',st.name))});return o.join('')};
+function rcpOpen(sid){if(!canWrite)return;
+  rcp={sup:'',supName:'',no:'',date:todayStr(),file:null,fileMeta:null,lines:[],purch:true,ocr:null};
+  if(sid){const st=stItem(sid);if(st)rcp.lines.push({t:st.name,sid,k:st.kind==='base'?'M':'',q:'',mul:1,sum:'',sure:true})}
+  rcpSheet();
+}
+function rcpSheet(){const R=rcp;if(!R)return;
+  sheet('Приход по накладной',`<div class="rcp">
+    <label class="drop"><input type="file" id="rcp-f" accept="application/pdf,image/*" hidden><span class="pdf">${R.file?(/pdf/.test(R.file.type)?'PDF':'ФОТО'):'+'}</span><span class="dt"><b>${R.file?esc(R.file.name):'Прикрепить накладную: PDF или фото'}</b><small id="rcp-ocr">${rcpOcrTxt()}</small></span>${R.file&&rt()?`<button class="btn white sm" type="button" data-rcpocr${R.ocr&&R.ocr.st==='wait'?' disabled':''}>${R.ocr&&R.ocr.st==='done'?'Распознать снова':'Распознать'}</button>`:''}</label>
+    <div class="sk-3"><div class="fld"><label for="rcp-sup">Поставщик</label><select id="rcp-sup">${skSupOpts(R.sup).replace('не указан','не указан')}<option value="__new"${R.sup==='__new'?' selected':''}>+ новый поставщик</option></select><input id="rcp-supn" value="${esc(R.supName)}" placeholder="Название нового поставщика"${R.sup==='__new'?'':' hidden'}></div>
+      <div class="fld"><label for="rcp-no">Номер накладной</label><input id="rcp-no" value="${esc(R.no)}" placeholder="необязательно"></div>
+      <div class="fld"><label for="rcp-date">Дата</label><input id="rcp-date" type="date" value="${esc(R.date)}"></div></div>
+    <div class="rl hd"><span>В накладной</span><span>Наш склад</span><span>Кол-во</span><span title="Сколько единиц склада в одной единице накладной: упаковка 100 листов → 100">× в 1 ед.</span><span>Сумма, ₸</span><span></span></div>
+    <div id="rcp-lines"></div>
+    <button class="linkbtn" type="button" data-rcpadd>+ строка</button>
+    <div class="tot" id="rcp-tot"></div>
+    <label class="chk-row"><input type="checkbox" id="rcp-purch"${R.purch?' checked':''}> Записать сумму в «Закупки», чтобы не вбивать второй раз</label>
+    <div class="err" id="rcp-err" hidden></div>
+    <div class="sk-f"><span></span><button class="btn primary sm" type="button" data-rcpgo>Провести приход</button></div></div>`,
+    'Остатки и цены поменяются только после «Провести». Цена в себестоимости — средняя по остаткам. Знакомые названия из накладной запоминаются.');
+  rcp=R;rcpLines();
+}
+function rcpOcrTxt(){const o=rcp&&rcp.ocr;if(!rcp||!rcp.file)return 'Распознаёт Gemini на рабочем ПК, бесплатно. Можно и без файла: впишите строки руками.';
+  if(!o)return rt()?'Нажмите «Распознать», и строки заполнятся сами.':'Распознавание недоступно: нет связи с Realtime Database.';
+  if(o.st==='wait')return 'Бот на рабочем ПК читает накладную…';if(o.st==='done')return '<span class="ok">✓ Распознано</span> · '+o.n+' '+plural(o.n,'строка','строки','строк')+'. Проверьте жёлтые строки.';
+  return '<span class="bad">'+esc(o.msg||'Не получилось распознать.')+'</span>'}
+function rcpRead(){const R=rcp;if(!R||!$('rcp-lines'))return;R.sup=$('rcp-sup').value;R.supName=$('rcp-supn').value.trim();R.no=$('rcp-no').value.trim();R.date=$('rcp-date').value||todayStr();R.purch=$('rcp-purch').checked;
+  document.querySelectorAll('[data-rlt]').forEach(el=>{const i=+el.dataset.rlt,l=R.lines[i];if(!l)return;l.t=el.value;const v=$q(`[data-rls="${i}"]`).value;if(v!==(l.sid==='__new'?'__new':l.sid?l.sid+(l.k?'|'+l.k:''):'')){const [a,b]=v.split('|');l.sid=a||'';l.k=b||'';l.sure=true}
+    l.q=$q(`[data-rlq="${i}"]`).value;l.mul=$q(`[data-rlm="${i}"]`).value;l.sum=$q(`[data-rlsum="${i}"]`).value})}
+function rcpLines(){const R=rcp,w=$('rcp-lines');if(!R||!w)return;
+  w.innerHTML=R.lines.map((l,i)=>{const st=l.sid&&l.sid!=='__new'&&stItem(l.sid),u=st?(st.kind==='base'?'шт':st.unit||'шт'):'';const q=fxNum(l.q),m=fxNum(l.mul)||1;
+    const cls=!l.sid?'nw':l.sid==='__new'?'nw':l.sure?'ok':'q';
+    return `<div class="rl ${cls}"><input data-rlt="${i}" value="${esc(l.t||'')}" placeholder="Название в накладной"><span class="to"><select data-rls="${i}">${rcpOpts(l)}</select><small>${!l.sid?'выберите карточку или создайте новую':l.sid==='__new'?'появится на складе, группа «'+esc(skGrp({name:l.t}))+'»':l.sure?(st&&q>0?'на склад +'+fxN(q*m)+' '+esc(u):'запомнено'):'похоже'+(l.score?' на '+l.score+'%':'')+' · проверьте'}</small></span><input data-rlq="${i}" type="number" min="0" step="any" inputmode="decimal" value="${esc(l.q??'')}"><input data-rlm="${i}" type="number" min="0" step="any" inputmode="decimal" value="${esc(l.mul??1)}"><input data-rlsum="${i}" type="number" min="0" step="any" inputmode="decimal" value="${esc(l.sum??'')}"><button class="tdel" type="button" data-rlrm="${i}" aria-label="Убрать строку">×</button></div>`}).join('')||'<span class="hint">Строк пока нет: прикрепите накладную и нажмите «Распознать» или добавьте строку.</span>';
+  rcpTot();
+}
+/* подсказка под строкой без перерисовки (чтобы не сбивать ввод в соседнем поле) */
+function rcpHint(i){const l=rcp&&rcp.lines[i],el=document.querySelector(`[data-rls="${i}"]`);if(!l||!el||!l.sure||!l.sid||l.sid==='__new')return;const st=stItem(l.sid),q=fxNum(l.q),m=fxNum(l.mul)||1,sm=el.parentNode.querySelector('small');
+  if(sm&&st&&q>0)sm.textContent='на склад +'+fxN(q*m)+' '+(st.kind==='base'?'шт':st.unit||'шт')}
+function rcpTot(){const R=rcp,el=$('rcp-tot');if(!R||!el)return;const s=R.lines.reduce((a,l)=>a+(fxNum(l.sum)||0),0);const ot=R.ocr&&+R.ocr.total;
+  el.innerHTML=`<span>Итого по строкам <b>${money(Math.round(s*100)/100)}</b></span>${ot?(Math.abs(ot-s)<1?'<span class="ok">✓ совпадает с накладной</span>':`<span class="bad">в накладной ${money(ot)}: проверьте строки</span>`):''}`}
+document.addEventListener('input',e=>{if(!rcp)return;const t=e.target;if(t.matches&&t.matches('[data-rlsum],[data-rlq],[data-rlm],[data-rlt]')){rcpRead();if(t.matches('[data-rlsum]'))rcpTot()}});
+document.addEventListener('change',e=>{if(!rcp)return;const t=e.target;
+  if(t.id==='rcp-f'){const f=t.files&&t.files[0];if(!f)return;if(f.size>12e6){toast('Файл больше 12 МБ');return}rcpRead();rcp.file=f;rcp.ocr=null;rcpSheet();return}
+  if(t.id==='rcp-sup'){$('rcp-supn').hidden=t.value!=='__new';if(t.value==='__new')$('rcp-supn').focus();return}
+  if(t.matches('[data-rls]')){rcpRead();rcpLines();return}
+  if(t.matches('[data-rlq],[data-rlm]')){rcpRead();rcpHint(+(t.dataset.rlq||t.dataset.rlm))}});
+document.addEventListener('click',e=>{const t=e.target;
+  const ro=t.closest('[data-rcp]');if(ro&&!t.closest('#sh-ov')){rcpOpen(ro.dataset.rcp);return}
+  if(!rcp||!t.closest('#sh-ov'))return;
+  if(t.closest('[data-rcpadd]')){rcpRead();rcp.lines.push({t:'',sid:'',k:'',q:'',mul:1,sum:''});rcpLines();const l=document.querySelectorAll('[data-rlt]');if(l.length)l[l.length-1].focus();return}
+  const rm=t.closest('[data-rlrm]');if(rm){rcpRead();rcp.lines.splice(+rm.dataset.rlrm,1);rcpLines();return}
+  if(t.closest('[data-rcpocr]')){e.preventDefault();rcpOcr();return}
+  if(t.closest('[data-rcpgo]')){rcpSave();return}
+});
+/* файл → base64 (фото уменьшаем до 2000 px, чтобы шло быстро) */
+async function rcpB64(f){
+  if(/^image\//.test(f.type)){const img=await new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=URL.createObjectURL(f)});
+    const k=Math.min(1,2000/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+    return {t:'image/jpeg',b:c.toDataURL('image/jpeg',.85).split(',')[1]}}
+  const buf=new Uint8Array(await f.arrayBuffer());let s='';for(let i=0;i<buf.length;i+=32768)s+=String.fromCharCode.apply(null,buf.subarray(i,i+32768));return {t:f.type||'application/pdf',b:btoa(s)};
+}
+async function rcpOcr(){const R=rcp,r=rt();if(!R||!R.file||!r)return;rcpRead();
+  R.ocr={st:'wait'};const s=$('rcp-ocr');if(s)s.innerHTML=rcpOcrTxt();const btn=$q('[data-rcpocr]');if(btn)btn.disabled=true;
+  try{const {t,b}=await rcpB64(R.file);if(b.length>9e6)throw new Error('Файл слишком большой для распознавания. Сфотографируйте накладную или уменьшите PDF.');
+    const ref=r.ref('sig/ocr').push();R.ocr.key=ref.key;await ref.set({f:b,t,at:Date.now(),by:ROLE().name||'',status:'new'});
+    const stop=setTimeout(()=>{if(rcp===R&&R.ocr&&R.ocr.st==='wait'){ref.off();R.ocr={st:'err',msg:'Бот на рабочем ПК не ответил за 2 минуты. Проверьте, что ПК включён, или впишите строки руками.'};ref.remove().catch(()=>{});rcpUpd()}},120e3);
+    ref.on('value',sn=>{const v=sn.val();if(!v||v.status==='new'||v.status==='work')return;ref.off();clearTimeout(stop);ref.remove().catch(()=>{});
+      if(rcp!==R)return;if(v.status==='done'&&v.res)rcpApply(v.res);else{R.ocr={st:'err',msg:v.error||'Не получилось распознать. Впишите строки руками.'};rcpUpd()}});
+  }catch(e){R.ocr={st:'err',msg:e.message||String(e)};rcpUpd()}
+}
+function rcpUpd(){if(!rcp)return;rcpRead();const lines=rcp.lines;rcpSheet();rcp.lines=lines;rcpLines()}
+function rcpApply(res){const R=rcp;rcpRead();
+  const bin=String(res.bin||'').replace(/\D/g,''),sn=mqNorm(res.supplier||'');
+  const sup=skSups().find(s=>bin&&s.bin===bin)||skSups().find(s=>sn&&(mqNorm(s.name).includes(sn)||sn.includes(mqNorm(s.name))));
+  if(sup){R.sup=sup.id;R.supBin=''}else if(res.supplier){R.sup='__new';R.supName=String(res.supplier).slice(0,80);R.supBin=bin}
+  if(res.number)R.no=String(res.number).slice(0,40);if(/^\d{4}-\d\d-\d\d$/.test(res.date||''))R.date=res.date;
+  const L=(res.lines||[]).filter(l=>l&&l.name).slice(0,60).map(l=>{const g=skGuess(l.name);const q=+l.qty||'',sum=+l.sum||(+l.price&&+l.qty?Math.round(l.price*l.qty*100)/100:'');
+    return g?{t:l.name,sid:g.sid,k:g.k,q,mul:g.mul,sum,sure:g.sure,score:g.score}:{t:l.name,sid:'__new',k:'',q,mul:1,sum,unit:l.unit||''}});
+  R.lines=[...R.lines.filter(l=>l.t||l.sid),...L];R.ocr={st:'done',n:L.length,total:+res.total||0};rcpSheet();
+}
+async function rcpSave(){const R=rcp;rcpRead();const err=m=>{const e=$('rcp-err');e.textContent=m;e.hidden=false};
+  const L=R.lines.filter(l=>l.t||l.sid);if(!L.length)return err('Добавьте хотя бы одну строку.');
+  for(const l of L){if(!l.sid)return err('Выберите карточку склада для «'+(l.t||'строки')+'» или создайте новую.');if(!(fxNum(l.q)>0))return err('Впишите количество для «'+(l.t||'строки')+'».');if(l.sum!==''&&!(fxNum(l.sum)>=0))return err('Сумму пишите числом.');if(l.sid==='__new'&&!String(l.t).trim())return err('Впишите название новой карточки.');
+    const st=l.sid!=='__new'&&stItem(l.sid);if(st&&st.kind==='base'&&!l.k)return err('Выберите размер для «'+st.name+'».')}
+  if(R.sup==='__new'&&!R.supName)return err('Впишите название нового поставщика.');
+  const btn=$q('[data-rcpgo]');if(btn)btn.disabled=true;const now=Date.now(),by=ROLE().name||'',did='r'+now.toString(36);
+  try{
+    let file=null;if(R.file&&assets){try{const [m]=await uploadAll([R.file]);file=m}catch(_){}}
+    let supId=R.sup&&R.sup!=='__new'?R.sup:null;const total=Math.round(L.reduce((a,l)=>a+(fxNum(l.sum)||0),0)*100)/100;const names=[];
+    await fxSave('stock',cur=>{const items=(cur.items||[]).map(x=>({...x})),moves=[...(cur.moves||[])],alias={...(cur.alias||{})},sups=[...(cur.sups||[])],docs=[...(cur.docs||[])];
+      if(R.sup==='__new'){const ex=sups.find(s=>mqNorm(s.name)===mqNorm(R.supName));if(ex)supId=ex.id;else{supId='p'+now.toString(36);sups.push({id:supId,name:R.supName,phone:'',bin:R.supBin||'',note:''})}}
+      const dl=[];
+      L.forEach((l,i)=>{let x=l.sid!=='__new'&&items.find(y=>y.id===l.sid);
+        if(!x){x=items.find(y=>mqNorm(y.name)===mqNorm(l.t));if(!x){x={id:'s'+now.toString(36)+i,name:String(l.t).trim(),unit:l.unit||'шт',qty:0,min:null,cost:null,grp:skGrp({name:l.t}),sup:supId};items.push(x)}}
+        const q=Math.round(fxNum(l.q)*(fxNum(l.mul)||1)*1000)/1000,sum=fxNum(l.sum)||0,k=x.kind==='base'?l.k||'M':stVars(x)?l.k||'':'';
+        const before=Math.max(0,stQK(x,''));stAdd(x,k,q);
+        if(sum>0){const p=sum/q;x.cost=Math.round((before>0&&+x.cost>0?(before*+x.cost+sum)/(before+q):p)*100)/100;x.ph=[...(x.ph||[]),{at:now,p:Math.round(p*100)/100,...(supId?{sup:supId}:{})}].slice(-12)}
+        if(supId&&!x.sup)x.sup=supId;
+        moves.push({at:now,id:x.id,d:q,...(k?{size:k}:{}),by,why:'приход'+(R.no?' по накл. № '+R.no:''),...(sum>0?{sum}:{}),doc:did});
+        if(l.t)alias[skAliasKey(l.t)]={sid:x.id,...(k&&x.kind!=='base'?{k}:{}),...((fxNum(l.mul)||1)!==1?{mul:fxNum(l.mul)}:{})};
+        names.push(x.name);dl.push({t:String(l.t||'').slice(0,120),sid:x.id,...(k?{k}:{}),q:fxNum(l.q),mul:fxNum(l.mul)||1,sum})});
+      docs.push({id:did,at:now,no:R.no,date:R.date,sup:supId,total,lines:dl,by,...(file?{file}:{}),...(R.purch?{purch:1}:{})});
+      return {...cur,items,moves:moves.slice(-500),alias,sups,docs:docs.slice(-200),updatedAt:now}});
+    if(R.purch&&total>0){const g=skGrp(stItem(L[0].sid)||{name:L[0].t}),cat={'Плёнки и бумага':/бумаг/i.test(L[0].t)?'paper':'film','Чернила и краски':'ink','Заготовки':'blank','Одежда':'blank','Нитки':'thread','Упаковка':'pack'}[g]||'other';
+      const supN=(skSup(supId)||{}).name||R.supName||'';
+      await db.collection('supplies').doc().set({title:('Накладная'+(R.no?' № '+R.no:'')+': '+[...new Set(names)].slice(0,3).join(', ')+(new Set(names).size>3?' и др.':'')).slice(0,140),amount:total,date:R.date||todayStr(),cat,catCustom:cat==='other'?'Склад':'',who:by,notes:'Приход на склад по накладной',files:file?[file]:[],qty:null,unit:'',vendor:supN,status:'received',kBuy:null,kCargo:null,kSell:null,kFee:null,plType:'',color:'',stockDoc:did,updatedAt:now,createdAt:now,createdBy:by})}
+    closeSheet();rcp=null;toast('Приход проведён');render();
+  }catch(e){err(handleWriteError(e))}finally{if(btn)btn.disabled=false}
 }
 /* списание по составу позиций: заказ в «Производство», «Готов» или «Выдан» — списано; отмена, корзина или возврат статуса — вернули; правка — разница.
    Что уже списано, хранится в заказе (stockUsed), поэтому повторные сохранения ничего не дублируют. Остаток может уйти в минус — это видно на складе. */
 const SK_ON=new Set(['prod','ready','done']);
-function orderNeed(o){const m={};if(!o||o.deletedAt||!SK_ON.has(o.status))return m;
-  (o.items||[]).forEach(i=>(i.use||[]).forEach(u=>{if(!u||!u.sid)return;const k=u.sid+(u.size?'|'+u.size:'');m[k]=(m[k]||0)+(+u.per||0)*(+i.qty||0)}));
+const SK_RES=new Set(['new','agree','design']); /* бронь: заказ ещё не в производстве */
+function itemsNeed(items){const m={};
+  (items||[]).forEach(i=>(i.use||[]).forEach(u=>{if(!u||!u.sid)return;useSplit(u).forEach(p=>{const k=p.sid+(p.k?'|'+p.k:'');m[k]=(m[k]||0)+p.per*(+i.qty||0)})}));
   Object.keys(m).forEach(k=>{m[k]=Math.round(m[k]*1000)/1000;if(!m[k])delete m[k]});return m}
+function orderNeed(o){if(!o||o.deletedAt||!SK_ON.has(o.status))return {};return itemsNeed(o.items)}
+/* сколько забронировано другими заказами (кроме skip): {'sid|k':кол-во} */
+function stReserved(skip){const m={};(typeof orders!=='undefined'?orders:[]).forEach(o=>{if(!o||o.id===skip||o.deletedAt||!SK_RES.has(o.status))return;const n=itemsNeed(o.items);for(const k in n)m[k]=(m[k]||0)+n[k]});return m}
+const resOf=(m,sid,k)=>{let s=0;for(const key in m){const [a,b]=key.split('|');if(a===sid&&(k==null||k===(b||'')))s+=m[key]}return Math.round(s*1000)/1000};
+/* не хватает: [{sid,k,need,free}] для набора позиций заказа (без учёта уже списанного этим заказом) */
+function stShort(items,oid,used){const need=itemsNeed(items),res=stReserved(oid),out=[];
+  for(const key in need){const [sid,k]=key.split('|'),st=stItem(sid);if(!st)continue;const have=stQK(st,k||'')+(used&&+used[key]||0)-resOf(res,sid,k||'');if(need[key]>have+1e-9)out.push({sid,k:k||'',need:need[key],free:Math.max(0,Math.round(have*1000)/1000)})}return out}
 async function stockSync(id){
   if(!db||!id)return;
   try{
@@ -9057,8 +9362,7 @@ async function stockSync(id){
     const now=Date.now(),num='заказ № '+String(o.num||'').padStart(3,'0');
     await fxSave('stock',cur=>{const items=(cur.items||[]).map(x=>({...x})),mv=[];
       Object.entries(delta).forEach(([k,d])=>{const [sid,size]=k.split('|');const it=items.find(x=>x.id===sid);if(!it)return;
-        if(size){it.sizes={...(it.sizes||{})};it.sizes[size]=Math.round(((+it.sizes[size]||0)-d)*1000)/1000;it.qty=sumSizes(it.sizes)}
-        else it.qty=Math.round(((+it.qty||0)-d)*1000)/1000;
+        stAdd(it,size||'',-d);
         mv.push({at:now,id:sid,d:-d,...(size?{size}:{}),by:'учёт',why:(d>0?'':'возврат: ')+num,oid:id})});
       return {...cur,items,moves:[...(cur.moves||[]),...mv].slice(-500),updatedAt:now}});
     await ref.update({stockUsed:need,stockAt:now});
