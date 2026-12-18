@@ -172,7 +172,7 @@ export function startWidget({ fs, env, idToken, log }) {
     const W = Object.values(rt.get('sig/anna/waiting') || {}).filter(c => c && !doneK.has('manager:' + c.id) && !STAFF.test(String(c.clientName || c.name || '').trim())
       && (Date.now() - (+c.managerCalledAt || +c.updatedAt || Date.now()) < 3 * 864e5)).sort((a, b) => (+a.managerCalledAt || 0) - (+b.managerCalledAt || 0));
     const wa = { n: W.length, list: W.slice(0, 6).map(c => ({ c: cut(c.clientName || c.name || c.phone || 'Клиент', 28), at: +c.managerCalledAt || +c.lastAt || 0 })) };
-    const d = { v: 1, src: 'bot', wk: wk || '', wa, orders: { act: act.length, list: act.slice(0, 10).map(o => one(o)), rec: rec.map(o => one(o, 1)) },
+    const d = { v: 2, src: 'bot', wk: wk || '', wa, orders: { act: act.length, list: act.slice(0, 10).map(o => one(o)), rec: rec.map(o => one(o, 1)) },
       tasks: tl.slice(0, 14).map(t => ({ i: t.id, t: cut(t.title, 90), d: t.date || '', tm: t.time || '', who: cut(t.who, 20), ...(t.done ? { x: 1, at: hm(t.doneAt) } : {}) })),
       up, kaspi: kaspiC, eq };
     const j = JSON.stringify(d);

@@ -8603,7 +8603,7 @@ function cehSummary(){
   let wa=null;
   if(annaWait){const L=annaWait.slice().sort((a,b)=>(+a.managerCalledAt||0)-(+b.managerCalledAt||0));
     wa={n:L.length,list:L.slice(0,6).map(c=>({c:cut(c.clientName||c.name||c.phone||'Клиент',28),at:+c.managerCalledAt||+c.lastAt||0}))}}
-  return {v:1,wk:wgtPubKey||'',wa,orders:{act:act.length,list:act.slice(0,10).map(o=>one(o)),rec:rec.map(o=>one(o,1))},tasks:tasksL,up:upL,kaspi,eq};
+  return {v:2,wk:wgtPubKey||'',wa,orders:{act:act.length,list:act.slice(0,10).map(o=>one(o)),rec:rec.map(o=>one(o,1))},tasks:tasksL,up:upL,kaspi,eq};
 }
 function cehSync(fast){clearTimeout(cehT);cehT=setTimeout(async()=>{try{
   if(!cehKey||!loaded||!tasksLoaded)return;const r=rt();if(!r)return;
