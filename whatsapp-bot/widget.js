@@ -131,12 +131,15 @@ export function startWidget({ fs, env, idToken, log }) {
     const rec = []; // выданных бот в памяти не держит
     // задачи: как в учёте — открытые со сроком до сегодня (и без срока) + сделанные сегодня
     const later = t => t.showFrom && t.showFrom > today, dn = t => t.done && t.doneAt && ds(t.doneAt) === today;
-    const tl = [...tasks.map.values()].filter(t => !t._del).filter(t => !t.equip || !later(t)).filter(t => dn(t) || (!t.done && !later(t) && (!t.date || t.date <= today)))
+    // задача «с … по …» висит каждый день, начиная с даты «с» (dateFrom), до выполнения
+    const on = t => !t.date || t.date <= today || (t.dateFrom && t.dateFrom <= today);
+    const tl = [...tasks.map.values()].filter(t => !t._del).filter(t => !t.equip || !later(t)).filter(t => dn(t) || (!t.done && !later(t) && on(t)))
       .sort((a, b) => (a.done ? 1 : 0) - (b.done ? 1 : 0) || String(a.date || '9').localeCompare(String(b.date || '9')) || String(a.time || '99').localeCompare(String(b.time || '99')));
     // ближайшие задачи (не обслуживание оборудования) на 14 дней — как в учёте
     const end14 = kzDay(Date.now() + 14 * 864e5);
-    const up = [...tasks.map.values()].filter(t => !t.done && !t._del && !t.equip && t.date && t.date > today && t.date <= end14)
-      .sort((a, b) => String(a.date).localeCompare(String(b.date)) || String(a.time || '99').localeCompare(String(b.time || '99')))
+    const st0 = t => t.dateFrom || t.date;
+    const up = [...tasks.map.values()].filter(t => !t.done && !t._del && !t.equip && t.date && !on(t) && st0(t) <= end14)
+      .sort((a, b) => String(st0(a)).localeCompare(String(st0(b))) || String(a.time || '99').localeCompare(String(b.time || '99')))
       .slice(0, 8).map(t => ({ i: t.id, t: cut(t.title, 90), d: t.date, tm: t.time || '', who: cut(t.who, 20) }));
     // Kaspi: что собрать/отдать; если нечего — что едет и когда придёт клиенту
     let kaspiC = null;
