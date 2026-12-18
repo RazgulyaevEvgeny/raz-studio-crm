@@ -34,14 +34,16 @@ const NOTICES = {
 };
 // Страница заказа для клиента на сайте учёта (order.html), ключ после # — длинный случайный
 export const ORDER_PAGE = 'https://razgulyaevevgeny.github.io/raz-studio-crm/order.html#';
-// Та же страница, но сразу запускает оплату через Kaspi (kaspi.js). Аня добавляет её к ссылке на заказ, если есть что оплатить
-// и кассир Kaspi подключён (просьба Евгения 18.12)
-const PAY_PAGE = 'https://razgulyaevevgeny.github.io/raz-studio-crm/order.html?pay=1#';
-// к ссылке на заказ («Согласование» и самолётик): оплата онлайн и условие «работу начинаем после полной оплаты» (Евгений 18.12)
-const PAY_LINE = '\n\nОплатить заказ ({rest}) можно онлайн через Kaspi по ссылке:\n{payLink}\nОплата сразу отметится в заказе. Работу начинаем только после полной оплаты.';
+// Ссылка на заказ одна: по ней клиент и следит за заказом, и оплачивает через Kaspi (кнопка на странице, kaspi.js). Евгений 18.12:
+// если есть что оплатить и кассир подключён, текст ссылки говорит про оплату и условие «работу начинаем после полной оплаты»
+const PAY_TPL = {
+  agree: 'У вас оформлен заказ № {num}. Отслеживать его и оплатить онлайн через Kaspi ({rest}) можно здесь:\n{link}',
+  link:  'Ваш заказ № {num} можно отслеживать и оплатить онлайн через Kaspi ({rest}) по ссылке:\n{link}',
+};
+const PAY_NOTE = '\n\nОплата сразу отметится в заказе. Работу начинаем только после полной оплаты.';
 // заказ готов, а оплачен не полностью: напоминаем об остатке в том же сообщении (Евгений 18.12)
 const REST_LINE = '\n\nНапоминаем, что нужно внести остаток суммы: {rest}.';
-const REST_PAY = ' Это можно сделать онлайн через Kaspi по ссылке:\n{payLink}';
+const REST_PAY = ' Это можно сделать онлайн через Kaspi по ссылке:\n{link}';
 // Здороваемся и представляемся, только если с клиентом ещё не переписывались (за GREET_GAP); иначе пишем сразу по делу
 const NOTICE_HELLO = 'Здравствуйте, {client}! '; // кто пишет, видно по подписи под сообщением (bot.js, SIGN)
 const NOTICE_AGAIN = '{client}, ';
@@ -316,9 +318,8 @@ export async function prepareNotice(fs, orderId, event) {
   const lead = view.client ? (hello ? NOTICE_HELLO : NOTICE_AGAIN) : (hello ? NOTICE_HELLO.replace(', {client}', '') : '');
   if (owes) {
     view.rest = rest.toLocaleString('ru-RU').replace(/\s/g, ' ') + ' ₸';
-    view.payLink = link ? link.replace(ORDER_PAGE, PAY_PAGE) : '';
     const online = !!link && kaspiReady();
-    if ((kind === 'link' || kind === 'agree') && online) tpl += PAY_LINE;
+    if ((kind === 'link' || kind === 'agree') && online) tpl = PAY_TPL[kind] + PAY_NOTE;
     if (kind === 'ready') tpl = 'Ваш заказ № {num} готов, можно забирать.' + REST_LINE + (online ? REST_PAY : '') + '\n\nСпасибо, что выбрали нас!';
     if (kind === 'remind') tpl += REST_LINE + (online ? REST_PAY : '');
   }
