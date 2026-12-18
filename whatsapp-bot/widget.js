@@ -124,15 +124,20 @@ export function startWidget({ fs, env, idToken, log }) {
         r: o.receivedAt || (o.createdAt ? ds(o.createdAt) : ''), m: m.m, q: m.q,
         it: (o.items || []).slice(0, 24).map(i => ({ i: i.id || '', n: cut(i.name, 60), q: +i.qty || 0, u: i.unit || 'шт', ...(tracked(i) ? { m: Math.min(+i.made || 0, +i.qty || 0) } : {}) })),
         p: +o.price || 0, pd: +o.paid || 0, ds: cut(o.desc, 240), sv: cut(svc(o), 40), ...(old ? { o: 1, at: ds(sAt) } : {}) }; };
-    const all = [...orders.map.values()].filter(o => !o.deletedAt);
-    const act = all.filter(o => ['new', 'agree', 'design', 'prod'].includes(o.status))
-      .sort((a, b) => String(a.deadline || '9').localeCompare(String(b.deadline || '9')) || (+a.num || 0) - (+b.num || 0));
-    const sA = o => (o.statusAt && o.statusAt[o.status]) || o.updatedAt || o.createdAt || 0;
-    const rec = all.filter(o => o.status === 'ready').sort((a, b) => sA(b) - sA(a)).slice(0, 6);
+    const all = [...orders.map.values()].filter(o => !o.deletedAt && !o._del);
+    // «в работе» — как на главной учёта: вместе с готовыми (ещё не выданными); готовые — в конце списка
+    const act = all.filter(o => ['new', 'agree', 'design', 'prod', 'ready'].includes(o.status))
+      .sort((a, b) => (a.status === 'ready') - (b.status === 'ready') || String(a.deadline || '9').localeCompare(String(b.deadline || '9')) || (+a.num || 0) - (+b.num || 0));
+    const rec = []; // выданных бот в памяти не держит
     // задачи: как в учёте — открытые со сроком до сегодня (и без срока) + сделанные сегодня
     const later = t => t.showFrom && t.showFrom > today, dn = t => t.done && t.doneAt && ds(t.doneAt) === today;
-    const tl = [...tasks.map.values()].filter(t => !t.equip || !later(t)).filter(t => dn(t) || (!t.done && !later(t) && (!t.date || t.date <= today)))
+    const tl = [...tasks.map.values()].filter(t => !t._del).filter(t => !t.equip || !later(t)).filter(t => dn(t) || (!t.done && !later(t) && (!t.date || t.date <= today)))
       .sort((a, b) => (a.done ? 1 : 0) - (b.done ? 1 : 0) || String(a.date || '9').localeCompare(String(b.date || '9')) || String(a.time || '99').localeCompare(String(b.time || '99')));
+    // ближайшие задачи (не обслуживание оборудования) на 14 дней — как в учёте
+    const end14 = kzDay(Date.now() + 14 * 864e5);
+    const up = [...tasks.map.values()].filter(t => !t.done && !t._del && !t.equip && t.date && t.date > today && t.date <= end14)
+      .sort((a, b) => String(a.date).localeCompare(String(b.date)) || String(a.time || '99').localeCompare(String(b.time || '99')))
+      .slice(0, 8).map(t => ({ i: t.id, t: cut(t.title, 90), d: t.date, tm: t.time || '', who: cut(t.who, 20) }));
     // Kaspi: что собрать/отдать; если нечего — что едет и когда придёт клиенту
     let kaspiC = null;
     if (kaspiAt && kaspiRaw.length) {
@@ -157,12 +162,16 @@ export function startWidget({ fs, env, idToken, log }) {
     else { let cl = []; try { cl = (await (await fetch(PRINT_API, { cache: 'no-store' })).json()).printers || []; } catch (_) {} cl.filter(p => !OLD_PRINTERS.test(String(p.name || '').trim())).forEach(put); }
     const ac = rt.get('sig/printers/anycubic');
     if (ac) put(Date.now() - (+ac.at || 0) < 15 * 60e3 ? ac : { name: ac.name || 'Kobra X', online: false });
-    // WhatsApp: кто ждёт менеджера (тот же список, что в виджете Ани)
-    const W = Object.values(rt.get('sig/anna/waiting') || {}).sort((a, b) => (+a.managerCalledAt || 0) - (+b.managerCalledAt || 0));
+    // WhatsApp: кто ждёт менеджера — тот же список и те же правила, что в виджете Ани в учёте:
+    // без сотрудников, без тех, кого передали больше 3 дней назад, и без уже снятых кнопкой «Снять»
+    const STAFF = /^(евгений(\s+кириллович)?|милана|милаша)\b/i;
+    const doneK = new Set(Object.values(rt.get('sig/anna/chatDone') || {}).filter(Boolean).map(x => x.kind + ':' + x.id));
+    const W = Object.values(rt.get('sig/anna/waiting') || {}).filter(c => c && !doneK.has('manager:' + c.id) && !STAFF.test(String(c.clientName || c.name || '').trim())
+      && (Date.now() - (+c.managerCalledAt || +c.updatedAt || Date.now()) < 3 * 864e5)).sort((a, b) => (+a.managerCalledAt || 0) - (+b.managerCalledAt || 0));
     const wa = { n: W.length, list: W.slice(0, 6).map(c => ({ c: cut(c.clientName || c.name || c.phone || 'Клиент', 28), at: +c.managerCalledAt || +c.lastAt || 0 })) };
     const d = { v: 1, src: 'bot', wk: wk || '', wa, orders: { act: act.length, list: act.slice(0, 10).map(o => one(o)), rec: rec.map(o => one(o, 1)) },
       tasks: tl.slice(0, 14).map(t => ({ i: t.id, t: cut(t.title, 90), d: t.date || '', tm: t.time || '', who: cut(t.who, 20), ...(t.done ? { x: 1, at: hm(t.doneAt) } : {}) })),
-      kaspi: kaspiC, eq };
+      up, kaspi: kaspiC, eq };
     const j = JSON.stringify(d);
     if (j === cehLast && Date.now() - cehAt < 10 * 60e3) return;
     await rt.set('pub/' + ck + '/d', { ...d, at: Date.now() });

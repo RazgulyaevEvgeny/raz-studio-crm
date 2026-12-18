@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta name="ceh-build" content="20261218170000">
+<meta name="ceh-build" content="20261218180000">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>/* в приложении «Цех» страница раскладывается сразу на 1920 точек, приставка масштабирует её сама */
 if (window.RazApp) document.querySelector('meta[name=viewport]').setAttribute('content', 'width=1920, initial-scale=' + (screen.width ? Math.min(1, screen.width / 1920) : 0.5));</script>
@@ -60,6 +60,8 @@ body.fr4 .card:not(#eq){box-shadow:inset 0 6px 0 #007aff,inset 0 0 0 2px #d1d1d6
 .ord.old .tm{color:var(--mute);font-size:24px}.ord.old .nm,.ord.old .w{color:#aeaeb2}.ord.old .pill{opacity:.6}
 .sep{font:600 19px Inter;color:var(--mute);text-transform:uppercase;letter-spacing:.6px;padding:16px 0 6px;border-top:1px solid var(--line)}
 .empty{font:500 24px Inter;color:var(--mute);padding:18px 0}
+.empty.sm{font-size:20px;padding:8px 0 4px}
+.task.up .tx{color:var(--mute)}
 /* задачи */
 .task{display:flex;align-items:flex-start;padding:15px 0;border-top:1px solid var(--line);font:500 26px Inter;line-height:1.28}
 .task.first{border-top:0}
@@ -273,7 +275,12 @@ function drawTasks(d){
     if (!x.x && x.who) sm = sm ? sm + ' · ' + x.who : x.who;
     h += '<div class="task' + (x.x ? ' done' : '') + (late ? ' late' : '') + (pv ? ' wait' : '') + (i === 0 ? ' first' : '') + '" data-t="' + esc(x.i || '') + '" data-x="' + (x.x ? 1 : 0) + '"><span class="chk">' + (x.x ? CHK : '') + '</span><div class="tt"><span class="tx">' + esc(x.t) + '</span>' + (sm ? '<small>' + esc(sm) + '</small>' : '') + '</div></div>';
   });
-  if (!L.length) h = '<div class="empty">На сегодня задач нет</div>';
+  var U = d.up || [];
+  if (!L.length && !U.length) h = '<div class="empty">На сегодня задач нет</div>';
+  else if (!L.length) h = '<div class="empty sm">На сегодня задач нет</div>';
+  if (U.length) { h += '<div class="sep">Ближайшие</div>'; U.forEach(function(x){
+    var sm = shortDay(x.d) + (x.tm ? ' · ' + x.tm : '') + (x.who ? ' · ' + x.who : '');
+    h += '<div class="task up" data-t="' + esc(x.i || '') + '" data-x="0"><span class="chk"></span><div class="tt"><span class="tx">' + esc(x.t) + '</span><small>' + esc(sm) + '</small></div></div>'; }); }
   $('tsk').innerHTML = '<div class="h">Задачи<span class="n">' + (L.length ? done + ' из ' + L.length : '') + '</span></div>' + h;
   trim($('tsk'), '.task');
 }
