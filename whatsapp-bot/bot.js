@@ -37,6 +37,7 @@ import { startStudio } from './studio.js';
 import { startCams } from './cams.js';
 import { startBambuLan } from './bambu.js';
 import { startWidget } from './widget.js';
+import { startKaspi, kaspiHttp } from './kaspi.js';
 
 const DIR = dirname(fileURLToPath(import.meta.url));
 const AUTH_DIR = join(DIR, 'auth');          // вход в WhatsApp; если удалить папку — снова попросит QR
@@ -475,6 +476,8 @@ const TITLES = {
   logged_out: 'Бот отвязан от WhatsApp, сейчас появится новый QR-код',
 };
 createServer((req, res) => {
+  // вход кассира Kaspi Pay для оплаты со страницы заказа (kaspi.js)
+  if (req.url === '/kaspi' || req.url.startsWith('/kaspi/')) return kaspiHttp(req, res, DIR, env);
   const body = `<!doctype html><meta charset="utf-8"><meta http-equiv="refresh" content="5">
 <title>WhatsApp-бот RAZ</title>
 <body style="font-family:system-ui,sans-serif;max-width:560px;margin:40px auto;padding:0 16px;color:#222">
@@ -541,8 +544,10 @@ ${state.status === 'online' ? `<p>Подключён с ${new Date(state.since).
   if (!missing.length) { try { startCams({ fs, env, log, DIR }); } catch (e) { log('Камеры:', e?.message || e); } }
   // виджеты на экран iPhone (Scriptable): короткая сводка в /pub/<ключ>, см. widget.js
   if (!missing.length) { try { startWidget({ fs, env, idToken: () => botToken(env), log }); } catch (e) { log('Виджеты:', e?.message || e); } }
+  // оплата заказов через Kaspi со страницы заказа: kaspi.js (заявки sig/kpreq → ссылка Kaspi → отметка «Оплачено»)
+  if (!missing.length) { try { startKaspi({ fs, env, log, DIR, alert: t => notify?.alert(t) }); } catch (e) { log('Kaspi:', e?.message || e); } }
   // Обновили бота или настройки — перезапускаемся, start.bat поднимет новую версию через 10 секунд
-  for (const f of ['brain.js', 'anna.js', 'notify.js', 'l7.js', 'extras.js', 'mockup.js', 'anycubic.js', 'studio.js', 'bambu.js', 'cams.js', 'bot.js', '.env']) {
+  for (const f of ['brain.js', 'anna.js', 'notify.js', 'l7.js', 'extras.js', 'mockup.js', 'anycubic.js', 'studio.js', 'bambu.js', 'cams.js', 'kaspi.js', 'bot.js', '.env']) {
     watchFile(join(DIR, f), { interval: 5000 }, (cur, prev) => {
       if (cur.mtimeMs !== prev.mtimeMs) { log('Файл ' + f + ' изменился, перезапускаюсь'); process.exit(0); }
     });

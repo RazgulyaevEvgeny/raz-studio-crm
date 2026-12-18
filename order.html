@@ -135,6 +135,36 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:poin
 .tot span{font:600 15px var(--f)}
 .tot b{font:800 20px var(--f);letter-spacing:-.02em}
 
+/* оплата через Kaspi: клиент вводит номер, бот на ПК выставляет счёт в Kaspi Pay и сам отмечает оплату */
+.kp{margin-top:14px}
+.kp-btn{width:100%;display:flex;align-items:center;justify-content:center;gap:10px;min-height:54px;border-radius:16px;background:#f14635;color:#fff;font:700 16px var(--f);box-shadow:0 10px 24px -14px #f14635}
+.kp-btn:active{transform:scale(.98)}
+.kp-btn:disabled{opacity:.6}
+.kp-btn svg{width:22px;height:22px;flex:none}
+.kp-form{background:var(--soft);border-radius:16px;padding:14px}
+.kp-form label{display:block;font:600 14px var(--f);margin-bottom:8px}
+.kp-ph{display:flex;align-items:center;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:0 12px;min-height:52px}
+.kp-ph:focus-within{border-color:#f14635}
+.kp-ph span{font:600 17px var(--f);color:var(--muted);margin-right:6px}
+.kp-ph input{flex:1;min-width:0;border:0;outline:0;background:none;font:600 17px var(--f);color:var(--ink);letter-spacing:.02em}
+.kp-hint{margin:8px 0 12px;font-size:13px;color:var(--muted);line-height:1.4}
+.kp-err{margin:-4px 0 10px;font-size:13px;color:var(--bad);font-weight:600}
+.kp-x{display:block;margin:10px auto 0;color:var(--muted);font:600 14px var(--f);padding:6px}
+.kp-st{display:flex;gap:12px;align-items:flex-start;background:var(--soft);border-radius:16px;padding:14px}
+.kp-st b{display:block;font:700 15.5px/1.3 var(--f)}
+.kp-st small{display:block;margin-top:3px;font-size:13.5px;color:var(--muted);line-height:1.4}
+.kp-st .ic{width:36px;height:36px;border-radius:50%;flex:none;display:grid;place-items:center;background:#fde6e3;color:#f14635}
+.kp-st .ic svg{width:20px;height:20px}
+.kp-st.ok{background:var(--ok-soft)}.kp-st.ok .ic{background:#fff;color:var(--ok)}
+.kp-st.bad .ic{background:var(--bad-soft);color:var(--bad)}
+.kp-spin{width:20px;height:20px;border-radius:50%;border:3px solid #f8b7af;border-top-color:#f14635;animation:kps .8s linear infinite}
+@keyframes kps{to{transform:rotate(360deg)}}
+.kp-steps{margin:10px 0 0;padding-left:18px;font-size:13.5px;color:var(--ink);line-height:1.5}
+.kp-again{margin-top:10px;font:600 14px var(--f);color:#d23a2a;padding:4px 0}
+.kp-qr{display:block;width:180px;height:180px;margin:10px 0 0;background:#fff;border-radius:12px;padding:6px}
+.kp-qr svg{width:100%;height:100%}
+.kp-note{margin:10px 0 0;font-size:12.5px;color:var(--muted);text-align:center}
+
 /* история */
 .hist{list-style:none;margin:0;padding:0}
 .h{display:grid;grid-template-columns:14px 1fr auto;gap:12px;align-items:center;padding:7px 0;position:relative}
@@ -331,6 +361,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;margin-top:18px}
         '<div class="rows"><div class="r"><span>Сумма заказа</span><b>'+money(total)+'</b></div><div class="r"><span>Оплачено</span><b>'+money(paid)+'</b></div></div>';
     }
     $('pay').innerHTML=p;
+    renderKaspi(o,total,rest,cancel);
     // состав
     $('h-items-n').textContent=items.length?items.length+' '+plural(items.length,'позиция','позиции','позиций'):'';
     $('items').hidden=!items.length;
@@ -352,6 +383,77 @@ footer{text-align:center;color:var(--muted);font-size:12px;margin-top:18px}
     var on=openNow();$('open').className='open'+(on.on?' on':'');$('open').textContent=on.t;
     $('wa').href='https://wa.me/'+PHONE+'?text='+encodeURIComponent('Здравствуйте! Пишу по заказу № '+num+'.');
     $('loading').hidden=true;$('missing').hidden=true;$('main').hidden=false;
+  }
+
+
+  /* ── Оплата через Kaspi ──
+     Клиент жмёт «Оплатить в Kaspi» → заявка в Realtime Database sig/kpreq/<ключ> = {at, n}. Бот на ПК (whatsapp-bot/kaspi.js)
+     делает платёжную ссылку Kaspi на «Осталось оплатить» и кладёт ответ в kp/<ключ> = {st:'link'|'paid'|'fail'|'expired', link, amt, exp, why, n, at}.
+     Оплату бот сам записывает в заказ. Кнопка видна, только если бот недавно отметился в kp/kaspi-status-… (кассир подключён). */
+  var KP_LOGO='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="M2.5 10h19M6.5 15h4"/></svg>';
+  var kpLocal=null,kpGo='',kpState=null,kpAsked=false,kpOn=false;
+  // бот отмечается раз в 20 минут; нет свежей отметки (компьютер выключен, кассир не подключён) — кнопку не показываем
+  function kpCheck(){return fetch(RTDB+'/kp/kaspi-status-0000000000000.json',{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(v){var on=!!(v&&v.on&&Date.now()-(+v.at||0)<36e5);if(on!==kpOn){kpOn=on;if(cur)render(cur)}return on}).catch(function(){return kpOn})}
+  function kpQr(el,text){
+    function draw(){var q=qrcode(0,'M');q.addData(text);q.make();el.innerHTML=q.createSvgTag({cellSize:5,margin:2,scalable:true})}
+    if(window.qrcode)return draw();
+    var sc=document.createElement('script');sc.src='https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js';sc.onload=draw;document.head.appendChild(sc);
+  }
+  // ответ бота лежит в kp/<ключ>: {st:'link'|'paid'|'fail'|'expired', link, amt, exp, why, at}
+  function kpFetch(){return fetch(RTDB+'/kp/'+encodeURIComponent(token())+'.json',{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).catch(function(){return null})}
+  function kpApply(v){if(!cur)return;var a=JSON.stringify(v),b=JSON.stringify(kpState);if(a===b)return;kpState=v;kpLocal=null;
+    if(v&&v.st==='paid')load(false);render(cur)}
+  function kpWatch(nonce){
+    clearInterval(kpWatch.t);var n=0;
+    kpWatch.t=setInterval(function(){
+      if(++n>300){clearInterval(kpWatch.t);return} // 10 минут
+      if(n===15&&kpLocal&&kpLocal.st==='wait'&&cur){kpLocal={st:'fail',why:'Оплата через Kaspi сейчас не отвечает. Попробуйте ещё раз чуть позже или напишите нам в WhatsApp.'};render(cur)} // бот молчит 30 секунд
+      kpFetch().then(function(v){
+        if(!v||(nonce&&v.n!==nonce))return; // ждём ответ именно на эту заявку
+        kpApply(v);
+        if(v.st==='paid'||v.st==='fail'||v.st==='expired')clearInterval(kpWatch.t);
+      });
+    },2e3);
+  }
+  function kpReq(body){
+    kpAsked=true;var nonce=Math.random().toString(36).slice(2,10);
+    var total=cur.total!=null?+cur.total:0,rest=Math.max(0,total-(+cur.paid||0)),at=Date.now();
+    kpLocal={st:'wait',mode:'link',amt:rest,at:at};renderKaspi(cur,total,rest,false);
+    fetch(RTDB+'/sig/kpreq/'+encodeURIComponent(token())+'.json',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({at:{'.sv':'timestamp'},n:nonce})})
+      .then(function(r){if(!r.ok)throw new Error(r.status)})
+      .catch(function(){kpLocal={st:'fail',at:at,why:'Нет связи. Попробуйте ещё раз или напишите нам в WhatsApp.'};renderKaspi(cur,total,rest,false)});
+    // пока ждём ссылку и оплату, проверяем ответ бота каждые 2 секунды (Realtime Database: квоту Firestore не тратит)
+    kpWatch(nonce);
+  }
+  function renderKaspi(o,total,rest,cancel){
+    var box=$('kp');if(!box){box=document.createElement('div');box.id='kp';box.className='kp';$('pay').after(box)}
+    var k=kpState,st=k&&k.st;
+    if(kpLocal)st=kpLocal.st,k=kpLocal; // заявка ушла, бот ещё не ответил
+    var h='';
+    if(total==null||cancel||o.st==='done'){box.hidden=true;return}
+    if(rest<=0){
+      if(k&&st==='paid')h='<div class="kp-st ok"><span class="ic">'+CHECK+'</span><span><b>Оплачено через Kaspi</b><small>'+money(k.amt)+(k.at?', '+stamp(k.at):'')+'. Спасибо!</small></span></div>';
+      box.hidden=!h;box.innerHTML=h;return;
+    }
+    var mob=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+    if(st==='wait')h='<div class="kp-st"><span class="ic"><i class="kp-spin"></i></span><span><b>Готовим оплату в Kaspi…</b><small>Пара секунд, сейчас откроется приложение Kaspi.kz. Страницу можно не закрывать.</small></span></div>';
+    else if(st==='link'&&k.exp&&Date.now()>k.exp)st='expired';
+    if(st==='link'){
+      h='<div class="kp-st"><span class="ic">'+KP_LOGO+'</span><span><b>Оплата '+money(k.amt)+' готова</b>'+
+        (mob?'<small>Если приложение Kaspi.kz не открылось само, нажмите кнопку ниже.</small>':'<small>Наведите камеру телефона или сканер в приложении Kaspi.kz на QR-код.</small><span class="kp-qr" id="kp-qr" aria-label="QR-код для оплаты в Kaspi"></span>')+
+        '<small style="margin-top:8px">Как только оплата пройдёт, здесь появится «Оплачено».</small></span></div>'+
+        (mob?'<a class="kp-btn" style="margin-top:10px" href="'+esc(k.link)+'">'+KP_LOGO+'Открыть Kaspi и оплатить</a>':'')+
+        '<button type="button" class="kp-x" id="kp-again">Ссылка не работает? Получить новую</button>';
+      if(mob&&k.link&&kpAsked&&kpGo!==k.link){kpGo=k.link;setTimeout(function(){location.href=k.link},300)}
+    }
+    else if(st==='paid'&&rest>0)st=null; // оплатили часть, потом сумма заказа выросла — снова показываем кнопку
+    if(st==='fail'||st==='expired')h='<div class="kp-st bad"><span class="ic">!</span><span><b>'+(st==='expired'?'Ссылка на оплату устарела':'Не получилось подготовить оплату')+'</b><small>'+esc(k.why||(st==='expired'?'Она действует несколько минут. Получите новую, это бесплатно.':'Попробуйте ещё раз или напишите нам в WhatsApp.'))+'</small>'+
+      '<button type="button" class="kp-again" id="kp-again">Попробовать ещё раз</button></span></div>';
+    if(!h&&!kpOn){box.hidden=true;return}
+    if(!h)h='<button type="button" class="kp-btn" id="kp-go">'+KP_LOGO+'Оплатить в Kaspi · '+money(rest)+'</button>'+
+      '<p class="kp-note">Откроется приложение Kaspi.kz, сумма уже будет указана</p>';
+    box.hidden=false;box.innerHTML=h;
+    var q=$('kp-qr');if(q&&k&&k.link)kpQr(q,k.link);
   }
 
   function missing(text,head){
@@ -394,11 +496,15 @@ footer{text-align:center;color:var(--muted);font-size:12px;margin-top:18px}
         var s=JSON.stringify(o);
         if(s===last){var n=new Date();$('live').textContent='Обновлено в '+String(n.getHours()).padStart(2,'0')+':'+String(n.getMinutes()).padStart(2,'0')+', страница обновляется сама';return}
         last=s;render(o);
+        if(first)kpCheck().then(function(on){if(on&&/[?&]pay=1/.test(location.search)&&!kpAsked&&cur&&cur.total!=null&&(+cur.total-(+cur.paid||0))>0&&cur.st!=='cancel'&&cur.st!=='done'){var el=$('kp');if(el)el.scrollIntoView({block:'center'});kpReq({mode:'link'})}});
+        if(first)kpFetch().then(function(v){if(v&&((v.st==='link'&&v.exp>Date.now())||v.st==='paid')){kpApply(v);if(v.st==='link')kpWatch('')}});
       })
       .catch(function(){if(first)missing('Не получилось загрузить заказ. Страница попробует ещё раз сама, а если торопитесь, напишите нам в WhatsApp: менеджер подскажет статус.','Заказ временно недоступен')});
   }
   $('wa').href='https://wa.me/'+PHONE;
   document.addEventListener('click',function(e){
+    if(e.target.closest('#kp-go')&&cur){kpReq({mode:'link'});return}
+    if(e.target.closest('#kp-again')&&cur){kpGo='';kpState=null;kpReq({mode:'link'});return}
     if(e.target.closest('#copy-num')&&cur)copy(cur.num,'Номер заказа скопирован');
   });
   $('share').onclick=function(){
@@ -407,6 +513,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;margin-top:18px}
   };
   load(true);
   setInterval(function(){if(!document.hidden)load(false)},60e3);
+  setInterval(function(){if(!document.hidden)kpCheck()},5*60e3);
   document.addEventListener('visibilitychange',function(){if(!document.hidden)load(false)});
   window.addEventListener('hashchange',function(){last='';load(true)});
 })();

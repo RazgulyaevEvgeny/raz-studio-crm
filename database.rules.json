@@ -6,7 +6,19 @@
       ".read": "auth != null && (auth.token.email == 'design.onegin@gmail.com' || auth.token.email == 'raz.brandstudio@gmail.com' || auth.token.email == 'bot@raz.kz')",
       ".write": "auth != null && (auth.token.email == 'design.onegin@gmail.com' || auth.token.email == 'raz.brandstudio@gmail.com' || auth.token.email == 'bot@raz.kz')",
       "annaQ": { ".indexOn": ["at", "status"] },
-      "outbox": { ".indexOn": ["at"] }
+      "outbox": { ".indexOn": ["at"] },
+      "kpreq": {
+        "$key": {
+          ".write": "$key.length >= 24 && root.child('pub').child($key).exists() && (!data.exists() || newData.val() == null || now - data.child('at').val() > 5000)",
+          ".validate": "newData.hasChildren(['at']) && newData.child('at').val() == now"
+        }
+      }
+    },
+    "kp": {
+      "$key": {
+        ".read": "$key.length >= 24",
+        ".write": "auth != null && (auth.token.email == 'design.onegin@gmail.com' || auth.token.email == 'raz.brandstudio@gmail.com' || auth.token.email == 'bot@raz.kz')"
+      }
     },
     "pub": {
       "$key": {
