@@ -6,6 +6,7 @@ import { randomBytes } from 'node:crypto';
 import { startRtdb, movedPath, RTDB_URL } from './rtdb.js';
 import Anthropic from '@anthropic-ai/sdk';
 import { makeMockup, lastPhoto, describe as mockupText, ITEMS as MOCKUP_ITEMS, SIDES as MOCKUP_SIDES, SIZES as MOCKUP_SIZES } from './mockup.js';
+import { kaspiReady } from './kaspi.js';
 
 // Правило Евгения 01.12: Аня НЕ делает визуализации (мокапы) логотипа на изделии и не предлагает их.
 // Вопросы про визуализацию/макет передаёт менеджеру. Вернуть: поставить true.
@@ -33,6 +34,10 @@ const NOTICES = {
 };
 // Страница заказа для клиента на сайте учёта (order.html), ключ после # — длинный случайный
 export const ORDER_PAGE = 'https://razgulyaevevgeny.github.io/raz-studio-crm/order.html#';
+// Та же страница, но сразу запускает оплату через Kaspi (kaspi.js). Аня добавляет её к ссылке на заказ, если есть что оплатить
+// и кассир Kaspi подключён (просьба Евгения 18.12)
+const PAY_PAGE = 'https://razgulyaevevgeny.github.io/raz-studio-crm/order.html?pay=1#';
+const PAY_LINE = '\n\nОплатить {rest} через Kaspi можно здесь:\n{payLink}';
 // Здороваемся и представляемся, только если с клиентом ещё не переписывались (за GREET_GAP); иначе пишем сразу по делу
 const NOTICE_HELLO = 'Здравствуйте, {client}! '; // кто пишет, видно по подписи под сообщением (bot.js, SIGN)
 const NOTICE_AGAIN = '{client}, ';
@@ -303,6 +308,12 @@ export async function prepareNotice(fs, orderId, event) {
   // «Согласование» — всегда здороваемся; ссылка по кнопке — никогда не здороваемся, только имя
   const hello = kind === 'agree' ? true : kind === 'link' ? false : !talked;
   const lead = view.client ? (hello ? NOTICE_HELLO : NOTICE_AGAIN) : (hello ? NOTICE_HELLO.replace(', {client}', '') : '');
+  const rest = Math.round((+o.price || 0) - (+o.paid || 0));
+  if (link && +o.price > 0 && rest > 0 && kaspiReady()) {
+    tpl += PAY_LINE;
+    view.rest = Math.round(rest).toLocaleString('ru-RU').replace(/\s/g, ' ') + ' ₸';
+    view.payLink = link.replace(ORDER_PAGE, PAY_PAGE);
+  }
   const body = lead === NOTICE_AGAIN ? tpl.charAt(0).toLowerCase() + tpl.slice(1) : tpl;
   const text = (lead + body).replace(/\{(\w+)\}/g, (_, k) => view[k] ?? '');
   return { text, phone, key, sent };
