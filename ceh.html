@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta name="ceh-build" content="20261129193000">
+<meta name="ceh-build" content="20261218170000">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>/* в приложении «Цех» страница раскладывается сразу на 1920 точек, приставка масштабирует её сама */
 if (window.RazApp) document.querySelector('meta[name=viewport]').setAttribute('content', 'width=1920, initial-scale=' + (screen.width ? Math.min(1, screen.width / 1920) : 0.5));</script>
@@ -534,15 +534,41 @@ window.razNow = function(t){ if (!t) return; S.now = t; drawMusic();
 function setPath(obj, path, val){ var p = path.split('/').filter(Boolean); if (!p.length) return val; obj = obj || {}; var o = obj;
   for (var i = 0; i < p.length - 1; i++) { if (!o[p[i]] || typeof o[p[i]] !== 'object') o[p[i]] = {}; o = o[p[i]]; }
   if (val === null) delete o[p[p.length - 1]]; else o[p[p.length - 1]] = val; return obj; }
+/* Поток из базы. Раньше экран склеивал присланные кусочки изменений сам — при обрыве связи или пропущенном
+   кусочке данные застывали или собирались неправильно. Теперь событие из базы — только сигнал «здесь изменилось»:
+   изменившийся раздел (d, music, now…) сразу перечитывается из базы целиком. Плюс сторож: если поток молчит дольше
+   90 секунд (база шлёт «я жив» каждые 30), переподключаемся; и раз в 3 минуты всё перечитывается на всякий случай. */
 function stream(path, on){
-  var url = DB + '/pub/' + path + '.json', root = null, es = null, poll = 0;
+  var url = DB + '/pub/' + path, root = null, es = null, last = Date.now(), dead = false, seq = 0, tm = {};
   var apply = function(){ on(root || {}); };
-  try { es = new EventSource(url);
-    es.addEventListener('put', function(e){ try { var m = JSON.parse(e.data); root = m.path === '/' ? m.data : setPath(root, m.path, m.data); apply(); } catch (x) {} });
-    es.addEventListener('patch', function(e){ try { var m = JSON.parse(e.data); for (var k in m.data) root = setPath(root, (m.path === '/' ? '' : m.path) + '/' + k, m.data[k]); apply(); } catch (x) {} });
-    es.onerror = function(){ log('поток ' + path.slice(0, 6) + '…: переподключение'); };
-  } catch (e) { poll = setInterval(function(){ fetch(url).then(function(r){ return r.json(); }).then(function(x){ root = x; apply(); }).catch(function(){}); }, 60000); }
-  return { close: function(){ if (es) es.close(); clearInterval(poll); } };
+  var get = function(seg){   // seg — раздел ('d', 'music', 'now') или '' — всё целиком
+    var my = ++seq;
+    return fetch(url + (seg ? '/' + seg : '') + '.json?t=' + Date.now(), { cache: 'no-store' }).then(function(r){ if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+      .then(function(x){ if (dead) return; if (!seg) { if (my !== seq) return; root = x || {}; } else { root = root || {}; if (x === null) delete root[seg]; else root[seg] = x; } apply(); })
+      .catch(function(e){ log('база ' + (seg || 'всё') + ': ' + e.message); });
+  };
+  var soon = function(seg){ clearTimeout(tm[seg]); tm[seg] = setTimeout(function(){ get(seg); }, 300); };
+  var onEv = function(e){ last = Date.now(); try { var m = JSON.parse(e.data);
+      if (!m) return; var seg = String(m.path || '/').split('/')[1] || '';
+      if (!seg && e.type === 'put') { root = m.data || {}; apply(); }   // полный снимок — ему можно верить как есть
+      else soon(seg); } catch (x) {} };
+  var open = function(){
+    if (es) try { es.close(); } catch (x) {}
+    try { es = new EventSource(url + '.json');
+      es.addEventListener('put', onEv); es.addEventListener('patch', onEv);
+      es.addEventListener('keep-alive', function(){ last = Date.now(); });
+      es.addEventListener('cancel', function(){ log('поток: отменён базой — переподключаюсь'); setTimeout(open, 3000); });
+      es.addEventListener('auth_revoked', function(){ setTimeout(open, 3000); });
+      es.onerror = function(){ log('поток ' + path.slice(0, 6) + '…: переподключение'); };
+    } catch (e) { es = null; }
+    last = Date.now();
+  };
+  open(); get('');
+  var wd = setInterval(function(){ if (Date.now() - last > 90000) { log('поток молчал ' + Math.round((Date.now() - last) / 1000) + ' с — переподключаюсь'); open(); get(''); } }, 20000);
+  var poll = setInterval(function(){ get(''); }, 180000);
+  var onl = function(){ open(); get(''); };
+  window.addEventListener('online', onl);
+  return { close: function(){ dead = true; if (es) es.close(); clearInterval(wd); clearInterval(poll); window.removeEventListener('online', onl); } };
 }
 var wStream = null, wKey = '';
 function start(){
