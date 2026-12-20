@@ -1,0 +1,17 @@
+{
+  "id": "./sklad.html",
+  "name": "Склад студии Разгуляев",
+  "short_name": "Склад",
+  "description": "Остатки, приход по чеку с камеры, списание и инвентаризация",
+  "lang": "ru",
+  "start_url": "./sklad.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f2f2f7",
+  "theme_color": "#007aff",
+  "icons": [
+    { "src": "sklad-180.png?v=1", "sizes": "180x180", "type": "image/png", "purpose": "any" },
+    { "src": "sklad-192.png?v=1", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "sklad-512.png?v=1", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
