@@ -121,6 +121,18 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:poin
 
 /* позиции */
 .items{list-style:none;margin:0;padding:0}
+/* согласованный макет (20.12): превью из учёта, лежат в pub/<ключ макета> */
+.mk{display:grid;grid-template-columns:1fr;gap:10px}
+.mk.two{grid-template-columns:1fr 1fr}
+.mk button{border:0;padding:0;background:var(--bg,#f2f3f7);border-radius:16px;overflow:hidden;cursor:zoom-in;display:flex;flex-direction:column;text-align:left;font:inherit;color:inherit}
+.mk img{display:block;width:100%;height:auto;max-height:520px;object-fit:contain;background:#fff}
+.mk .ph{aspect-ratio:4/3;width:100%;background:linear-gradient(90deg,#eceef4,#f6f7fa,#eceef4);background-size:200% 100%;animation:mksh 1.2s linear infinite}
+@keyframes mksh{to{background-position:-200% 0}}
+.mk span{padding:8px 12px;font-size:13px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mk-note{margin:10px 0 0;font-size:12.5px;color:var(--muted)}
+.mkz{position:fixed;inset:0;z-index:60;background:rgba(10,11,20,.92);display:flex;align-items:center;justify-content:center;padding:16px;cursor:zoom-out}
+.mkz img{max-width:100%;max-height:100%;object-fit:contain;border-radius:8px;background:#fff}
+.mkz b{position:absolute;top:14px;right:16px;color:#fff;font:600 28px/1 system-ui}
 .it{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:12px 0;border-top:1px solid var(--line)}
 .it:first-child{border-top:0;padding-top:0}
 .it-n{font:500 15px/1.35 var(--fb);overflow-wrap:anywhere}
@@ -254,6 +266,12 @@ footer{text-align:center;color:var(--muted);font-size:12px;margin-top:18px}
       <div class="tot" id="tot" hidden></div>
     </section>
 
+    <section class="sec" aria-labelledby="h-mk" id="mk-sec" hidden>
+      <h2 id="h-mk">Согласованный макет <small id="h-mk-n"></small></h2>
+      <div class="mk" id="mk"></div>
+      <p class="mk-note">Нажмите на макет, чтобы рассмотреть его ближе.</p>
+    </section>
+
     <section class="sec" aria-labelledby="h-hist" id="hist-sec">
       <h2 id="h-hist">История</h2>
       <ol class="hist" id="hist"></ol>
@@ -385,6 +403,8 @@ footer{text-align:center;color:var(--muted);font-size:12px;margin-top:18px}
     var desc=items.length?'':(o.desc||'Состав заказа уточняет менеджер.');
     $('desc').hidden=!desc;$('desc').textContent=desc;
     $('tot').hidden=!items.length||total==null;$('tot').innerHTML='<span>Итого</span><b>'+money(total)+'</b>';
+    // согласованный макет
+    renderMk(o.mk||[]);
     // история
     var hs=STEPS.concat([['cancel','Отменён']]).filter(function(s){return at[s[0]]}).sort(function(a,b){return at[a[0]]-at[b[0]]});
     $('hist-sec').hidden=!hs.length;
@@ -395,6 +415,27 @@ footer{text-align:center;color:var(--muted);font-size:12px;margin-top:18px}
     $('loading').hidden=true;$('missing').hidden=true;$('main').hidden=false;
   }
 
+
+  /* ── Согласованный макет: картинки берём по отдельным ключам pub/<k>, один раз за открытие страницы ── */
+  var mkImg={};
+  function renderMk(L){
+    L=(L||[]).filter(function(m){return m&&m.k&&String(m.k).length>=24});
+    $('mk-sec').hidden=!L.length;if(!L.length)return;
+    $('h-mk-n').textContent=L.length>1?L.length+' '+plural(L.length,'файл','файла','файлов'):'';
+    var box=$('mk');box.className='mk'+(L.length>1&&innerWidth>560?' two':'');
+    box.innerHTML=L.map(function(m){var u=mkImg[m.k];return '<button type="button" data-mk="'+esc(m.k)+'" aria-label="Открыть макет '+esc(m.n||'')+'">'+(u?'<img alt="'+esc(m.n||'Макет')+'" src="'+esc(u)+'">':'<i class="ph"></i>')+(m.n?'<span>'+esc(m.n)+'</span>':'')+'</button>'}).join('');
+    L.forEach(function(m){if(mkImg[m.k]!==undefined)return;mkImg[m.k]='';
+      fetch(RTDB+'/pub/'+encodeURIComponent(m.k)+'.json').then(function(r){return r.ok?r.json():null}).then(function(v){
+        if(!v||!/^data:image\//.test(v.img||''))return;mkImg[m.k]=v.img;var b=box.querySelector('[data-mk="'+m.k+'"]');if(b){var ph=b.querySelector('.ph');if(ph){var im=new Image();im.alt=m.n||'Макет';im.src=v.img;ph.replaceWith(im)}}
+      }).catch(function(){delete mkImg[m.k]});
+    });
+  }
+  document.addEventListener('click',function(e){
+    var b=e.target.closest('[data-mk]');if(b){var u=mkImg[b.dataset.mk];if(!u)return;var z=document.createElement('div');z.className='mkz';z.setAttribute('role','dialog');z.setAttribute('aria-label','Макет');
+      var im=new Image();im.src=u;im.alt='Макет';z.appendChild(im);var x=document.createElement('b');x.textContent='×';z.appendChild(x);document.body.appendChild(z);return}
+    var zz=e.target.closest('.mkz');if(zz)zz.remove();
+  });
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){var z=document.querySelector('.mkz');if(z)z.remove()}});
 
   /* ── Оплата через Kaspi ──
      Клиент жмёт «Оплатить в Kaspi» → заявка в Realtime Database sig/kpreq/<ключ> = {at, n}. Бот на ПК (whatsapp-bot/kaspi.js)

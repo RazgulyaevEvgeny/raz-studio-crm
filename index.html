@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#e6edff">
 <script>try{if(localStorage.getItem('raz.theme')==='dark'){document.documentElement.classList.add('dark');document.querySelector('meta[name=theme-color]').content='#0a0f25'}}catch(_){}</script>
 <meta name="robots" content="noindex,nofollow">
-<meta name="app-build" content="20261218150000">
+<meta name="app-build" content="20261220150000">
 <link rel="icon" href="favicon.ico?v=3" sizes="48x48">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=3">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=3">
@@ -237,7 +237,7 @@
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 <script src="firebase-config.js?v=20261028"></script>
-<script src="firebase-bridge.js?v=20261111190000"></script>
+<script src="firebase-bridge.js?v=20261220150000"></script>
 </head>
 <body>
 <title>Заказы RAZ Brand Studio</title>
@@ -675,6 +675,25 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
 .oi-form{display:flex;flex-direction:column;gap:8px;background:var(--tile);border-radius:16px;padding:12px}
 .oi-form[hidden]{display:none}
 .oi-step{font:600 12.5px var(--f);color:var(--muted);margin:2px 2px 0}
+/* 20.12: категория после выбора сворачивается в метку, «+» — своя категория, «+ Добавить ещё позицию» */
+.oc-line{display:flex;flex-direction:column;gap:8px}
+.oc-row{display:flex;gap:6px;align-items:center}.oc-row .mq{flex:1;min-width:0}
+.oc-plus{flex:none;width:44px;height:44px;border-radius:12px;border:0;background:var(--paper);color:var(--blue);font:600 24px/1 var(--f);cursor:pointer;display:grid;place-items:center}
+.oc-plus:hover,.oc-plus[aria-expanded="true"]{background:color-mix(in srgb,var(--blue) 12%,var(--paper))}
+.oc-new{display:flex;gap:6px;align-items:center}.oc-new[hidden]{display:none}
+.oc-new input{flex:1;min-width:0;border:0;background:var(--paper);border-radius:12px;min-height:44px;padding:0 12px;font:inherit;color:var(--ink)}
+.oi-form.cat-on .oc-line{flex-direction:row;align-items:center;gap:10px}
+.oi-form.cat-on .oc-line .oi-step{margin:0}
+.oi-form.cat-on .oc-row{flex:0 1 auto;min-width:0}
+.oi-form.cat-on #oc-w{background:none;min-height:0;padding:0;box-shadow:none}
+.oi-form.cat-on #oc-w .mq-i,.oi-form.cat-on #oc-w input,.oi-form.cat-on #oc-w .mq-chev,.oi-form.cat-on .oc-plus{display:none}
+.oi-form.cat-on #oc-w .mq-tag{max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.oi-more{display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;border:0;border-radius:14px;background:color-mix(in srgb,var(--blue) 10%,var(--paper));color:var(--blue);font:600 14.5px var(--f);cursor:pointer;width:100%}
+.oi-more b{font:600 20px/1 var(--f)}
+.oi-more:hover{background:color-mix(in srgb,var(--blue) 16%,var(--paper))}
+.oi-more[hidden]{display:none}
+.ofg-pub{margin:0;color:var(--ok)}
+.file .fv .xt{font:800 13px var(--f)}
 .oi-form .svc-pick button{background:var(--paper)}
 .oi-form .svc-pick button[aria-pressed="true"]{background:var(--blue);color:#fff}
 .mq{display:flex;align-items:center;gap:6px;background:var(--paper);border-radius:12px;min-height:44px;padding:0 12px;cursor:text}
@@ -2549,8 +2568,9 @@ details.dsec[open]>summary::after{transform:rotate(-135deg);margin-top:4px}
         <div class="oi-conv" id="oi-conv" hidden></div>
         <div class="oitems" id="oi-list" aria-labelledby="oi-lb"></div>
         <div class="oi-form" id="oi-form">
-        <label class="oi-step" for="oc-q">1. Категория</label>
-        <div class="mq" id="oc-w"><svg class="mq-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><span class="mq-tag" id="oc-tag" hidden></span><input id="oc-q" autocomplete="off" placeholder="Найти категорию: вин, dtf, суб…" role="combobox" aria-expanded="false" aria-controls="oc-m"><span class="mq-chev" aria-hidden="true">▾</span></div>
+        <div class="oc-line"><label class="oi-step" for="oc-q">1. Категория</label>
+        <div class="oc-row"><div class="mq" id="oc-w"><svg class="mq-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><span class="mq-tag" id="oc-tag" hidden></span><input id="oc-q" autocomplete="off" placeholder="Найти категорию: вин, dtf, суб…" role="combobox" aria-expanded="false" aria-controls="oc-m"><span class="mq-chev" aria-hidden="true">▾</span></div><button class="oc-plus" type="button" id="oc-add" aria-label="Добавить свою категорию" title="Своя категория" aria-expanded="false">+</button></div></div>
+        <div class="oc-new" id="oc-new" hidden><input id="oc-new-in" maxlength="40" autocomplete="off" placeholder="Название своей категории, например: Гравировка" aria-label="Название своей категории"><button class="btn primary sm" type="button" id="oc-new-ok">Добавить</button></div>
         <div class="mq-menu" id="oc-m" role="listbox" hidden></div>
         <label class="oi-step" for="oi-name">2. Позиция</label>
         <div class="oi-add" id="oi-add">
@@ -2565,6 +2585,7 @@ details.dsec[open]>summary::after{transform:rotate(-135deg);margin-top:4px}
         <div class="oi-sub" id="oi-on" hidden></div>
         <div class="oi-sub" id="oi-use" hidden></div>
         </div>
+        <button class="oi-more" type="button" id="oi-more" hidden><b>+</b> Добавить ещё позицию</button>
         <span class="hint" id="oi-hint" hidden></span>
         <div class="oi-tot" id="oi-tot" hidden></div>
         <div id="oi-stw" hidden></div>
@@ -2588,10 +2609,9 @@ details.dsec[open]>summary::after{transform:rotate(-135deg);margin-top:4px}
       <div class="pub-row" id="lb-row" hidden><span>Этикетка на упаковку, 54×40 мм</span><span class="pub-a"><button class="linkbtn" type="button" id="lb-open">Сделать этикетку</button></span></div>
       <div class="fld"><label for="f-notes">Заметки</label><textarea id="f-notes" placeholder="Макет согласован в WhatsApp, клиент заберёт сам и т.п."></textarea></div>
       <div class="ofiles" id="o-filebox">
-        <div class="ofg"><div class="ofg-h"><b>Макет</b><button class="attach sm" type="button" data-oattach="mockup" data-need-assets><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5l-8.6 8.6a5.5 5.5 0 0 1-7.8-7.8l8.6-8.6a3.7 3.7 0 0 1 5.2 5.2l-8.6 8.6a1.8 1.8 0 0 1-2.6-2.6l8-8"/></svg>Файл или фото</button></div><div class="files" id="o-files-mockup"></div><p class="hint ofg-empty" id="o-empty-mockup">Эскиз, исходник или фото от клиента.</p></div>
-        <div class="ofg"><div class="ofg-h"><b>Готовый макет</b><button class="attach sm" type="button" data-oattach="final" data-need-assets><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5l-8.6 8.6a5.5 5.5 0 0 1-7.8-7.8l8.6-8.6a3.7 3.7 0 0 1 5.2 5.2l-8.6 8.6a1.8 1.8 0 0 1-2.6-2.6l8-8"/></svg>Файл или фото</button></div><div class="files" id="o-files-final"></div><p class="hint ofg-empty" id="o-empty-final">Утверждённый вариант, который идёт в работу.</p></div>
+        <div class="ofg"><div class="ofg-h"><b>Макеты</b><button class="attach sm" type="button" data-oattach="mockup" data-need-assets><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5l-8.6 8.6a5.5 5.5 0 0 1-7.8-7.8l8.6-8.6a3.7 3.7 0 0 1 5.2 5.2l-8.6 8.6a1.8 1.8 0 0 1-2.6-2.6l8-8"/></svg>Добавить файл</button></div><div class="files" id="o-files-mockup"></div><p class="hint ofg-empty" id="o-empty-mockup">PNG, JPEG, PDF или AI (Illustrator). Картинки и PDF клиент увидит на странице заказа как согласованный макет.</p><p class="hint ofg-pub" id="o-pub-mockup" hidden></p></div>
         <div class="ofg" id="o-other-w" hidden><div class="ofg-h"><b>Другие файлы</b></div><div class="files" id="o-files-other"></div></div>
-        <span class="hint" data-need-assets>Фото, PDF до 700 КБ, STL и 3MF до 50 МБ</span>
+        <span class="hint" data-need-assets>Фото сжимаются сами. PDF, AI, STL и 3MF до 50 МБ.</span>
       </div>
       <div class="meta" id="f-meta"></div>
       <details class="hist" id="f-hist" hidden><summary>История изменений</summary><div id="f-hist-list"></div></details>
@@ -2902,7 +2922,7 @@ details.dsec[open]>summary::after{transform:rotate(-135deg);margin-top:4px}
 <div class="csback" id="cs-back" hidden></div>
 <div class="csmenu" id="cs-menu" hidden role="listbox"></div>
 <div class="dpick" id="dp" hidden role="dialog" aria-label="Выбор даты"></div>
-<input type="file" id="file-in" multiple accept="image/png,image/jpeg,image/gif,image/webp,application/pdf,.stl,.3mf,model/stl,model/3mf" hidden>
+<input type="file" id="file-in" multiple accept="image/png,image/jpeg,image/gif,image/webp,application/pdf,.pdf,.ai,application/postscript,application/illustrator,.stl,.3mf,model/stl,model/3mf" hidden>
 <div class="lbox" id="lb" hidden role="dialog" aria-label="Просмотр файла"><button class="x" type="button" id="lb-close" aria-label="Закрыть">×</button><div id="lb-body" style="display:contents"></div></div>
 
 <script>
@@ -3172,12 +3192,13 @@ function maskDM(el){el.addEventListener('input',()=>{el.dataset.iso='';let v=el.
 /* файлы */
 const ACCEPT=new Set(['image/png','image/jpeg','image/gif','image/webp','application/pdf','video/mp4','video/webm']);
 const is3dName=n=>/\.(stl|3mf)$/i.test(String(n||''));
-const okType=f=>ACCEPT.has(f.type)||is3dName(f.name);
-const maxSize=f=>is3dName(f.name)?50*1024*1024:20*1024*1024;
+const isAiName=n=>/\.ai$/i.test(String(n||''));
+const okType=f=>ACCEPT.has(f.type)||is3dName(f.name)||isAiName(f.name)||/\.pdf$/i.test(f.name||'');
+const maxSize=f=>is3dName(f.name)||isAiName(f.name)||f.type==='application/pdf'||/\.pdf$/i.test(f.name||'')?50*1024*1024:20*1024*1024;
 const ext3d=f=>{const m=String(f.name||'').match(/\.(stl|3mf)$/i);return m?m[1].toUpperCase():''};
 function fileErrMsg(e){
   const c=e&&e.code;
-  if(c==='too_large')return 'Файл слишком большой. Фото сжимаются сами, а PDF должен быть меньше 700 КБ. STL и 3MF можно до 50 МБ.';
+  if(c==='too_large')return 'Файл слишком большой. Фото сжимаются сами, PDF, AI, STL и 3MF можно до 50 МБ.';
   if(c==='unsupported_type')return 'Такой тип файла не поддерживается. Подойдут фото (JPG, PNG, WebP), PDF до 700 КБ, 3D-модели STL и 3MF до 50 МБ.';
   if(c==='quota_or_state')return 'Место в базе закончилось. Удалите старые файлы и попробуйте снова.';
   if(c==='rate_limited')return 'Слишком много загрузок подряд. Подождите минуту и попробуйте снова.';
@@ -3196,7 +3217,7 @@ async function uploadAll(list){
 }
 function fileTile(f,{rm,owner,src}={}){
   const url=src||f.url||('/_blob/'+f.id);const isImg=(f.type||'').startsWith('image/');
-  const label=(f.type||'').includes('pdf')?'PDF':(f.type||'').startsWith('video/')?'ВИДЕО':ext3d(f)||((f.type||'').startsWith('model/')?(f.type.split('/')[1]||'').toUpperCase():'')||'ФАЙЛ';
+  const label=isAiName(f.name)||(f.type||'').includes('illustrator')?'AI':(f.type||'').includes('pdf')?'PDF':(f.type||'').startsWith('video/')?'ВИДЕО':ext3d(f)||((f.type||'').startsWith('model/')?(f.type.split('/')[1]||'').toUpperCase():'')||'ФАЙЛ';
   /* удалить можно только из окна просмотра, чтобы не нажать случайно */
   return `<span class="file"><button class="fv" type="button" data-view="${esc(url)}" data-vtype="${esc(f.type)}" data-vname="${esc(f.name)}"${rm?` data-vrm="${esc(owner)}|${esc(f.id)}"`:''} aria-label="Открыть ${esc(f.name)}">${isImg?`<img src="${esc(url)}" alt="${esc(f.name)}" loading="lazy">`:label}</button></span>`;
 }
@@ -3213,6 +3234,7 @@ function openViewer(url,type,name,rm){
   else if(type.startsWith('video/'))h=`<video src="${esc(url)}" controls playsinline></video>`;
   else if(type.startsWith('model/')||is3dName(name)){const x=(is3dName(name)?name.split('.').pop():type.split('/')[1]||'').toUpperCase();
     h=`<div class="doc"><b style="font:800 20px var(--f)">${esc(x)}</b><span>${esc(name)}</span><span class="hint">3D-модель. Скачайте и откройте в слайсере (Bambu Studio, Orca, Cura).</span><a class="btn primary sm" href="${esc(url)}" download="${esc(name)}">Скачать ${esc(x)}</a></div>`}
+  else if(isAiName(name)||type.includes('illustrator'))h=`<div class="doc"><b style="font:800 20px var(--f)">AI</b><span>${esc(name)}</span><span class="hint">Файл Adobe Illustrator. Скачайте и откройте в Illustrator.</span><a class="btn primary sm" href="${esc(url)}" download="${esc(name)}">Скачать</a></div>`;
   else h=`<div class="doc"><b style="font:800 20px var(--f)">PDF</b><span>${esc(name)}</span><a class="btn primary sm" href="${esc(url)}" target="_blank" rel="noopener">Открыть PDF</a></div>`;
   lbRm=rm||null;
   $('lb-body').innerHTML=h+`<div class="cap">${esc(name)}</div>`+(lbRm?`<div class="lb-acts" id="lb-acts"></div>`:'');lbActs(false);$('lb').hidden=false;
@@ -4148,12 +4170,23 @@ const stBase=()=>stItems().filter(x=>x.kind==='base');
 const stCons=()=>stItems().filter(x=>x.kind!=='base');
 const prCand=(x,src)=>({name:x.name,price:x.calc?calcMin(x.calc):+x.price||0,unit:x.unit||'шт',src,pid:x.id,tiers:tiersOf(x),from:!!x.from||!!x.calc||!!x.calc3d,calc:x.calc||null,calc3d:x.calc3d||null});
 /* категория заказа для совместимости (бот, экран цеха, старые отчёты): главная по сумме позиций */
+/* 20.12: после добавления позиции форма прячется, снизу синяя «+ Добавить ещё позицию» */
+let oiFormOpen=false;
+function oiFormSync(){const show=canWrite&&(!edItems.length||oiFormOpen||!!oiEditId);$('oi-form').hidden=!show;$('oi-more').hidden=!canWrite||show}
+/* свои категории (кнопка «+» у категории): wa_anna/cats {list:[{id,label}]}, встают в общий список перед Kaspi */
+function applyCats(){const L=(fx.cats&&fx.cats.list)||[];L.forEach(c=>{if(!c||!c.id||SV[c.id])return;const x={id:c.id,label:String(c.label||'').slice(0,40),unit:'шт',own:true};const k=SERVICES.findIndex(s=>s.id==='kaspi');SERVICES.splice(k<0?SERVICES.length:k,0,x);SV[x.id]=x})}
+async function addOwnCat(){const el=$('oc-new-in'),label=el.value.trim().replace(/\s+/g,' ').slice(0,40);if(!label){el.focus();return}
+  const ex=SERVICES.find(x=>mqNorm(x.label)===mqNorm(label));
+  if(ex){$('oc-new').hidden=true;$('oc-add').setAttribute('aria-expanded','false');el.value='';setCat(ex.id);$('oi-name').focus();return}
+  const id='c'+Date.now().toString(36);
+  try{await fxSave('cats',cur=>({...cur,list:[...((cur&&cur.list)||[]),{id,label}]}))}catch(e){toast(handleWriteError(e));return}
+  applyCats();$('oc-new').hidden=true;$('oc-add').setAttribute('aria-expanded','false');el.value='';setCat(id);toast('Категория «'+label+'» добавлена');$('oi-name').focus()}
 function edService(){return edItems.length?mainCat(edItems):edK.length?'kaspi':(edOrig&&SV[edOrig.service]?edOrig.service:'other')}
 function renderSvcPick(){
   const tg=$('oc-tag'),sv=SV[edSvc];tg.hidden=!sv;if(sv)tg.innerHTML=esc(sv.label)+' <b aria-label="Убрать категорию">✕</b>';
   $('oc-q').placeholder=sv?'Сменить категорию':'Найти категорию: вин, dtf, суб…';
   $('custom-wrap').hidden=!(edOrig&&edOrig.customService&&!edItems.length);
-  $('oi-form').hidden=!canWrite;
+  $('oi-form').classList.toggle('cat-on',!!sv);oiFormSync();
   renderOiPos();renderOiOn();renderOiUse();
   if($('oi-p3d'))renderOiP3d();
 }
@@ -4253,10 +4286,12 @@ function setTab(t){
   if(!$('ed').hidden&&edScrollReset.has(t)){edScrollReset.delete(t);$('pane-'+t).scrollTop=0}
 }
 function renderOrderFiles(){
-  for(const k of ['mockup','final','other']){
-    const list=edFiles.filter(f=>(f.fk||'other')===k);
+  /* 20.12: «Макет» и «Готовый макет» объединены в один блок «Макеты» (старые файлы обоих видов показываются вместе) */
+  for(const k of ['mockup','other']){
+    const list=edFiles.filter(f=>k==='mockup'?MK_FK.has(f.fk):!MK_FK.has(f.fk));
     $('o-files-'+k).innerHTML=list.map(f=>fileTile(f,{rm:canWrite&&!!assets,owner:'o'})).join('');
-    if(k!=='other')$('o-empty-'+k).hidden=!!list.length;else $('o-other-w').hidden=!list.length;
+    if(k!=='other'){$('o-empty-'+k).hidden=!!list.length;const n=list.filter(f=>f.pv).length,pe=$('o-pub-mockup');pe.hidden=!n;if(n)pe.textContent=n===1?'✓ Этот макет клиент видит на странице заказа (картинки и PDF).':'✓ Клиент видит на странице заказа: '+n+' '+plural(n,'макет','макета','макетов')+' (картинки и PDF).'}
+    else $('o-other-w').hidden=!list.length;
   }
   document.querySelectorAll('[data-oattach]').forEach(b=>b.hidden=!(canWrite&&assets));
 }
@@ -4307,7 +4342,7 @@ function openEditor(id,preset={}){
   $('ed-save').textContent='Сохранить';edReq=id==='new'&&preset.req?preset.req:null;reqAskReject=false;renderReqBox();
   if(!o)return;
   $('ed-title').textContent=id==='new'?'Новый заказ':o.num?'Заказ № '+String(o.num).padStart(3,'0'):'Заказ из таблицы';
-  $('f-client').value=o.client||'';$('f-phone').value=o.phone||'';edSvc='';ocOpen=false;opOpen=false;$('oc-q').value='';
+  $('f-client').value=o.client||'';$('f-phone').value=o.phone||'';edSvc='';ocOpen=false;opOpen=false;$('oc-q').value='';oiFormOpen=false;$('oc-new').hidden=true;$('oc-add').setAttribute('aria-expanded','false');
   $('f-custom').value=o.customService||'';
   edExp=(o.expenses||[]).map(e=>({...e}));edFiles=(o.files||[]).map(f=>({...f}));edFilesOrig=edFiles.map(f=>f.id);askFile=null;
   $('e-title').value='';$('e-amount').value='';
@@ -5603,7 +5638,7 @@ function renderItems(){
   const cv=$('oi-conv');cv.hidden=!edConvFrom;if(edConvFrom)cv.innerHTML=`<span>Позиции из заявки разложены по моделям и цветам: можно отмечать, сколько сделано, удалять и добавлять позиции. Нажмите «Сохранить», чтобы оставить так.</span><button class="linkbtn" type="button" data-convundo>Вернуть как было</button>`;
   const t=$('oi-tot');t.hidden=!edItems.length;
   if(edItems.length)t.innerHTML=`<span>${edItems.length} ${plural(edItems.length,'позиция','позиции','позиций')}</span><span>Итого: <b>${money(itemsTotal(edItems))}</b></span>`;
-  $('oi-add').hidden=!canWrite;priceHint();
+  $('oi-add').hidden=!canWrite;oiFormSync();priceHint();
   const sw=$('oi-stw');if(sw){const h=fx.stock&&edItems.length?edShortHtml():'';sw.hidden=!h;sw.innerHTML=h}
   const dv=delivPrice(),db=$('oi-deliv');db.hidden=!canWrite||!dv||edItems.some(i=>i.pid===dv.id||/^доставка/i.test(i.name));if(dv)db.textContent='+ Доставка '+money(dv.price);
 }
@@ -5635,7 +5670,7 @@ function addItem(){
   const it={id:oiEditId||uid(),...keep,name:nm,price,qty,unit:$('oi-unit').textContent||'шт',cat:lkd?'base':edSvc&&edSvc!=='kaspi'?edSvc:guessCat(nm)||'other',...(use&&use.length?{use}:{}),...(on?{on}:{}),...(lkd?{link:lkd.link}:{}),...(cost!=null?{cost}:{}),...(oiPick?{pid:oiPick.pid}:{}),...(p3dOn?{p3d:{g:+oiP3d.g||0,h:+oiP3d.h||0,ppg:Math.round((+oiP3d.ppg||0)*100)/100,pl:oiP3d.pl||'',mk:+oiP3d.mk||0,hr:+oiP3d.hr||0,u:1}}:{}),...(oiCalc?{calc:{v:+oiCalc.v,m:+oiCalc.m,markup:+oiCalc.markup,...(+oiCalc.L&&+oiCalc.H?{L:+oiCalc.L,H:+oiCalc.H,N:+oiCalc.N||1}:{})}}:{})};
   const k=edItems.findIndex(x=>x.id===it.id);if(k>=0)edItems[k]=it;else edItems.push(it);
   if(!lkd)syncLinked(it);
-  oiClear();kSyncPrice(prev);renderItems();if(edTab==='cost')renderCost();$('oi-name').focus();return true;
+  oiFormOpen=false;oiClear();kSyncPrice(prev);renderItems();if(edTab==='cost')renderCost();if(!$('oi-form').hidden)$('oi-name').focus();return true;
 }
 /* нанесение на нашу вещь: рядом своя строка «Базовые вещи» с ценой вещи, она и списывается со склада */
 function syncLinked(it){
@@ -5851,8 +5886,8 @@ function renderDelete(confirming){
 function formData(){
   const num=v=>v===''?null:Math.max(0,+v);
   return {
-    client:$('f-client').value.trim(),phone:$('f-phone').value.trim(),service:edService(),
-    customService:edItems.length||edK.length?'':$('f-custom').value.trim(),
+    client:$('f-client').value.trim(),phone:$('f-phone').value.trim(),service:(SV[edService()]||{}).own?'other':edService(),
+    customService:(SV[edService()]||{}).own?SV[edService()].label:edItems.length||edK.length?'':$('f-custom').value.trim(),
     items:edItems.map(i=>({id:i.id,name:i.name,price:+i.price||0,qty:+i.qty||0,unit:i.unit||'шт',...(i.made!=null&&i.made!==''?{made:Math.max(0,+i.made||0)}:{}),...(i.top?{top:i.top}:{}),...(i.p3d?{p3d:i.p3d}:{}),...(i.cost!=null&&i.cost!==''?{cost:+i.cost}:{}),...(i.pid?{pid:i.pid}:{}),...(i.calc?{calc:i.calc}:{}),...(i.cat?{cat:i.cat}:{}),...(i.use&&i.use.length?{use:i.use}:{}),...(i.on?{on:i.on}:{}),...(i.link?{link:i.link}:{})})),
     unit:edItems.length?(edItems[0].unit||'шт'):(edOrig&&edOrig.unit||'шт'),
     expenses:edExp.map(e=>({id:e.id,title:e.title,amount:+e.amount||0})),files:edFiles,
@@ -5929,6 +5964,7 @@ async function saveOrder(ev){
     }
     const kept=new Set(edFiles.map(f=>f.id));
     if(assets)edFilesOrig.filter(id=>!kept.has(id)).forEach(id=>assets.delete(id).catch(()=>{}));
+    mkDrop(((edOrig&&edOrig.files)||[]).filter(f=>!kept.has(f.id)));
     closeEditor();
   }catch(e){showErr('f-err',handleWriteError(e))}
   finally{btn.disabled=false}
@@ -5985,8 +6021,26 @@ function pubOf(o){
   const stAt={};Object.keys(o.statusAt||{}).sort().forEach(k=>stAt[k]=o.statusAt[k]);
   return {num:String(o.num||0).padStart(3,'0'),st:o.status||'new',stAt,svc:o.service==='other'?(o.customService||''):((SV[o.service]||{}).label||''),
     items,desc:items.length?'':String(o.desc||'').slice(0,400),total:o.price??null,paid:o.paid??null,
-    from:o.deadlineFrom||'',to:o.deadline||'',rec:o.receivedAt||'',gone:!!o.deletedAt,...(o.stNote?{note:String(o.stNote).slice(0,120)}:{})};
+    from:o.deadlineFrom||'',to:o.deadline||'',rec:o.receivedAt||'',gone:!!o.deletedAt,...(mkPub(o).length?{mk:mkPub(o)}:{}),...(o.stNote?{note:String(o.stNote).slice(0,120)}:{})};
 }
+/* согласованный макет для клиента: у картинок и PDF из «Макетов» при загрузке делается превью (JPEG ~1400 px),
+   оно лежит отдельно в Realtime Database pub/<свой длинный ключ> — те же правила, что у страницы заказа, менять ничего не нужно */
+const MK_FK=new Set(['mockup','final']);
+const mkPub=o=>(o.files||[]).filter(f=>f.pv&&MK_FK.has(f.fk)).slice(0,12).map(f=>({k:f.pv,n:String(f.name||'').slice(0,80)}));
+async function mkPreview(file){
+  const W=1400,Q=.84;let c;
+  if((file.type||'').startsWith('image/')){const u=URL.createObjectURL(file);try{const img=await new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=u});
+    const k=Math.min(1,W/Math.max(img.naturalWidth,img.naturalHeight));c=document.createElement('canvas');c.width=Math.max(1,Math.round(img.naturalWidth*k));c.height=Math.max(1,Math.round(img.naturalHeight*k));
+    const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(img,0,0,c.width,c.height)}finally{URL.revokeObjectURL(u)}}
+  else if(file.type==='application/pdf'||/\.pdf$/i.test(file.name||'')){await kLoadPdfJs();const doc=await pdfjsLib.getDocument({data:new Uint8Array(await file.arrayBuffer())}).promise;const pg=await doc.getPage(1);
+    const v0=pg.getViewport({scale:1}),sc=Math.min(3,W/Math.max(v0.width,v0.height)),v=pg.getViewport({scale:sc});c=document.createElement('canvas');c.width=Math.round(v.width);c.height=Math.round(v.height);
+    const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);await pg.render({canvasContext:g,viewport:v}).promise}
+  else return null;
+  let q=Q,out=c.toDataURL('image/jpeg',q);while(out.length>600000&&q>.5){q-=.1;out=c.toDataURL('image/jpeg',q)}
+  return out;
+}
+async function mkUpload(file){const r=rt();if(!r)return null;try{const img=await mkPreview(file);if(!img)return null;const k='mk'+pubToken();await r.ref('pub/'+k).set({mk:1,img,n:String(file.name||'').slice(0,80),at:Date.now()});return k}catch(e){try{console.warn('mk',e)}catch(_){}return null}}
+function mkDrop(files){const r=rt();if(r)(files||[]).forEach(f=>{if(f&&f.pv)r.ref('pub/'+f.pv).remove().catch(()=>{})})}
 function pubHash(p){const t=JSON.stringify(p);let h=5381;for(let i=0;i<t.length;i++)h=(h*33+t.charCodeAt(i))|0;return (h>>>0).toString(36)}
 /* копия лежит в Realtime Database (pub/<ключ>): клиент может открывать страницу сколько угодно — квоту Firestore это не тратит.
    pubR — отпечаток копии в Realtime Database (старые копии в Firestore order_pub/ дописываются туда один раз сами) */
@@ -6251,6 +6305,10 @@ $('oi-form').addEventListener('keydown',e=>{const oc=e.target.id==='oc-q',op=e.t
 $('cs-menu').addEventListener('click',e=>{const it=e.target.closest('[data-oipick]');if(!it)return;const c=oiItems[+it.dataset.oipick];if(!c)return;oiApply(c);csClose(false);$('oi-qty').focus()});
 $('oi-name').addEventListener('change',()=>{const n=$('oi-name').value.trim().toLowerCase();if(!n||$('oi-price').value!=='')return;const c=itemCatalog().find(x=>x.name.trim().toLowerCase()===n);if(c)oiApply({...c,name:$('oi-name').value.trim()})});
 $('oi-addbtn').addEventListener('click',()=>{addItem()});
+$('oi-more').addEventListener('click',()=>{if(!canWrite)return;oiFormOpen=true;oiFormSync();(edSvc?$('oi-name'):$('oc-q')).focus()});
+$('oc-add').addEventListener('click',()=>{if(!canWrite)return;const w=$('oc-new');w.hidden=!w.hidden;$('oc-add').setAttribute('aria-expanded',String(!w.hidden));ocOpen=false;renderOcMenu();if(!w.hidden)$('oc-new-in').focus()});
+$('oc-new-ok').addEventListener('click',addOwnCat);
+$('oc-new-in').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();e.stopPropagation();addOwnCat()}if(e.key==='Escape'){e.preventDefault();e.stopPropagation();$('oc-new').hidden=true;$('oc-add').setAttribute('aria-expanded','false')}});
 $('oi-deliv').addEventListener('click',addDelivery);
 $('oi-qty').addEventListener('input',oiQtyChanged);
 $('oi-p3d').addEventListener('input',e=>{const el=e.target.closest('[data-p3d]');if(!el)return;if(!oiP3d)oiP3d={};const k=el.dataset.p3d;oiP3d[k]=el.value===''?null:+el.value;if(k==='ppg')oiP3d.pl='';
@@ -6489,7 +6547,8 @@ $('file-in').addEventListener('change',async e=>{
   toast('Загружаем '+list.length+' '+plural(list.length,'файл','файла','файлов')+'…');
   try{
     const up=await uploadAll(list);
-    if(tg.kind==='order'){edFiles.push(...up.map(f=>({...f,fk:tg.fk||'mockup'})));renderOrderFiles();toast('Файлы добавлены. Нажмите «Сохранить».')}
+    if(tg.kind==='order'){const fk=tg.fk||'mockup';const pv=MK_FK.has(fk)?await Promise.all(list.map(f=>mkUpload(f))):[];
+      edFiles.push(...up.map((f,i)=>({...f,fk,...(pv[i]?{pv:pv[i]}:{})})));renderOrderFiles();toast('Файлы добавлены. Нажмите «Сохранить».')}
     else if(tg.kind==='x'){xFiles.push(...up);renderXFiles();toast('Файлы добавлены. Нажмите «Сохранить».')}
     else if(tg.kind==='p'){pFiles.push(...up);renderPExtras();toast('Файлы добавлены. Нажмите «Сохранить».')}
     else if(tg.kind==='pcover'){if(pCover&&pCover!==pCoverOrig&&assets)assets.delete(pCover.id).catch(()=>{});pCover=up[0];renderPCover();toast('Фото проекта добавлено. Нажмите «Сохранить».')}
@@ -8419,7 +8478,7 @@ async function trashBack(id){
 }
 async function trashKill(id,silent){
   const o=trashOrders.find(x=>x.id===id);
-  try{await db.doc('orders/'+id).delete();if(o&&o.pub){db.doc('order_pub/'+o.pub).delete().catch(()=>{});const r=rt();if(r)r.ref('pub/'+o.pub).remove().catch(()=>{})}if(assets&&o)(o.files||[]).forEach(f=>assets.delete(f.id).catch(()=>{}));if(!silent)toast('Заказ удалён навсегда')}
+  try{await db.doc('orders/'+id).delete();if(o&&o.pub){db.doc('order_pub/'+o.pub).delete().catch(()=>{});const r=rt();if(r)r.ref('pub/'+o.pub).remove().catch(()=>{})}if(o)mkDrop(o.files);if(assets&&o)(o.files||[]).forEach(f=>assets.delete(f.id).catch(()=>{}));if(!silent)toast('Заказ удалён навсегда')}
   catch(e){if(!silent)toast(handleWriteError(e))}
   if(!silent)setTimeout(()=>trashOrders.length?openTrash():closeSheet(),300);
 }
@@ -8887,11 +8946,11 @@ setInterval(()=>{const w=document.querySelector('.who-pill');if(w&&isBoss()&&!w.
 <script>
 /* ---------- склад расходников, план на месяц, бирка с QR, зарплата, коммерческое предложение, загрузка производства ----------
    Всё хранится в документах wa_anna/* (правила базы менять не нужно): stock, plan, pay, capacity. */
-const fx={stock:null,plan:null,pay:null,cap:null,subs:false};
-const FX_DOCS={stock:'wa_anna/stock',plan:'wa_anna/plan',pay:'wa_anna/pay',cap:'wa_anna/capacity'};
+const fx={stock:null,plan:null,pay:null,cap:null,cats:null,subs:false};
+const FX_DOCS={stock:'wa_anna/stock',plan:'wa_anna/plan',pay:'wa_anna/pay',cap:'wa_anna/capacity',cats:'wa_anna/cats'};
 function fxStart(){
   if(fx.subs||!db)return;const fs=annaFs();if(!fs)return;fx.subs=true;
-  for(const [k,p] of Object.entries(FX_DOCS))fs.doc(p).onSnapshot(s=>{fx[k]=s.exists?s.data():{};render()},()=>{fx[k]={}});
+  for(const [k,p] of Object.entries(FX_DOCS))fs.doc(p).onSnapshot(s=>{fx[k]=s.exists?s.data():{};if(k==='cats')applyCats();render()},()=>{fx[k]={}});
 }
 /* запись: читаем свежую версию, меняем и пишем целиком */
 async function fxSave(k,fn){const ref=db.doc(FX_DOCS[k]);const s=await ref.get();const cur=s.exists?s.data():{};const next=fn(cur);await ref.set(next);fx[k]=next;return next}
