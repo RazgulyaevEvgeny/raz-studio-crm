@@ -240,6 +240,11 @@
   /* 3D-файлы (STL, 3MF) хранятся частями: документ Firestore вмещает меньше 1 МБ */
   const CHUNK = 900 * 1024;
   const is3d = f => /\.(stl|3mf)$/i.test(String((f && f.name) || ''));
+  /* большие файлы кладём частями: 3D-модели, Illustrator (.ai) и PDF больше ~500 КБ */
+  const isAi = f => /\.ai$/i.test(String((f && f.name) || ''));
+  const isPdf = f => (f && f.type) === 'application/pdf' || /\.pdf$/i.test(String((f && f.name) || ''));
+  const isChunked = f => is3d(f) || isAi(f) || (isPdf(f) && f.size > 500 * 1024);
+  const bigType = f => is3d(f) ? 'model/' + String(f.name).split('.').pop().toLowerCase() : isAi(f) ? 'application/illustrator' : 'application/pdf';
   const toU8 = p => p && p.toUint8Array ? p.toUint8Array() : p && p._b ? Uint8Array.from(atob(p._b), c => c.charCodeAt(0)) : new Uint8Array(0);
   const fromU8 = u => (window.firebase && firebase.firestore && firebase.firestore.Blob) ? firebase.firestore.Blob.fromUint8Array(u) : u;
   async function gz(u8, dir) {
@@ -263,7 +268,7 @@
       let len = 0; parts.forEach(p => len += p.length);
       let all = new Uint8Array(len), o = 0; parts.forEach(p => { all.set(p, o); o += p.length; });
       if (meta.gz) all = await gz(all, 'd');
-      return URL.createObjectURL(new Blob([all], { type: 'application/octet-stream' }));
+      return URL.createObjectURL(new Blob([all], { type: /pdf/.test(meta.type || '') ? 'application/pdf' : 'application/octet-stream' }));
     }
     const fix = async (el, attr, mk) => {
       const v = el.getAttribute(attr) || ''; const m = v.match(/fsblob:([\w-]+)/); if (!m) return;
@@ -293,22 +298,22 @@
       .observe(document.documentElement, { childList: true, subtree: true, attributes: true, attributeFilter: ['src', 'href', 'style'] });
     return {
       upload: async file => {
-        if (is3d(file)) {
+        if (isChunked(file)) {
           if (file.size > 50 * 1024 * 1024) throw { code: 'too_large', message: '3d' };
           let u8 = new Uint8Array(await file.arrayBuffer()), packed = false;
-          if (/\.stl$/i.test(file.name)) { try { const z = await gz(u8, 'c'); if (z && z.length < u8.length * 0.9) { u8 = z; packed = true; } } catch (_) {} }
+          if (/\.(stl|ai)$/i.test(file.name)) { try { const z = await gz(u8, 'c'); if (z && z.length < u8.length * 0.9) { u8 = z; packed = true; } } catch (_) {} }
           const ref = col.doc(), n = Math.max(1, Math.ceil(u8.length / CHUNK)), ext = file.name.split('.').pop().toLowerCase();
           try {
             for (let i = 0; i < n; i += 4) await Promise.all([...Array(Math.min(4, n - i))].map((_, k) => col.doc(ref.id + '_' + (i + k)).set({ part: fromU8(u8.slice((i + k) * CHUNK, (i + k + 1) * CHUNK)), i: i + k, of: ref.id })));
-            await ref.set({ type: 'model/' + ext, name: String(file.name || '').slice(0, 120), size: file.size, chunks: n, gz: packed, createdAt: Date.now() });
+            await ref.set({ type: bigType(file), name: String(file.name || '').slice(0, 120), size: file.size, chunks: n, gz: packed, createdAt: Date.now() });
           } catch (e) { throw { code: e && e.code === 'permission-denied' ? 'not_granted' : 'upstream_error', message: (e && e.message) || '' }; }
           const id = 'fsblob:' + ref.id;
-          return { id, url: id, durableUrl: id, sizeBytes: file.size, contentType: 'model/' + ext };
+          return { id, url: id, durableUrl: id, sizeBytes: file.size, contentType: bigType(file) };
         }
         let data;
         const t = file.type || '';
         if (t.startsWith('image/')) data = await compressImage(file);
-        else if (t === 'application/pdf') { data = await fileToDataURL(file); if (data.length > MAX_CHARS) throw { code: 'too_large', message: 'pdf' }; }
+        else if (isPdf(file)) { data = await fileToDataURL(file); if (data.length > MAX_CHARS) throw { code: 'too_large', message: 'pdf' }; }
         else throw { code: 'unsupported_type', message: t };
         if (data.length > MAX_CHARS) throw { code: 'too_large', message: 'image' };
         const ref = col.doc();
