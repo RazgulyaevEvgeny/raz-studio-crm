@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#e6edff">
 <script>try{if(localStorage.getItem('raz.theme')==='dark'){document.documentElement.classList.add('dark');document.querySelector('meta[name=theme-color]').content='#0a0f25'}}catch(_){}</script>
 <meta name="robots" content="noindex,nofollow">
-<meta name="app-build" content="20261220200000">
+<meta name="app-build" content="20261221060000">
 <link rel="icon" href="favicon.ico?v=3" sizes="48x48">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=3">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=3">
@@ -838,6 +838,11 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
 .reqbox ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px}
 .reqbox li{background:var(--paper);border-radius:12px;padding:8px 12px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;font-size:14px}
 .reqbox li b{font-weight:600}
+.reqbox .rq-mg{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.reqbox .rq-mgh{width:100%;font-size:13px;font-weight:600;color:var(--blue)}
+.reqbox .rq-mg .btn{white-space:normal;text-align:left;height:auto;min-height:34px;padding-top:6px;padding-bottom:6px}
+.reqbox .rq-mgon{display:inline-flex;align-items:center;gap:6px;background:var(--paper);border-radius:999px;padding:4px 6px 4px 12px;font-size:13px;font-weight:600}
+.reqbox .rq-mgon button{border:0;background:var(--tile);border-radius:50%;width:24px;height:24px;cursor:pointer;font-size:15px;line-height:1;color:var(--muted)}
 .reqbox li .cl{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:4px 10px;color:var(--muted);font-size:12.5px}
 .reqbox li .cl i{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--c);box-shadow:inset 0 0 0 1px rgba(0,0,0,.15);margin-right:4px;vertical-align:-1px}
 .reqbox .rq-txt{color:var(--muted);font-size:13px;white-space:pre-wrap}
@@ -2980,7 +2985,7 @@ let bossPending=[], fileTarget=null, askFile=null;
 let edUnitTouched=false;
 let edExp=[], edFiles=[], edFilesOrig=[], edTab='main', edK=[], kEditId=null, kSrcCost=null;
 let edItems=[], oiEditId=null, edOrig=null, edConvFrom=null;
-let requests=[], requestsLoaded=false, edReq=null, showReqDone=false, reqAskReject=false;
+let requests=[], requestsLoaded=false, edReq=null, edReqMore=[], reqMergeAll=false, showReqDone=false, reqAskReject=false;
 const LEDGERS={
   office:{title:'Расходы офиса',one:'расход',add:'Добавить расход',newH:'Новый расход',what:'Что оплатили *',ph:'Аренда за октябрь, интернет, вода',
     cats:[['rent','Аренда','--blue'],['util','Коммунальные','--sky'],['net','Связь и интернет','--st-design'],['salary','Зарплата','--st-prod'],['ads','Реклама','--danger'],['house','Хозтовары и канцелярия','--st-ready'],['repair','Ремонт и техника','--muted'],['other','Другое','--ink']]},
@@ -4339,7 +4344,7 @@ function openEditor(id,preset={}){
   edScrollReset=new Set(['main','cost','kaspi','docs']);
   editing=id;
   const o=id==='new'?{status:'new',service:view.svc!=='all'?view.svc:'vinyl',deadline:preset.deadline||view.day||'',...(preset.o||{})}:orders.find(x=>x.id===id);
-  $('ed-save').textContent='Сохранить';edReq=id==='new'&&preset.req?preset.req:null;reqAskReject=false;renderReqBox();
+  $('ed-save').textContent='Сохранить';edReq=id==='new'&&preset.req?preset.req:null;edReqMore=[];reqMergeAll=false;reqAskReject=false;renderReqBox();
   if(!o)return;
   $('ed-title').textContent=id==='new'?'Новый заказ':o.num?'Заказ № '+String(o.num).padStart(3,'0'):'Заказ из таблицы';
   $('f-client').value=o.client||'';$('f-phone').value=o.phone||'';edSvc='';ocOpen=false;opOpen=false;$('oc-q').value='';oiFormOpen=false;$('oc-new').hidden=true;$('oc-add').setAttribute('aria-expanded','false');
@@ -4442,7 +4447,7 @@ document.addEventListener('click',e=>{const t=e.target;
   if(t.closest('[data-cwfeed]')){calMonth=false;render();return}
   const lh=t.closest('#load-box .ld .w-h h2');if(lh&&isPhone()){lh.closest('.ld').classList.toggle('open');return}});
 document.addEventListener('click',e=>{if(e.target.closest('[data-anmore]')){const p=$('p-analytics');p.classList.toggle('an-open');e.target.closest('[data-anmore]').textContent=p.classList.contains('an-open')?'Скрыть подробности':'Подробнее: услуги, клиенты, расходы'}});
-function closeEditor(){dpClose();$('ed').hidden=true;editing=null;edReq=null;$('ed-save').textContent='Сохранить'}
+function closeEditor(){dpClose();$('ed').hidden=true;editing=null;edReq=null;edReqMore=[];$('ed-save').textContent='Сохранить'}
 function addExpense(){
   const title=$('e-title').value.trim(),amount=+$('e-amount').value;
   if(!title){showErr('f-err','Впишите статью расхода.');$('e-title').focus();return false}
@@ -5364,11 +5369,32 @@ function openRequest(id){
 }
 function renderReqBox(){
   const box=$('req-box'),r=edReq;box.hidden=!r;if(!r){box.innerHTML='';return}
-  box.innerHTML=`<div class="rh"><div><b>Заявка с сайта топперов № ${esc(r.code||r.id)}</b><small>${esc(reqWhen(r))}${r.status==='rejected'?' · была отклонена':''}. Проверьте данные, поставьте оплату и срок, затем нажмите «Подтвердить заявку».</small></div><b>${r.total?money(r.total):''}</b></div>
-    <ul>${(r.items||[]).map(i=>`<li><b>${esc(i.model)}</b><span>${+i.qty||0} шт${i.price?' × '+money(i.price):''}</span>${(i.colors||[]).length?`<span class="cl">${i.colors.map(c=>`<span><i style="--c:${esc(c.hex||'#ccc')}"></i>${esc(c.name)}: ${+c.qty||0} шт</span>`).join('')}</span>`:''}</li>`).join('')}</ul>
-    ${r.customDesc?`<div class="rq-txt">Своя модель: ${esc(r.customDesc)}</div>`:''}${r.note?`<div class="rq-txt">Комментарий: ${esc(r.note)}</div>`:''}
+  const all=[r,...edReqMore],tot=all.reduce((a,x)=>a+(+x.total||0),0);
+  const others=canWrite&&r.status==='new'?requests.filter(x=>(x.status||'new')==='new'&&!all.some(m=>m.id===x.id)).sort((a,b)=>(reqSame(b,r)-reqSame(a,r))||reqTime(b)-reqTime(a)):[];
+  const same=others.filter(x=>reqSame(x,r)),shown=reqMergeAll?others:same;
+  box.innerHTML=`<div class="rh"><div><b>${all.length>1?'Заявки с сайта топперов № '+all.map(x=>esc(x.code||x.id)).join(' + '):'Заявка с сайта топперов № '+esc(r.code||r.id)}</b><small>${esc(reqWhen(r))}${r.status==='rejected'?' · была отклонена':''}${all.length>1?' · объединены в один заказ':''}. Проверьте данные, поставьте оплату и срок, затем нажмите «Подтвердить заявку».</small></div><b>${tot?money(tot):''}</b></div>
+    <ul>${all.flatMap(x=>x.items||[]).map(i=>`<li><b>${esc(i.model)}</b><span>${+i.qty||0} шт${i.price?' × '+money(i.price):''}</span>${(i.colors||[]).length?`<span class="cl">${i.colors.map(c=>`<span><i style="--c:${esc(c.hex||'#ccc')}"></i>${esc(c.name)}: ${+c.qty||0} шт</span>`).join('')}</span>`:''}</li>`).join('')}</ul>
+    ${all.map(x=>x.customDesc?`<div class="rq-txt">Своя модель: ${esc(x.customDesc)}</div>`:'').join('')}${all.map(x=>x.note?`<div class="rq-txt">Комментарий: ${esc(x.note)}</div>`:'').join('')}
+    ${edReqMore.length?`<div class="rq-mg">${edReqMore.map(x=>`<span class="rq-mgon">+ № ${esc(x.code||x.id)}, ${esc(reqWhen(x))}, ${x.total?money(x.total):'по запросу'}<button type="button" data-rqunm="${esc(x.id)}" aria-label="Убрать заявку № ${esc(x.code||x.id)} из заказа">×</button></span>`).join('')}</div>`:''}
+    ${others.length?`<div class="rq-mg"><span class="rq-mgh">${same.length?'Ещё '+same.length+' '+plural(same.length,'заявка','заявки','заявок')+' от этого клиента:':'Объединить с другой заявкой:'}</span>${shown.map(x=>`<button class="btn soft sm" type="button" data-rqmerge="${esc(x.id)}">+ Объединить с № ${esc(x.code||x.id)} · ${esc(reqWho(x))} · ${esc(reqWhen(x))} · ${x.total?money(x.total):'по запросу'}</button>`).join('')}${!reqMergeAll&&others.length>same.length?`<button class="btn soft sm" type="button" data-rqmall>${same.length?'Другие заявки':'Показать заявки'} (${others.length-same.length})</button>`:''}</div>`:''}
     ${canWrite&&r.status!=='rejected'?`<div class="rq-acts">${reqAskReject?`<span class="err">Отклонить заявку?</span><button class="btn danger solid sm" type="button" data-rqrej="yes">Отклонить</button><button class="btn soft sm" type="button" data-rqrej="no">Нет</button>`:`<button class="btn danger sm" type="button" data-rqrej="ask">Отклонить заявку</button>`}</div>`:''}`;
   $('ed-save').textContent='Подтвердить заявку';
+}
+/* объединение заявок (21.12): у одного клиента несколько заявок с сайта → один заказ, все заявки помечаются подтверждёнными */
+function reqSame(a,b){const n=v=>normClr(v||'');const ph=v=>String(v||'').replace(/\D/g,'').slice(-10);
+  return (ph(a.phone)&&ph(a.phone)===ph(b.phone))||[a.cafe,a.name].some(v=>n(v)&&[b.cafe,b.name].some(w=>n(w)===n(v)))?1:0}
+function reqMerge(id){
+  const x=requests.find(q=>q.id===id);if(!x||!edReq||edReqMore.some(m=>m.id===id))return;
+  const prev=edAutoTotal(),add=reqItemsSplit(x);x._mi=add.map(i=>i.id);edReqMore.push(x);edItems.push(...add);
+  const nt=$('f-notes'),ln=[x.note?'Комментарий клиента (№ '+(x.code||x.id)+'): '+x.note:'','Заявка с сайта топперов № '+(x.code||x.id)].filter(Boolean).join('\n');nt.value=[nt.value.trim(),ln].filter(Boolean).join('\n');
+  if(x.customDesc){const de=$('f-desc');de.value=[de.value.trim(),'Своя модель: '+x.customDesc].filter(Boolean).join('\n')}
+  kSyncPrice(prev);renderItems();renderReqBox();toast('Заявка № '+(x.code||x.id)+' добавлена в этот заказ');
+}
+function reqUnmerge(id){
+  const x=edReqMore.find(m=>m.id===id);if(!x)return;const prev=edAutoTotal(),ids=new Set(x._mi||[]);
+  edItems=edItems.filter(i=>!ids.has(i.id));edReqMore=edReqMore.filter(m=>m.id!==id);
+  const tag='№ '+(x.code||x.id);$('f-notes').value=$('f-notes').value.split('\n').filter(l=>!(l.includes(tag)&&/Заявка с сайта|Комментарий клиента/.test(l))).join('\n');
+  kSyncPrice(prev);renderItems();renderReqBox();
 }
 /* ---------- заявка из текста WhatsApp ---------- */
 const TOP_COLORS={'белый':'#ffffff','жёлтый':'#f5b800','желтый':'#f5b800','оранжевый':'#ff7a0d','красный':'#ff3b30','розовый':'#f0537f','бордовый':'#a02b50','чёрный':'#262626','черный':'#262626','синий':'#2563eb','фиолетовый':'#7c3aed','зелёный':'#22a447','зеленый':'#22a447','голубой':'#38bdf8','серый':'#9ca3af','коричневый':'#8b5a2b'};
@@ -5941,14 +5967,14 @@ async function saveOrder(ev){
     if(editing==='new'){
       const nextNum=await nextOrderNum();
       const ref=ordersCol.doc();const rq=edReq;
-      if(rq){d.requestId=rq.id;d.source='toppers'}
+      if(rq){d.requestId=rq.id;d.source='toppers';if(edReqMore.length)d.requestIds=[rq.id,...edReqMore.map(m=>m.id)]}
       if(!isKaspiLedger(d))d.pub=pubToken(); // ключ страницы заказа для клиента
       const rec={...d,num:nextNum,createdAt:now,updatedAt:now,createdBy:ROLE().name||'',statusAt:{[d.status]:now},history:[{at:now,by:ROLE().name||'',t:'Заказ создан'}]};
       await ref.set(rec);
       // страница для клиента не должна мешать сохранению: заказ уже записан, а копию учёт допишет сам (pubSync)
       if(d.pub)await pubWrite({id:ref.id,...rec}).catch(e=>{try{console.warn('order_pub',e)}catch(_){}});
-      if(rq){try{await db.doc('requests/'+rq.id).update({status:'accepted',orderId:ref.id,orderNum:nextNum,handledBy:ROLE().name||'',handledAt:now})}catch(_){}}
-      toast(rq?'Заявка подтверждена: заказ № '+String(nextNum).padStart(3,'0'):'Заказ № '+String(nextNum).padStart(3,'0')+' добавлен');
+      if(rq){for(const q of [rq,...edReqMore]){try{await db.doc('requests/'+q.id).update({status:'accepted',orderId:ref.id,orderNum:nextNum,handledBy:ROLE().name||'',handledAt:now})}catch(_){}}}
+      toast(rq&&edReqMore.length?(edReqMore.length+1)+' заявки объединены: заказ № '+String(nextNum).padStart(3,'0'):rq?'Заявка подтверждена: заказ № '+String(nextNum).padStart(3,'0'):'Заказ № '+String(nextNum).padStart(3,'0')+' добавлен');
       waNotify(ref.id); // ссылку на страницу заказа Аня шлёт только по кнопке в ведомости
       stockSync(ref.id);
     }else{
@@ -6387,6 +6413,9 @@ $('k-list').addEventListener('click',e=>{
 $('k-list').addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('[data-kedit]')){e.preventDefault();e.target.click()}});
 {const _cc2=csClose;csClose=function(r){$('k-name-btn').setAttribute('aria-expanded','false');return _cc2(r)}}
 document.addEventListener('click',e=>{const r=e.target.closest('[data-req]');if(r){closeReqm();openRequest(r.dataset.req);return}
+  const mg=e.target.closest('[data-rqmerge]');if(mg){reqMerge(mg.dataset.rqmerge);return}
+  const um=e.target.closest('[data-rqunm]');if(um){reqUnmerge(um.dataset.rqunm);return}
+  if(e.target.closest('[data-rqmall]')){reqMergeAll=true;renderReqBox();return}
   const rj=e.target.closest('[data-rqrej]');if(rj){const v=rj.dataset.rqrej;if(v==='ask'){reqAskReject=true;renderReqBox()}else if(v==='no'){reqAskReject=false;renderReqBox()}else rejectRequest()}});
 $('req-imp-btn').addEventListener('click',()=>{if(canWrite)openReqImport()});
 $('req-open').addEventListener('click',openReqm);$('reqm-close').addEventListener('click',closeReqm);$('reqm-back').addEventListener('click',closeReqm);
